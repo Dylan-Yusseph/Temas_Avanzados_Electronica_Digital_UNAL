@@ -1,0 +1,49 @@
+
+program_irq.elf:     formato del fichero elf32-littleriscv
+
+
+Desensamblado de la sección .text:
+
+00000000 <_start>:
+   0:	00000413          	li	s0,0
+   4:	00000493          	li	s1,0
+   8:	10000293          	li	t0,256
+   c:	30529073          	csrw	mtvec,t0
+  10:	30502373          	csrr	t1,mtvec
+  14:	04629863          	bne	t0,t1,64 <error>
+  18:	000109b7          	lui	s3,0x10
+  1c:	01098993          	addi	s3,s3,16 # 10010 <handler+0xff10>
+  20:	a5c3aa37          	lui	s4,0xa5c3a
+  24:	e71a0a13          	addi	s4,s4,-399 # a5c39e71 <handler+0xa5c39d71>
+  28:	0149a023          	sw	s4,0(s3)
+
+0000002c <resume>:
+  2c:	00140413          	addi	s0,s0,1
+  30:	00100293          	li	t0,1
+  34:	02549863          	bne	s1,t0,64 <error>
+  38:	02541663          	bne	s0,t0,64 <error>
+  3c:	0009aa83          	lw	s5,0(s3)
+  40:	034a9263          	bne	s5,s4,64 <error>
+  44:	00000297          	auipc	t0,0x0
+  48:	fe828293          	addi	t0,t0,-24 # 2c <resume>
+  4c:	00591c63          	bne	s2,t0,64 <error>
+  50:	004002b7          	lui	t0,0x400
+  54:	600d6337          	lui	t1,0x600d6
+  58:	00d30313          	addi	t1,t1,13 # 600d600d <handler+0x600d5f0d>
+  5c:	0062a023          	sw	t1,0(t0) # 400000 <handler+0x3fff00>
+
+00000060 <fin>:
+  60:	0000006f          	j	60 <fin>
+
+00000064 <error>:
+  64:	004002b7          	lui	t0,0x400
+  68:	bad00337          	lui	t1,0xbad00
+  6c:	00130313          	addi	t1,t1,1 # bad00001 <handler+0xbacfff01>
+  70:	0062a023          	sw	t1,0(t0) # 400000 <handler+0x3fff00>
+  74:	fedff06f          	j	60 <fin>
+	...
+
+00000100 <handler>:
+ 100:	34102973          	csrr	s2,mepc
+ 104:	00148493          	addi	s1,s1,1
+ 108:	30200073          	mret

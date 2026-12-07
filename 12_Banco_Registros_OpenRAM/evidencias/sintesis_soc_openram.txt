@@ -1,0 +1,2327 @@
+
+-- Running command `
+read_verilog -lib /home/dylan/Electronica_Digital/Mi_Repositorio/.deps/openram/src/sky130_sram_32x32_1rw1r_bb.v;
+read_verilog -lib /home/dylan/Electronica_Digital/Mi_Repositorio/.deps/openram/src/sky130_sram_stack_32x32_bb.v;
+read_verilog -lib /home/dylan/Electronica_Digital/Mi_Repositorio/.deps/openram/src/sky130_sram_miniram_32x32_bb.v;
+read_verilog rtl/femtorv32_quark.v;
+read_verilog rtl/MappedSPIBus.v;
+read_verilog rtl/stack_ram.v;
+read_verilog rtl/variable_ram.v;
+read_verilog rtl/soc_unificado.v;
+synth -top soc_unificado;
+check -assert;
+select -assert-none t:$_DLATCH_* t:$dlatch;
+stat;
+write_verilog -noattr synthesis/soc_openram_netlist.v
+' --
+
+1. Executing Verilog-2005 frontend: /home/dylan/Electronica_Digital/Mi_Repositorio/.deps/openram/src/sky130_sram_32x32_1rw1r_bb.v
+Parsing Verilog input from `/home/dylan/Electronica_Digital/Mi_Repositorio/.deps/openram/src/sky130_sram_32x32_1rw1r_bb.v' to AST representation.
+Generating RTLIL representation for module `\sky130_sram_32x32_1rw1r'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /home/dylan/Electronica_Digital/Mi_Repositorio/.deps/openram/src/sky130_sram_stack_32x32_bb.v
+Parsing Verilog input from `/home/dylan/Electronica_Digital/Mi_Repositorio/.deps/openram/src/sky130_sram_stack_32x32_bb.v' to AST representation.
+Generating RTLIL representation for module `\sky130_sram_stack_32x32'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /home/dylan/Electronica_Digital/Mi_Repositorio/.deps/openram/src/sky130_sram_miniram_32x32_bb.v
+Parsing Verilog input from `/home/dylan/Electronica_Digital/Mi_Repositorio/.deps/openram/src/sky130_sram_miniram_32x32_bb.v' to AST representation.
+Generating RTLIL representation for module `\sky130_sram_miniram_32x32'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/femtorv32_quark.v
+Parsing Verilog input from `rtl/femtorv32_quark.v' to AST representation.
+Generating RTLIL representation for module `\FemtoRV32'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/MappedSPIBus.v
+Parsing Verilog input from `rtl/MappedSPIBus.v' to AST representation.
+Generating RTLIL representation for module `\MappedSPIBus'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/stack_ram.v
+Parsing Verilog input from `rtl/stack_ram.v' to AST representation.
+Generating RTLIL representation for module `\stack_ram'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: rtl/variable_ram.v
+Parsing Verilog input from `rtl/variable_ram.v' to AST representation.
+Generating RTLIL representation for module `\variable_ram'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: rtl/soc_unificado.v
+Parsing Verilog input from `rtl/soc_unificado.v' to AST representation.
+Generating RTLIL representation for module `\soc_unificado'.
+Successfully finished Verilog frontend.
+
+9. Executing SYNTH pass.
+
+9.1. Executing HIERARCHY pass (managing design hierarchy).
+
+9.1.1. Analyzing design hierarchy..
+Top module:  \soc_unificado
+Used module:     \variable_ram
+Used module:     \stack_ram
+Used module:     \MappedSPIBus
+Used module:     \FemtoRV32
+Parameter \HALF_CYCLES = 5
+Parameter \RAM_WREN = 1
+
+9.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\MappedSPIBus'.
+Parameter \HALF_CYCLES = 5
+Parameter \RAM_WREN = 1
+Generating RTLIL representation for module `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus'.
+
+9.1.3. Analyzing design hierarchy..
+Top module:  \soc_unificado
+Used module:     \variable_ram
+Used module:     \stack_ram
+Used module:     $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus
+Used module:     \FemtoRV32
+
+9.1.4. Analyzing design hierarchy..
+Top module:  \soc_unificado
+Used module:     \variable_ram
+Used module:     \stack_ram
+Used module:     $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus
+Used module:     \FemtoRV32
+Removing unused module `\MappedSPIBus'.
+Removed 1 unused modules.
+
+9.2. Executing PROC pass (convert processes to netlists).
+
+9.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+9.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$rtl/soc_unificado.v:157$243 in module soc_unificado.
+Marked 2 switch rules as full_case in process $proc$rtl/soc_unificado.v:144$240 in module soc_unificado.
+Marked 2 switch rules as full_case in process $proc$rtl/soc_unificado.v:110$229 in module soc_unificado.
+Marked 9 switch rules as full_case in process $proc$rtl/MappedSPIBus.v:51$248 in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+Marked 2 switch rules as full_case in process $proc$rtl/femtorv32_quark.v:658$175 in module FemtoRV32.
+Marked 2 switch rules as full_case in process $proc$rtl/femtorv32_quark.v:608$159 in module FemtoRV32.
+Marked 8 switch rules as full_case in process $proc$rtl/femtorv32_quark.v:439$145 in module FemtoRV32.
+Marked 1 switch rules as full_case in process $proc$rtl/femtorv32_quark.v:385$136 in module FemtoRV32.
+Marked 1 switch rules as full_case in process $proc$rtl/femtorv32_quark.v:228$69 in module FemtoRV32.
+Removed a total of 0 dead cases.
+
+9.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 4 redundant assignments.
+Promoted 6 assignments to connections.
+
+9.2.4. Executing PROC_INIT pass (extract init attributes).
+
+9.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+9.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~42 debug messages>
+
+9.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\soc_unificado.$proc$rtl/soc_unificado.v:157$243'.
+     1/1: $0\status[31:0]
+Creating decoders for process `\soc_unificado.$proc$rtl/soc_unificado.v:144$240'.
+     1/2: $2\mem_rdata[31:0]
+     2/2: $1\mem_rdata[31:0]
+Creating decoders for process `\soc_unificado.$proc$rtl/soc_unificado.v:110$229'.
+     1/3: $0\ram_data[31:0]
+     2/3: $0\read_stack[0:0]
+     3/3: $0\read_pending[0:0]
+Creating decoders for process `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$proc$rtl/MappedSPIBus.v:51$248'.
+     1/15: $0\sending_wren[0:0]
+     2/15: $0\writing[0:0]
+     3/15: $0\device_ram[0:0]
+     4/15: $0\write_frame[63:0]
+     5/15: $0\rx_data[31:0]
+     6/15: $0\tx_data[63:0]
+     7/15: $0\frame_length[6:0]
+     8/15: $0\bit_count[6:0]
+     9/15: $0\counter[2:0]
+    10/15: $0\CS_RAM_N[0:0]
+    11/15: $0\CS_FLASH_N[0:0]
+    12/15: $0\busy[0:0]
+    13/15: $0\rdata[31:0]
+    14/15: $0\state[1:0]
+    15/15: $0\CLK[0:0]
+Creating decoders for process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:680$180'.
+Creating decoders for process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:658$175'.
+     1/2: $2\mem_addr[31:0]
+     2/2: $1\mem_addr[31:0]
+Creating decoders for process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:608$159'.
+     1/6: $2\mem_rstrb[0:0]
+     2/6: $2\writeBack[0:0]
+     3/6: $2\aluWr[0:0]
+     4/6: $1\writeBack[0:0]
+     5/6: $1\aluWr[0:0]
+     6/6: $1\mem_rstrb[0:0]
+Creating decoders for process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:439$145'.
+     1/10: $0\mem_wmask[3:0]
+     2/10: $0\state[4:0]
+     3/10: $0\instr[29:0]
+     4/10: $0\PC[23:0]
+     5/10: $0\rs2[31:0]
+     6/10: $0\rs1[31:0]
+     7/10: $0\in_irq[0:0]
+     8/10: $0\irq_enabled[0:0]
+     9/10: $0\mepc[23:0]
+    10/10: $0\mtvec[23:0]
+Creating decoders for process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:385$136'.
+     1/4: $0\irq_prev[0:0]
+     2/4: $0\irq_sync[0:0]
+     3/4: $0\irq_meta[0:0]
+     4/4: $0\irq_pending[0:0]
+Creating decoders for process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:228$69'.
+     1/2: $0\aluShamt[4:0]
+     2/2: $0\aluReg[31:0]
+
+9.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\soc_unificado.\mem_rdata' from process `\soc_unificado.$proc$rtl/soc_unificado.v:144$240'.
+No latch inferred for signal `\FemtoRV32.\mem_addr' from process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:658$175'.
+No latch inferred for signal `\FemtoRV32.\mem_rstrb' from process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:608$159'.
+No latch inferred for signal `\FemtoRV32.\aluWr' from process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:608$159'.
+No latch inferred for signal `\FemtoRV32.\writeBack' from process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:608$159'.
+
+9.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\soc_unificado.\status' using process `\soc_unificado.$proc$rtl/soc_unificado.v:157$243'.
+  created $dff cell `$procdff$771' with positive edge clock.
+Creating register for signal `\soc_unificado.\read_pending' using process `\soc_unificado.$proc$rtl/soc_unificado.v:110$229'.
+  created $dff cell `$procdff$772' with positive edge clock.
+Creating register for signal `\soc_unificado.\read_stack' using process `\soc_unificado.$proc$rtl/soc_unificado.v:110$229'.
+  created $dff cell `$procdff$773' with positive edge clock.
+Creating register for signal `\soc_unificado.\ram_data' using process `\soc_unificado.$proc$rtl/soc_unificado.v:110$229'.
+  created $dff cell `$procdff$774' with positive edge clock.
+Creating register for signal `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.\CLK' using process `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$proc$rtl/MappedSPIBus.v:51$248'.
+  created $dff cell `$procdff$775' with positive edge clock.
+Creating register for signal `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.\state' using process `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$proc$rtl/MappedSPIBus.v:51$248'.
+  created $dff cell `$procdff$776' with positive edge clock.
+Creating register for signal `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.\rdata' using process `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$proc$rtl/MappedSPIBus.v:51$248'.
+  created $dff cell `$procdff$777' with positive edge clock.
+Creating register for signal `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.\busy' using process `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$proc$rtl/MappedSPIBus.v:51$248'.
+  created $dff cell `$procdff$778' with positive edge clock.
+Creating register for signal `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.\CS_FLASH_N' using process `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$proc$rtl/MappedSPIBus.v:51$248'.
+  created $dff cell `$procdff$779' with positive edge clock.
+Creating register for signal `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.\CS_RAM_N' using process `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$proc$rtl/MappedSPIBus.v:51$248'.
+  created $dff cell `$procdff$780' with positive edge clock.
+Creating register for signal `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.\counter' using process `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$proc$rtl/MappedSPIBus.v:51$248'.
+  created $dff cell `$procdff$781' with positive edge clock.
+Creating register for signal `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.\bit_count' using process `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$proc$rtl/MappedSPIBus.v:51$248'.
+  created $dff cell `$procdff$782' with positive edge clock.
+Creating register for signal `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.\frame_length' using process `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$proc$rtl/MappedSPIBus.v:51$248'.
+  created $dff cell `$procdff$783' with positive edge clock.
+Creating register for signal `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.\tx_data' using process `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$proc$rtl/MappedSPIBus.v:51$248'.
+  created $dff cell `$procdff$784' with positive edge clock.
+Creating register for signal `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.\rx_data' using process `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$proc$rtl/MappedSPIBus.v:51$248'.
+  created $dff cell `$procdff$785' with positive edge clock.
+Creating register for signal `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.\write_frame' using process `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$proc$rtl/MappedSPIBus.v:51$248'.
+  created $dff cell `$procdff$786' with positive edge clock.
+Creating register for signal `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.\device_ram' using process `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$proc$rtl/MappedSPIBus.v:51$248'.
+  created $dff cell `$procdff$787' with positive edge clock.
+Creating register for signal `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.\writing' using process `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$proc$rtl/MappedSPIBus.v:51$248'.
+  created $dff cell `$procdff$788' with positive edge clock.
+Creating register for signal `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.\sending_wren' using process `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$proc$rtl/MappedSPIBus.v:51$248'.
+  created $dff cell `$procdff$789' with positive edge clock.
+Creating register for signal `\FemtoRV32.\cycles' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:680$180'.
+  created $dff cell `$procdff$790' with positive edge clock.
+Creating register for signal `\FemtoRV32.\mem_wmask' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:439$145'.
+  created $dff cell `$procdff$791' with positive edge clock.
+Creating register for signal `\FemtoRV32.\mtvec' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:439$145'.
+  created $dff cell `$procdff$792' with positive edge clock.
+Creating register for signal `\FemtoRV32.\mepc' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:439$145'.
+  created $dff cell `$procdff$793' with positive edge clock.
+Creating register for signal `\FemtoRV32.\irq_enabled' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:439$145'.
+  created $dff cell `$procdff$794' with positive edge clock.
+Creating register for signal `\FemtoRV32.\in_irq' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:439$145'.
+  created $dff cell `$procdff$795' with positive edge clock.
+Creating register for signal `\FemtoRV32.\rs1' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:439$145'.
+  created $dff cell `$procdff$796' with positive edge clock.
+Creating register for signal `\FemtoRV32.\rs2' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:439$145'.
+  created $dff cell `$procdff$797' with positive edge clock.
+Creating register for signal `\FemtoRV32.\PC' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:439$145'.
+  created $dff cell `$procdff$798' with positive edge clock.
+Creating register for signal `\FemtoRV32.\instr' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:439$145'.
+  created $dff cell `$procdff$799' with positive edge clock.
+Creating register for signal `\FemtoRV32.\state' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:439$145'.
+  created $dff cell `$procdff$800' with positive edge clock.
+Creating register for signal `\FemtoRV32.\irq_meta' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:385$136'.
+  created $dff cell `$procdff$801' with positive edge clock.
+Creating register for signal `\FemtoRV32.\irq_sync' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:385$136'.
+  created $dff cell `$procdff$802' with positive edge clock.
+Creating register for signal `\FemtoRV32.\irq_prev' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:385$136'.
+  created $dff cell `$procdff$803' with positive edge clock.
+Creating register for signal `\FemtoRV32.\irq_pending' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:385$136'.
+  created $dff cell `$procdff$804' with positive edge clock.
+Creating register for signal `\FemtoRV32.\aluReg' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:228$69'.
+  created $dff cell `$procdff$805' with positive edge clock.
+Creating register for signal `\FemtoRV32.\aluShamt' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:228$69'.
+  created $dff cell `$procdff$806' with positive edge clock.
+
+9.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+9.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `\soc_unificado.$proc$rtl/soc_unificado.v:157$243'.
+Removing empty process `soc_unificado.$proc$rtl/soc_unificado.v:157$243'.
+Found and cleaned up 2 empty switches in `\soc_unificado.$proc$rtl/soc_unificado.v:144$240'.
+Removing empty process `soc_unificado.$proc$rtl/soc_unificado.v:144$240'.
+Found and cleaned up 3 empty switches in `\soc_unificado.$proc$rtl/soc_unificado.v:110$229'.
+Removing empty process `soc_unificado.$proc$rtl/soc_unificado.v:110$229'.
+Found and cleaned up 12 empty switches in `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$proc$rtl/MappedSPIBus.v:51$248'.
+Removing empty process `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$proc$rtl/MappedSPIBus.v:51$248'.
+Removing empty process `FemtoRV32.$proc$rtl/femtorv32_quark.v:680$180'.
+Found and cleaned up 2 empty switches in `\FemtoRV32.$proc$rtl/femtorv32_quark.v:658$175'.
+Removing empty process `FemtoRV32.$proc$rtl/femtorv32_quark.v:658$175'.
+Found and cleaned up 2 empty switches in `\FemtoRV32.$proc$rtl/femtorv32_quark.v:608$159'.
+Removing empty process `FemtoRV32.$proc$rtl/femtorv32_quark.v:608$159'.
+Found and cleaned up 12 empty switches in `\FemtoRV32.$proc$rtl/femtorv32_quark.v:439$145'.
+Removing empty process `FemtoRV32.$proc$rtl/femtorv32_quark.v:439$145'.
+Found and cleaned up 3 empty switches in `\FemtoRV32.$proc$rtl/femtorv32_quark.v:385$136'.
+Removing empty process `FemtoRV32.$proc$rtl/femtorv32_quark.v:385$136'.
+Found and cleaned up 4 empty switches in `\FemtoRV32.$proc$rtl/femtorv32_quark.v:228$69'.
+Removing empty process `FemtoRV32.$proc$rtl/femtorv32_quark.v:228$69'.
+Cleaned up 42 empty switches.
+
+9.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_unificado.
+<suppressed ~5 debug messages>
+Optimizing module variable_ram.
+Optimizing module stack_ram.
+Optimizing module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+<suppressed ~38 debug messages>
+Optimizing module FemtoRV32.
+<suppressed ~28 debug messages>
+
+9.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_unificado.
+Optimizing module variable_ram.
+Optimizing module stack_ram.
+Optimizing module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+Optimizing module FemtoRV32.
+
+9.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \soc_unificado..
+Finding unused cells or wires in module \variable_ram..
+Finding unused cells or wires in module \stack_ram..
+Finding unused cells or wires in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+Finding unused cells or wires in module \FemtoRV32..
+Removed 10 unused cells and 260 unused wires.
+<suppressed ~17 debug messages>
+
+9.5. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus...
+Checking module FemtoRV32...
+Checking module soc_unificado...
+Checking module stack_ram...
+Checking module variable_ram...
+Found and reported 0 problems.
+
+9.6. Executing OPT pass (performing simple optimizations).
+
+9.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+Optimizing module FemtoRV32.
+Optimizing module soc_unificado.
+Optimizing module stack_ram.
+Optimizing module variable_ram.
+
+9.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus'.
+<suppressed ~96 debug messages>
+Finding identical cells in module `\FemtoRV32'.
+<suppressed ~87 debug messages>
+Finding identical cells in module `\soc_unificado'.
+<suppressed ~18 debug messages>
+Finding identical cells in module `\stack_ram'.
+Finding identical cells in module `\variable_ram'.
+Removed a total of 67 cells.
+
+9.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$571.
+    dead port 2/2 on $mux $procmux$582.
+    dead port 2/2 on $mux $procmux$589.
+    dead port 2/2 on $mux $procmux$596.
+Running muxtree optimizer on module \soc_unificado..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $procmux$297: \read_pending -> 1'0
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$278.
+Running muxtree optimizer on module \stack_ram..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \variable_ram..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 5 multiplexer ports.
+<suppressed ~67 debug messages>
+
+9.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+  Optimizing cells in module \FemtoRV32.
+  Optimizing cells in module \soc_unificado.
+  Optimizing cells in module \stack_ram.
+  Optimizing cells in module \variable_ram.
+Performed a total of 0 changes.
+
+9.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\FemtoRV32'.
+Finding identical cells in module `\soc_unificado'.
+Finding identical cells in module `\stack_ram'.
+Finding identical cells in module `\variable_ram'.
+Removed a total of 1 cells.
+
+9.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \soc_unificado..
+Finding unused cells or wires in module \stack_ram..
+Finding unused cells or wires in module \variable_ram..
+Removed 0 unused cells and 73 unused wires.
+<suppressed ~3 debug messages>
+
+9.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+Optimizing module FemtoRV32.
+Optimizing module soc_unificado.
+Optimizing module stack_ram.
+Optimizing module variable_ram.
+
+9.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \soc_unificado..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \stack_ram..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \variable_ram..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~67 debug messages>
+
+9.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+    New ctrl vector for $pmux cell $procmux$432: { $procmux$316_CMP $auto$opt_reduce.cc:137:opt_pmux$808 }
+  Optimizing cells in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+  Optimizing cells in module \FemtoRV32.
+  Optimizing cells in module \soc_unificado.
+  Optimizing cells in module \stack_ram.
+  Optimizing cells in module \variable_ram.
+Performed a total of 1 changes.
+
+9.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus'.
+Finding identical cells in module `\FemtoRV32'.
+Finding identical cells in module `\soc_unificado'.
+Finding identical cells in module `\stack_ram'.
+Finding identical cells in module `\variable_ram'.
+Removed a total of 0 cells.
+
+9.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \soc_unificado..
+Finding unused cells or wires in module \stack_ram..
+Finding unused cells or wires in module \variable_ram..
+
+9.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+Optimizing module FemtoRV32.
+Optimizing module soc_unificado.
+Optimizing module stack_ram.
+Optimizing module variable_ram.
+
+9.6.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.6.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \soc_unificado..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \stack_ram..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \variable_ram..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~67 debug messages>
+
+9.6.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+  Optimizing cells in module \FemtoRV32.
+  Optimizing cells in module \soc_unificado.
+  Optimizing cells in module \stack_ram.
+  Optimizing cells in module \variable_ram.
+Performed a total of 0 changes.
+
+9.6.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus'.
+Finding identical cells in module `\FemtoRV32'.
+Finding identical cells in module `\soc_unificado'.
+Finding identical cells in module `\stack_ram'.
+Finding identical cells in module `\variable_ram'.
+Removed a total of 0 cells.
+
+9.6.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.6.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \soc_unificado..
+Finding unused cells or wires in module \stack_ram..
+Finding unused cells or wires in module \variable_ram..
+
+9.6.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+Optimizing module FemtoRV32.
+Optimizing module soc_unificado.
+Optimizing module stack_ram.
+Optimizing module variable_ram.
+
+9.6.23. Finished OPT passes. (There is nothing left to do.)
+
+9.7. Executing FSM pass (extract and optimize FSM).
+
+9.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.frame_length as FSM state register:
+    Users of register don't seem to benefit from recoding.
+Found FSM state register $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.state.
+Found FSM state register FemtoRV32.state.
+
+9.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\state' from module `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus'.
+  found $dff cell for state register: $procdff$776
+  root of input selection tree: $0\state[1:0]
+  found reset state: 2'00 (guessed from mux tree)
+  found ctrl input: \reset
+  found state code: 2'00
+  found ctrl input: $procmux$310_CMP
+  found ctrl input: $procmux$364_CMP
+  found ctrl input: $procmux$316_CMP
+  found ctrl input: $eq$rtl/MappedSPIBus.v:134$258_Y
+  found state code: 2'01
+  found ctrl input: \CLK
+  found ctrl input: $eq$rtl/MappedSPIBus.v:153$264_Y
+  found ctrl input: \sending_wren
+  found state code: 2'10
+  found ctrl input: $logic_and$rtl/MappedSPIBus.v:90$252_Y
+  found ctrl output: $procmux$310_CMP
+  found ctrl output: $procmux$316_CMP
+  found ctrl output: $procmux$364_CMP
+  ctrl inputs: { $eq$rtl/MappedSPIBus.v:153$264_Y $eq$rtl/MappedSPIBus.v:134$258_Y $logic_and$rtl/MappedSPIBus.v:90$252_Y \sending_wren \reset \CLK }
+  ctrl outputs: { $procmux$364_CMP $procmux$316_CMP $procmux$310_CMP $0\state[1:0] }
+  transition:       2'00 6'----0- ->       2'00 5'01000
+  transition:       2'00 6'--0-1- ->       2'00 5'01000
+  transition:       2'00 6'--1-1- ->       2'01 5'01001
+  transition:       2'10 6'----0- ->       2'00 5'00100
+  transition:       2'10 6'-0--1- ->       2'10 5'00110
+  transition:       2'10 6'-1--1- ->       2'01 5'00101
+  transition:       2'01 6'----0- ->       2'00 5'10000
+  transition:       2'01 6'-0--1- ->       2'01 5'10001
+  transition:       2'01 6'-1--10 ->       2'01 5'10001
+  transition:       2'01 6'01--11 ->       2'01 5'10001
+  transition:       2'01 6'11-011 ->       2'00 5'10000
+  transition:       2'01 6'11-111 ->       2'10 5'10010
+Extracting FSM `\state' from module `\FemtoRV32'.
+  found $dff cell for state register: $procdff$800
+  root of input selection tree: $0\state[4:0]
+  found reset state: 5'01000 (guessed from mux tree)
+  found ctrl input: \reset
+  found state code: 5'01000
+  found ctrl input: $procmux$587_CMP
+  found ctrl input: $procmux$580_CMP
+  found ctrl input: $procmux$623_CMP
+  found ctrl input: $eq$rtl/femtorv32_quark.v:152$28_Y
+  found ctrl input: $eq$rtl/femtorv32_quark.v:380$130_Y
+  found state code: 5'00010
+  found ctrl input: $and$rtl/femtorv32_quark.v:588$158_Y
+  found state code: 5'00001
+  found ctrl input: \needToWait
+  found state code: 5'00100
+  found ctrl input: \mem_rbusy
+  found state code: 5'10000
+  found ctrl input: \take_irq
+  found ctrl output: $eq$rtl/femtorv32_quark.v:152$28_Y
+  found ctrl output: $eq$rtl/femtorv32_quark.v:380$130_Y
+  found ctrl output: $procmux$580_CMP
+  found ctrl output: $procmux$587_CMP
+  found ctrl output: $procmux$623_CMP
+  ctrl inputs: { $and$rtl/femtorv32_quark.v:588$158_Y \needToWait \take_irq \reset \mem_rbusy }
+  ctrl outputs: { $procmux$623_CMP $procmux$587_CMP $procmux$580_CMP $0\state[4:0] $eq$rtl/femtorv32_quark.v:380$130_Y $eq$rtl/femtorv32_quark.v:152$28_Y }
+  transition:    5'10000 5'---0- ->    5'01000 10'1000100000
+  transition:    5'10000 5'---1- ->    5'00100 10'1000010000
+  transition:    5'01000 5'---0- ->    5'01000 10'0100100000
+  transition:    5'01000 5'0--1- ->    5'01000 10'0100100000
+  transition:    5'01000 5'1--1- ->    5'00001 10'0100000100
+  transition:    5'00100 5'---0- ->    5'01000 10'0010100000
+  transition:    5'00100 5'-0-1- ->    5'00001 10'0010000100
+  transition:    5'00100 5'-1-1- ->    5'01000 10'0010100000
+  transition:    5'00010 5'---0- ->    5'01000 10'0000100001
+  transition:    5'00010 5'---10 ->    5'10000 10'0001000001
+  transition:    5'00010 5'---11 ->    5'00010 10'0000001001
+  transition:    5'00001 5'---0- ->    5'01000 10'0000100010
+  transition:    5'00001 5'--01- ->    5'00010 10'0000001010
+  transition:    5'00001 5'--11- ->    5'00001 10'0000000110
+
+9.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$809' from module `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus'.
+Optimizing FSM `$fsm$\state$814' from module `\FemtoRV32'.
+
+9.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \soc_unificado..
+Finding unused cells or wires in module \stack_ram..
+Finding unused cells or wires in module \variable_ram..
+Removed 24 unused cells and 24 unused wires.
+<suppressed ~26 debug messages>
+
+9.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$809' from module `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus'.
+  Removing unused output signal $0\state[1:0] [0].
+  Removing unused output signal $0\state[1:0] [1].
+Optimizing FSM `$fsm$\state$814' from module `\FemtoRV32'.
+  Removing unused output signal $0\state[4:0] [0].
+  Removing unused output signal $0\state[4:0] [1].
+  Removing unused output signal $0\state[4:0] [2].
+  Removing unused output signal $0\state[4:0] [3].
+  Removing unused output signal $0\state[4:0] [4].
+
+9.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\state$809' from module `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> --1
+  10 -> -1-
+  01 -> 1--
+Recoding FSM `$fsm$\state$814' from module `\FemtoRV32' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  10000 -> ---1-
+  01000 -> ----1
+  00100 -> --1--
+  00010 -> -1---
+  00001 -> 1----
+
+9.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\state$809' from module `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus':
+-------------------------------------
+
+  Information on FSM $fsm$\state$809 (\state):
+
+  Number of input signals:    6
+  Number of output signals:   3
+  Number of state bits:       3
+
+  Input signals:
+    0: \CLK
+    1: \reset
+    2: \sending_wren
+    3: $logic_and$rtl/MappedSPIBus.v:90$252_Y
+    4: $eq$rtl/MappedSPIBus.v:134$258_Y
+    5: $eq$rtl/MappedSPIBus.v:153$264_Y
+
+  Output signals:
+    0: $procmux$310_CMP
+    1: $procmux$316_CMP
+    2: $procmux$364_CMP
+
+  State encoding:
+    0:      3'--1  <RESET STATE>
+    1:      3'-1-
+    2:      3'1--
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 6'----0-   ->     0 3'010
+      1:     0 6'--0-1-   ->     0 3'010
+      2:     0 6'--1-1-   ->     2 3'010
+      3:     1 6'----0-   ->     0 3'001
+      4:     1 6'-0--1-   ->     1 3'001
+      5:     1 6'-1--1-   ->     2 3'001
+      6:     2 6'11-011   ->     0 3'100
+      7:     2 6'----0-   ->     0 3'100
+      8:     2 6'11-111   ->     1 3'100
+      9:     2 6'-1--10   ->     2 3'100
+     10:     2 6'01--11   ->     2 3'100
+     11:     2 6'-0--1-   ->     2 3'100
+
+-------------------------------------
+
+FSM `$fsm$\state$814' from module `FemtoRV32':
+-------------------------------------
+
+  Information on FSM $fsm$\state$814 (\state):
+
+  Number of input signals:    5
+  Number of output signals:   5
+  Number of state bits:       5
+
+  Input signals:
+    0: \mem_rbusy
+    1: \reset
+    2: \take_irq
+    3: \needToWait
+    4: $and$rtl/femtorv32_quark.v:588$158_Y
+
+  Output signals:
+    0: $eq$rtl/femtorv32_quark.v:152$28_Y
+    1: $eq$rtl/femtorv32_quark.v:380$130_Y
+    2: $procmux$580_CMP
+    3: $procmux$587_CMP
+    4: $procmux$623_CMP
+
+  State encoding:
+    0:    5'---1-
+    1:    5'----1  <RESET STATE>
+    2:    5'--1--
+    3:    5'-1---
+    4:    5'1----
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 5'---0-   ->     1 5'10000
+      1:     0 5'---1-   ->     2 5'10000
+      2:     1 5'---0-   ->     1 5'01000
+      3:     1 5'0--1-   ->     1 5'01000
+      4:     1 5'1--1-   ->     4 5'01000
+      5:     2 5'---0-   ->     1 5'00100
+      6:     2 5'-1-1-   ->     1 5'00100
+      7:     2 5'-0-1-   ->     4 5'00100
+      8:     3 5'---10   ->     0 5'00001
+      9:     3 5'---0-   ->     1 5'00001
+     10:     3 5'---11   ->     3 5'00001
+     11:     4 5'---0-   ->     1 5'00010
+     12:     4 5'--01-   ->     3 5'00010
+     13:     4 5'--11-   ->     4 5'00010
+
+-------------------------------------
+
+9.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\state$809' from module `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus'.
+Mapping FSM `$fsm$\state$814' from module `\FemtoRV32'.
+
+9.8. Executing OPT pass (performing simple optimizations).
+
+9.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+<suppressed ~1 debug messages>
+Optimizing module FemtoRV32.
+<suppressed ~2 debug messages>
+Optimizing module soc_unificado.
+Optimizing module stack_ram.
+Optimizing module variable_ram.
+
+9.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\FemtoRV32'.
+Finding identical cells in module `\soc_unificado'.
+Finding identical cells in module `\stack_ram'.
+Finding identical cells in module `\variable_ram'.
+Removed a total of 1 cells.
+
+9.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \soc_unificado..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \stack_ram..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \variable_ram..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~65 debug messages>
+
+9.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+  Optimizing cells in module \FemtoRV32.
+  Optimizing cells in module \soc_unificado.
+  Optimizing cells in module \stack_ram.
+  Optimizing cells in module \variable_ram.
+Performed a total of 0 changes.
+
+9.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus'.
+Finding identical cells in module `\FemtoRV32'.
+Finding identical cells in module `\soc_unificado'.
+Finding identical cells in module `\stack_ram'.
+Finding identical cells in module `\variable_ram'.
+Removed a total of 0 cells.
+
+9.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$789 ($dff) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus (D = $procmux$309_Y, Q = \sending_wren, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$911 ($sdff) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus (D = $procmux$309_Y, Q = \sending_wren).
+Adding SRST signal on $procdff$788 ($dff) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus (D = $procmux$325_Y, Q = \writing, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$921 ($sdff) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus (D = \wr, Q = \writing).
+Adding SRST signal on $procdff$787 ($dff) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus (D = $procmux$335_Y, Q = \device_ram, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$925 ($sdff) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus (D = \select_ram, Q = \device_ram).
+Adding SRST signal on $procdff$786 ($dff) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus (D = $procmux$348_Y, Q = \write_frame, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$929 ($sdff) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus (D = { 8'00000010 \address \wdata }, Q = \write_frame).
+Adding SRST signal on $procdff$785 ($dff) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus (D = $procmux$363_Y, Q = \rx_data, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$933 ($sdff) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus (D = $procmux$363_Y, Q = \rx_data).
+Adding SRST signal on $procdff$784 ($dff) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus (D = $procmux$375_Y, Q = \tx_data, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$947 ($sdff) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus (D = $procmux$375_Y, Q = \tx_data).
+Adding SRST signal on $procdff$783 ($dff) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus (D = $procmux$400_Y, Q = \frame_length, rval = 7'0000000).
+Adding EN signal on $auto$ff.cc:266:slice$963 ($sdff) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus (D = $procmux$400_Y, Q = \frame_length).
+Adding SRST signal on $procdff$782 ($dff) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus (D = $procmux$415_Y, Q = \bit_count, rval = 7'0000000).
+Adding EN signal on $auto$ff.cc:266:slice$973 ($sdff) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus (D = $procmux$415_Y, Q = \bit_count).
+Adding SRST signal on $procdff$781 ($dff) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus (D = $procmux$432_Y, Q = \counter, rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$985 ($sdff) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus (D = $procmux$432_Y, Q = \counter).
+Adding SRST signal on $procdff$780 ($dff) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus (D = $procmux$446_Y, Q = \CS_RAM_N, rval = 1'1).
+Adding EN signal on $auto$ff.cc:266:slice$989 ($sdff) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus (D = $procmux$446_Y, Q = \CS_RAM_N).
+Adding SRST signal on $procdff$779 ($dff) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus (D = $procmux$465_Y, Q = \CS_FLASH_N, rval = 1'1).
+Adding EN signal on $auto$ff.cc:266:slice$1001 ($sdff) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus (D = $procmux$465_Y, Q = \CS_FLASH_N).
+Adding SRST signal on $procdff$778 ($dff) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus (D = $procmux$484_Y, Q = \busy, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$1013 ($sdff) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus (D = $procmux$484_Y, Q = \busy).
+Adding SRST signal on $procdff$777 ($dff) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus (D = $procmux$524_Y, Q = \rdata, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$1029 ($sdff) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus (D = $procmux$510_Y, Q = \rdata).
+Adding SRST signal on $procdff$775 ($dff) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus (D = $procmux$555_Y, Q = \CLK, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$1037 ($sdff) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus (D = $procmux$555_Y, Q = \CLK).
+Setting constant 0-bit at position 56 on $auto$ff.cc:266:slice$930 ($sdffe) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+Setting constant 0-bit at position 58 on $auto$ff.cc:266:slice$930 ($sdffe) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+Setting constant 0-bit at position 59 on $auto$ff.cc:266:slice$930 ($sdffe) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+Setting constant 0-bit at position 60 on $auto$ff.cc:266:slice$930 ($sdffe) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+Setting constant 0-bit at position 61 on $auto$ff.cc:266:slice$930 ($sdffe) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+Setting constant 0-bit at position 62 on $auto$ff.cc:266:slice$930 ($sdffe) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+Setting constant 0-bit at position 63 on $auto$ff.cc:266:slice$930 ($sdffe) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+Adding SRST signal on $procdff$806 ($dff) from module FemtoRV32 (D = $procmux$757_Y, Q = \aluShamt, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:266:slice$1046 ($sdff) from module FemtoRV32 (D = $procmux$757_Y, Q = \aluShamt).
+Adding EN signal on $procdff$805 ($dff) from module FemtoRV32 (D = $procmux$766_Y, Q = \aluReg).
+Adding SRST signal on $procdff$804 ($dff) from module FemtoRV32 (D = $procmux$748_Y, Q = \irq_pending, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$1061 ($sdff) from module FemtoRV32 (D = $procmux$748_Y, Q = \irq_pending).
+Adding SRST signal on $procdff$803 ($dff) from module FemtoRV32 (D = \irq_sync, Q = \irq_prev, rval = 1'0).
+Adding SRST signal on $procdff$802 ($dff) from module FemtoRV32 (D = \irq_meta, Q = \irq_sync, rval = 1'0).
+Adding SRST signal on $procdff$801 ($dff) from module FemtoRV32 (D = \irq, Q = \irq_meta, rval = 1'0).
+Adding SRST signal on $procdff$799 ($dff) from module FemtoRV32 (D = $procmux$640_Y, Q = \instr, rval = 30'000000000000000000000000000100).
+Adding EN signal on $auto$ff.cc:266:slice$1068 ($sdff) from module FemtoRV32 (D = \mem_rdata [31:2], Q = \instr).
+Adding SRST signal on $procdff$798 ($dff) from module FemtoRV32 (D = $procmux$656_Y, Q = \PC, rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1074 ($sdff) from module FemtoRV32 (D = $procmux$656_Y, Q = \PC).
+Adding SRST signal on $procdff$797 ($dff) from module FemtoRV32 (D = $procmux$668_Y, Q = \rs2, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$1082 ($sdff) from module FemtoRV32 (D = $ternary$rtl/femtorv32_quark.v:534$151_Y, Q = \rs2).
+Adding SRST signal on $procdff$796 ($dff) from module FemtoRV32 (D = $procmux$676_Y, Q = \rs1, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$1084 ($sdff) from module FemtoRV32 (D = $ternary$rtl/femtorv32_quark.v:531$149_Y, Q = \rs1).
+Adding SRST signal on $procdff$795 ($dff) from module FemtoRV32 (D = $procmux$686_Y, Q = \in_irq, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$1086 ($sdff) from module FemtoRV32 (D = $procmux$686_Y, Q = \in_irq).
+Adding SRST signal on $procdff$794 ($dff) from module FemtoRV32 (D = $procmux$702_Y, Q = \irq_enabled, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$1096 ($sdff) from module FemtoRV32 (D = 1'1, Q = \irq_enabled).
+Adding SRST signal on $procdff$793 ($dff) from module FemtoRV32 (D = $procmux$716_Y, Q = \mepc, rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1100 ($sdff) from module FemtoRV32 (D = $procmux$716_Y, Q = \mepc).
+Adding SRST signal on $procdff$792 ($dff) from module FemtoRV32 (D = $procmux$732_Y, Q = \mtvec, rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1114 ($sdff) from module FemtoRV32 (D = { \csr_new [23:2] 2'00 }, Q = \mtvec).
+Adding SRST signal on $procdff$791 ($dff) from module FemtoRV32 (D = $and$rtl/femtorv32_quark.v:543$152_Y, Q = \mem_wmask, rval = 4'0000).
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$1115 ($sdffe) from module FemtoRV32.
+Setting constant 0-bit at position 1 on $auto$ff.cc:266:slice$1115 ($sdffe) from module FemtoRV32.
+Adding SRST signal on $procdff$774 ($dff) from module soc_unificado (D = $procmux$284_Y, Q = \ram_data, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$1122 ($sdff) from module soc_unificado (D = $ternary$rtl/soc_unificado.v:120$231_Y, Q = \ram_data).
+Adding SRST signal on $procdff$773 ($dff) from module soc_unificado (D = $procmux$292_Y, Q = \read_stack, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$1124 ($sdff) from module soc_unificado (D = \stack_hit, Q = \read_stack).
+Adding SRST signal on $procdff$772 ($dff) from module soc_unificado (D = $procmux$297_Y, Q = \read_pending, rval = 1'0).
+Adding SRST signal on $procdff$771 ($dff) from module soc_unificado (D = $procmux$269_Y, Q = \status, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$1135 ($sdff) from module soc_unificado (D = \mem_wdata, Q = \status).
+
+9.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \soc_unificado..
+Finding unused cells or wires in module \stack_ram..
+Finding unused cells or wires in module \variable_ram..
+Removed 62 unused cells and 78 unused wires.
+<suppressed ~65 debug messages>
+
+9.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+<suppressed ~9 debug messages>
+Optimizing module FemtoRV32.
+<suppressed ~6 debug messages>
+Optimizing module soc_unificado.
+Optimizing module stack_ram.
+Optimizing module variable_ram.
+
+9.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \soc_unificado..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \stack_ram..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \variable_ram..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~53 debug messages>
+
+9.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+  Optimizing cells in module \FemtoRV32.
+  Optimizing cells in module \soc_unificado.
+  Optimizing cells in module \stack_ram.
+  Optimizing cells in module \variable_ram.
+Performed a total of 0 changes.
+
+9.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus'.
+<suppressed ~90 debug messages>
+Finding identical cells in module `\FemtoRV32'.
+<suppressed ~21 debug messages>
+Finding identical cells in module `\soc_unificado'.
+Finding identical cells in module `\stack_ram'.
+Finding identical cells in module `\variable_ram'.
+Removed a total of 37 cells.
+
+9.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \soc_unificado..
+Finding unused cells or wires in module \stack_ram..
+Finding unused cells or wires in module \variable_ram..
+Removed 0 unused cells and 37 unused wires.
+<suppressed ~2 debug messages>
+
+9.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+Optimizing module FemtoRV32.
+Optimizing module soc_unificado.
+Optimizing module stack_ram.
+Optimizing module variable_ram.
+
+9.8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \soc_unificado..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \stack_ram..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \variable_ram..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~55 debug messages>
+
+9.8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+  Optimizing cells in module \FemtoRV32.
+  Optimizing cells in module \soc_unificado.
+  Optimizing cells in module \stack_ram.
+  Optimizing cells in module \variable_ram.
+Performed a total of 0 changes.
+
+9.8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus'.
+Finding identical cells in module `\FemtoRV32'.
+Finding identical cells in module `\soc_unificado'.
+Finding identical cells in module `\stack_ram'.
+Finding identical cells in module `\variable_ram'.
+Removed a total of 0 cells.
+
+9.8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \soc_unificado..
+Finding unused cells or wires in module \stack_ram..
+Finding unused cells or wires in module \variable_ram..
+
+9.8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+Optimizing module FemtoRV32.
+Optimizing module soc_unificado.
+Optimizing module stack_ram.
+Optimizing module variable_ram.
+
+9.8.23. Finished OPT passes. (There is nothing left to do.)
+
+9.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 7 bits (of 8) from mux cell $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$ternary$rtl/MappedSPIBus.v:121$257 ($mux).
+Removed top 26 bits (of 32) from port B of cell $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$ge$rtl/MappedSPIBus.v:142$261 ($ge).
+Removed top 1 bits (of 2) from port B of cell $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$auto$opt_dff.cc:195:make_patterns_logic$1022 ($ne).
+Removed top 5 bits (of 64) from mux cell $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$procmux$388 ($mux).
+Removed top 1 bits (of 2) from port B of cell $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$auto$opt_dff.cc:195:make_patterns_logic$1010 ($ne).
+Removed top 1 bits (of 4) from port B of cell $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$auto$opt_dff.cc:195:make_patterns_logic$1006 ($ne).
+Removed top 1 bits (of 2) from port B of cell $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$auto$opt_dff.cc:195:make_patterns_logic$918 ($ne).
+Removed top 1 bits (of 4) from port B of cell $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$auto$fsm_map.cc:77:implement_pattern_cache$850 ($eq).
+Removed top 1 bits (of 2) from port B of cell $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$auto$fsm_map.cc:77:implement_pattern_cache$858 ($eq).
+Removed top 1 bits (of 4) from port B of cell $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$auto$opt_dff.cc:195:make_patterns_logic$936 ($ne).
+Removed top 1 bits (of 2) from port B of cell $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$auto$fsm_map.cc:77:implement_pattern_cache$832 ($eq).
+Removed top 5 bits (of 64) from wire $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$procmux$388_Y.
+Removed top 7 bits (of 8) from wire $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.$ternary$rtl/MappedSPIBus.v:121$257_Y.
+Removed top 6 bits (of 64) from wire $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.write_frame.
+Removed top 7 bits (of 8) from port A of cell FemtoRV32.$shl$rtl/femtorv32_quark.v:69$1 ($shl).
+Removed top 2 bits (of 5) from port B of cell FemtoRV32.$eq$rtl/femtorv32_quark.v:82$3 ($eq).
+Removed top 1 bits (of 5) from port B of cell FemtoRV32.$eq$rtl/femtorv32_quark.v:83$4 ($eq).
+Removed top 1 bits (of 5) from port B of cell FemtoRV32.$eq$rtl/femtorv32_quark.v:84$5 ($eq).
+Removed top 1 bits (of 5) from port B of cell FemtoRV32.$eq$rtl/femtorv32_quark.v:88$8 ($eq).
+Removed top 2 bits (of 5) from port B of cell FemtoRV32.$eq$rtl/femtorv32_quark.v:89$9 ($eq).
+Removed top 2 bits (of 12) from port B of cell FemtoRV32.$eq$rtl/femtorv32_quark.v:106$12 ($eq).
+Removed top 2 bits (of 12) from port B of cell FemtoRV32.$eq$rtl/femtorv32_quark.v:109$13 ($eq).
+Removed top 2 bits (of 3) from port B of cell FemtoRV32.$eq$rtl/femtorv32_quark.v:112$14 ($eq).
+Removed top 1 bits (of 3) from port B of cell FemtoRV32.$eq$rtl/femtorv32_quark.v:115$16 ($eq).
+Removed top 2 bits (of 30) from port B of cell FemtoRV32.$eq$rtl/femtorv32_quark.v:122$21 ($eq).
+Removed top 8 bits (of 32) from port A of cell FemtoRV32.$or$rtl/femtorv32_quark.v:128$23 ($or).
+Removed top 8 bits (of 32) from mux cell FemtoRV32.$ternary$rtl/femtorv32_quark.v:128$24 ($mux).
+Removed top 1 bits (of 33) from port B of cell FemtoRV32.$add$rtl/femtorv32_quark.v:206$45 ($add).
+Removed top 32 bits (of 33) from port B of cell FemtoRV32.$add$rtl/femtorv32_quark.v:206$46 ($add).
+Removed top 31 bits (of 32) from mux cell FemtoRV32.$ternary$rtl/femtorv32_quark.v:219$53 ($mux).
+Removed top 31 bits (of 32) from port B of cell FemtoRV32.$or$rtl/femtorv32_quark.v:218$54 ($or).
+Removed top 31 bits (of 32) from mux cell FemtoRV32.$ternary$rtl/femtorv32_quark.v:220$55 ($mux).
+Removed top 31 bits (of 32) from port B of cell FemtoRV32.$or$rtl/femtorv32_quark.v:218$56 ($or).
+Removed top 31 bits (of 32) from port B of cell FemtoRV32.$sub$rtl/femtorv32_quark.v:244$72 ($sub).
+Removed top 27 bits (of 32) from port Y of cell FemtoRV32.$sub$rtl/femtorv32_quark.v:244$72 ($sub).
+Removed top 29 bits (of 32) from port B of cell FemtoRV32.$add$rtl/femtorv32_quark.v:271$90 ($add).
+Removed top 8 bits (of 32) from port Y of cell FemtoRV32.$add$rtl/femtorv32_quark.v:271$90 ($add).
+Removed top 19 bits (of 24) from mux cell FemtoRV32.$ternary$rtl/femtorv32_quark.v:283$94 ($mux).
+Removed top 8 bits (of 32) from mux cell FemtoRV32.$ternary$rtl/femtorv32_quark.v:297$103 ($mux).
+Removed top 8 bits (of 32) from port B of cell FemtoRV32.$or$rtl/femtorv32_quark.v:294$104 ($or).
+Removed top 8 bits (of 32) from mux cell FemtoRV32.$ternary$rtl/femtorv32_quark.v:298$107 ($mux).
+Removed top 8 bits (of 32) from port B of cell FemtoRV32.$or$rtl/femtorv32_quark.v:294$108 ($or).
+Removed top 1 bits (of 2) from port B of cell FemtoRV32.$eq$rtl/femtorv32_quark.v:315$112 ($eq).
+Removed top 2 bits (of 4) from mux cell FemtoRV32.$ternary$rtl/femtorv32_quark.v:353$125 ($mux).
+Removed top 31 bits (of 32) from port B of cell FemtoRV32.$add$rtl/femtorv32_quark.v:680$181 ($add).
+Removed top 1 bits (of 2) from port B of cell FemtoRV32.$auto$fsm_map.cc:77:implement_pattern_cache$894 ($eq).
+Removed top 1 bits (of 2) from port B of cell FemtoRV32.$auto$fsm_map.cc:77:implement_pattern_cache$903 ($eq).
+Removed top 8 bits (of 32) from mux cell FemtoRV32.$procmux$568 ($mux).
+Removed top 8 bits (of 32) from mux cell FemtoRV32.$procmux$574 ($mux).
+Removed top 1 bits (of 2) from port B of cell FemtoRV32.$auto$fsm_map.cc:77:implement_pattern_cache$881 ($eq).
+Removed top 1 bits (of 3) from port B of cell FemtoRV32.$auto$opt_dff.cc:195:make_patterns_logic$1051 ($ne).
+Removed top 8 bits (of 32) from port Y of cell FemtoRV32.$or$rtl/femtorv32_quark.v:128$23 ($or).
+Removed top 8 bits (of 32) from port B of cell FemtoRV32.$or$rtl/femtorv32_quark.v:128$23 ($or).
+Removed top 8 bits (of 32) from wire FemtoRV32.$2\mem_addr[31:0].
+Removed top 8 bits (of 32) from wire FemtoRV32.$or$rtl/femtorv32_quark.v:128$23_Y.
+Removed top 27 bits (of 32) from wire FemtoRV32.$sub$rtl/femtorv32_quark.v:244$72_Y.
+Removed top 31 bits (of 32) from wire FemtoRV32.$ternary$rtl/femtorv32_quark.v:219$53_Y.
+Removed top 31 bits (of 32) from wire FemtoRV32.$ternary$rtl/femtorv32_quark.v:220$55_Y.
+Removed top 8 bits (of 32) from wire FemtoRV32.$ternary$rtl/femtorv32_quark.v:297$103_Y.
+Removed top 8 bits (of 32) from wire FemtoRV32.$ternary$rtl/femtorv32_quark.v:298$107_Y.
+Removed top 2 bits (of 4) from wire FemtoRV32.$ternary$rtl/femtorv32_quark.v:353$125_Y.
+Removed top 8 bits (of 32) from wire FemtoRV32.csr_new.
+Removed top 8 bits (of 32) from wire FemtoRV32.csr_read.
+Removed top 15 bits (of 16) from port B of cell soc_unificado.$eq$rtl/soc_unificado.v:41$217 ($eq).
+Removed top 9 bits (of 32) from port B of cell soc_unificado.$eq$rtl/soc_unificado.v:163$245 ($eq).
+Removed top 14 bits (of 25) from port B of cell stack_ram.$eq$rtl/stack_ram.v:19$203 ($eq).
+Removed top 14 bits (of 26) from port B of cell variable_ram.$eq$rtl/variable_ram.v:19$209 ($eq).
+
+9.10. Executing PEEPOPT pass (run peephole optimizers).
+
+9.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \soc_unificado..
+Finding unused cells or wires in module \stack_ram..
+Finding unused cells or wires in module \variable_ram..
+Removed 0 unused cells and 14 unused wires.
+<suppressed ~2 debug messages>
+
+9.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus:
+  creating $macc model for $add$rtl/MappedSPIBus.v:147$263 ($add).
+  creating $macc model for $add$rtl/MappedSPIBus.v:196$266 ($add).
+  creating $alu model for $macc $add$rtl/MappedSPIBus.v:196$266.
+  creating $alu model for $macc $add$rtl/MappedSPIBus.v:147$263.
+  creating $alu model for $ge$rtl/MappedSPIBus.v:142$261 ($ge): new $alu
+  creating $alu cell for $ge$rtl/MappedSPIBus.v:142$261: $auto$alumacc.cc:495:replace_alu$1151
+  creating $alu cell for $add$rtl/MappedSPIBus.v:147$263: $auto$alumacc.cc:495:replace_alu$1164
+  creating $alu cell for $add$rtl/MappedSPIBus.v:196$266: $auto$alumacc.cc:495:replace_alu$1167
+  created 3 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module FemtoRV32:
+  creating $macc model for $add$rtl/femtorv32_quark.v:202$43 ($add).
+  creating $macc model for $add$rtl/femtorv32_quark.v:206$45 ($add).
+  creating $macc model for $add$rtl/femtorv32_quark.v:206$46 ($add).
+  creating $macc model for $add$rtl/femtorv32_quark.v:271$90 ($add).
+  creating $macc model for $add$rtl/femtorv32_quark.v:276$93 ($add).
+  creating $macc model for $add$rtl/femtorv32_quark.v:282$95 ($add).
+  creating $macc model for $add$rtl/femtorv32_quark.v:680$181 ($add).
+  creating $macc model for $sub$rtl/femtorv32_quark.v:244$72 ($sub).
+  merging $macc model for $add$rtl/femtorv32_quark.v:206$45 into $add$rtl/femtorv32_quark.v:206$46.
+  creating $alu model for $macc $add$rtl/femtorv32_quark.v:680$181.
+  creating $alu model for $macc $add$rtl/femtorv32_quark.v:282$95.
+  creating $alu model for $macc $add$rtl/femtorv32_quark.v:276$93.
+  creating $alu model for $macc $add$rtl/femtorv32_quark.v:271$90.
+  creating $alu model for $macc $add$rtl/femtorv32_quark.v:206$46.
+  creating $alu model for $macc $sub$rtl/femtorv32_quark.v:244$72.
+  creating $alu model for $macc $add$rtl/femtorv32_quark.v:202$43.
+  creating $alu cell for $add$rtl/femtorv32_quark.v:202$43: $auto$alumacc.cc:495:replace_alu$1170
+  creating $alu cell for $sub$rtl/femtorv32_quark.v:244$72: $auto$alumacc.cc:495:replace_alu$1173
+  creating $alu cell for $add$rtl/femtorv32_quark.v:206$46: $auto$alumacc.cc:495:replace_alu$1176
+  creating $alu cell for $add$rtl/femtorv32_quark.v:271$90: $auto$alumacc.cc:495:replace_alu$1179
+  creating $alu cell for $add$rtl/femtorv32_quark.v:276$93: $auto$alumacc.cc:495:replace_alu$1182
+  creating $alu cell for $add$rtl/femtorv32_quark.v:282$95: $auto$alumacc.cc:495:replace_alu$1185
+  creating $alu cell for $add$rtl/femtorv32_quark.v:680$181: $auto$alumacc.cc:495:replace_alu$1188
+  created 7 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module soc_unificado:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module stack_ram:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module variable_ram:
+  created 0 $alu and 0 $macc cells.
+
+9.13. Executing SHARE pass (SAT-based resource sharing).
+
+9.14. Executing OPT pass (performing simple optimizations).
+
+9.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+Optimizing module FemtoRV32.
+Optimizing module soc_unificado.
+Optimizing module stack_ram.
+Optimizing module variable_ram.
+
+9.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus'.
+Finding identical cells in module `\FemtoRV32'.
+Finding identical cells in module `\soc_unificado'.
+Finding identical cells in module `\stack_ram'.
+Finding identical cells in module `\variable_ram'.
+Removed a total of 0 cells.
+
+9.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \soc_unificado..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \stack_ram..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \variable_ram..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~55 debug messages>
+
+9.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+  Optimizing cells in module \FemtoRV32.
+  Optimizing cells in module \soc_unificado.
+  Optimizing cells in module \stack_ram.
+  Optimizing cells in module \variable_ram.
+Performed a total of 0 changes.
+
+9.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus'.
+Finding identical cells in module `\FemtoRV32'.
+Finding identical cells in module `\soc_unificado'.
+Finding identical cells in module `\stack_ram'.
+Finding identical cells in module `\variable_ram'.
+Removed a total of 0 cells.
+
+9.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \soc_unificado..
+Finding unused cells or wires in module \stack_ram..
+Finding unused cells or wires in module \variable_ram..
+Removed 1 unused cells and 2 unused wires.
+<suppressed ~3 debug messages>
+
+9.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+Optimizing module FemtoRV32.
+Optimizing module soc_unificado.
+Optimizing module stack_ram.
+Optimizing module variable_ram.
+
+9.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \soc_unificado..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \stack_ram..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \variable_ram..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~55 debug messages>
+
+9.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+  Optimizing cells in module \FemtoRV32.
+  Optimizing cells in module \soc_unificado.
+  Optimizing cells in module \stack_ram.
+  Optimizing cells in module \variable_ram.
+Performed a total of 0 changes.
+
+9.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus'.
+Finding identical cells in module `\FemtoRV32'.
+Finding identical cells in module `\soc_unificado'.
+Finding identical cells in module `\stack_ram'.
+Finding identical cells in module `\variable_ram'.
+Removed a total of 0 cells.
+
+9.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \soc_unificado..
+Finding unused cells or wires in module \stack_ram..
+Finding unused cells or wires in module \variable_ram..
+
+9.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+Optimizing module FemtoRV32.
+Optimizing module soc_unificado.
+Optimizing module stack_ram.
+Optimizing module variable_ram.
+
+9.14.16. Finished OPT passes. (There is nothing left to do.)
+
+9.15. Executing MEMORY pass.
+
+9.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+9.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+9.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+9.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+9.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+9.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \soc_unificado..
+Finding unused cells or wires in module \stack_ram..
+Finding unused cells or wires in module \variable_ram..
+
+9.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+9.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+9.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \soc_unificado..
+Finding unused cells or wires in module \stack_ram..
+Finding unused cells or wires in module \variable_ram..
+
+9.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+9.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \soc_unificado..
+Finding unused cells or wires in module \stack_ram..
+Finding unused cells or wires in module \variable_ram..
+
+9.17. Executing OPT pass (performing simple optimizations).
+
+9.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+<suppressed ~41 debug messages>
+Optimizing module FemtoRV32.
+<suppressed ~44 debug messages>
+Optimizing module soc_unificado.
+<suppressed ~1 debug messages>
+Optimizing module stack_ram.
+Optimizing module variable_ram.
+
+9.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus'.
+Finding identical cells in module `\FemtoRV32'.
+Finding identical cells in module `\soc_unificado'.
+Finding identical cells in module `\stack_ram'.
+Finding identical cells in module `\variable_ram'.
+Removed a total of 0 cells.
+
+9.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $auto$ff.cc:266:slice$1075 ($sdffe) from module FemtoRV32 (D = $procmux$656_Y [1:0], Q = \PC [1:0]).
+
+9.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \soc_unificado..
+Finding unused cells or wires in module \stack_ram..
+Finding unused cells or wires in module \variable_ram..
+Removed 0 unused cells and 52 unused wires.
+<suppressed ~3 debug messages>
+
+9.17.5. Rerunning OPT passes. (Removed registers in this run.)
+
+9.17.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+Optimizing module FemtoRV32.
+<suppressed ~1 debug messages>
+Optimizing module soc_unificado.
+Optimizing module stack_ram.
+Optimizing module variable_ram.
+
+9.17.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus'.
+Finding identical cells in module `\FemtoRV32'.
+Finding identical cells in module `\soc_unificado'.
+Finding identical cells in module `\stack_ram'.
+Finding identical cells in module `\variable_ram'.
+Removed a total of 0 cells.
+
+9.17.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.17.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \soc_unificado..
+Finding unused cells or wires in module \stack_ram..
+Finding unused cells or wires in module \variable_ram..
+
+9.17.10. Finished fast OPT passes.
+
+9.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+9.19. Executing OPT pass (performing simple optimizations).
+
+9.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+Optimizing module FemtoRV32.
+Optimizing module soc_unificado.
+Optimizing module stack_ram.
+Optimizing module variable_ram.
+
+9.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus'.
+Finding identical cells in module `\FemtoRV32'.
+Finding identical cells in module `\soc_unificado'.
+Finding identical cells in module `\stack_ram'.
+Finding identical cells in module `\variable_ram'.
+Removed a total of 0 cells.
+
+9.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \soc_unificado..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \stack_ram..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \variable_ram..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~46 debug messages>
+
+9.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+    Consolidated identical input bits for $mux cell $procmux$388:
+      Old ports: A={ 2'01 $auto$wreduce.cc:514:run$1138 [0] \address $ternary$rtl/MappedSPIBus.v:123$256_Y }, B=59'11000000000000000000000000000000000000000000000000000000000, Y=$auto$wreduce.cc:514:run$1137 [58:0]
+      New ports: A={ 1'0 $auto$wreduce.cc:514:run$1138 [0] \address $ternary$rtl/MappedSPIBus.v:123$256_Y }, B=58'1000000000000000000000000000000000000000000000000000000000, Y={ $auto$wreduce.cc:514:run$1137 [58] $auto$wreduce.cc:514:run$1137 [56:0] }
+      New connections: $auto$wreduce.cc:514:run$1137 [57] = 1'1
+    Consolidated identical input bits for $mux cell $procmux$403:
+      Old ports: A=7'1000000, B=7'0001000, Y=$procmux$403_Y
+      New ports: A=2'10, B=2'01, Y={ $procmux$403_Y [6] $procmux$403_Y [3] }
+      New connections: { $procmux$403_Y [5:4] $procmux$403_Y [2:0] } = 5'00000
+    New ctrl vector for $pmux cell $procmux$415: \state [2]
+    New ctrl vector for $pmux cell $procmux$446: { \state [0] \state [1] }
+    New ctrl vector for $pmux cell $procmux$465: \state [0]
+    New ctrl vector for $pmux cell $procmux$484: \state [0]
+  Optimizing cells in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+    Consolidated identical input bits for $mux cell $procmux$400:
+      Old ports: A=$procmux$403_Y, B=7'1000000, Y=$procmux$400_Y
+      New ports: A={ $procmux$403_Y [6] $procmux$403_Y [3] }, B=2'10, Y={ $procmux$400_Y [6] $procmux$400_Y [3] }
+      New connections: { $procmux$400_Y [5:4] $procmux$400_Y [2:0] } = 5'00000
+  Optimizing cells in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+  Optimizing cells in module \FemtoRV32.
+    New input vector for $reduce_and cell $auto$opt_dff.cc:220:make_patterns_logic$1217: { $auto$opt_dff.cc:194:make_patterns_logic$1214 $auto$opt_dff.cc:194:make_patterns_logic$1076 $auto$opt_dff.cc:194:make_patterns_logic$1078 }
+    Consolidated identical input bits for $mux cell $ternary$rtl/femtorv32_quark.v:277$91:
+      Old ports: A={ \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [5] \instr [28:23] \instr [9:6] 1'0 }, B={ \instr [21:10] 12'000000000000 }, Y=$ternary$rtl/femtorv32_quark.v:277$91_Y
+      New ports: A={ \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [5] \instr [28:23] \instr [9:6] }, B={ \instr [21:10] 11'00000000000 }, Y=$ternary$rtl/femtorv32_quark.v:277$91_Y [23:1]
+      New connections: $ternary$rtl/femtorv32_quark.v:277$91_Y [0] = 1'0
+    Consolidated identical input bits for $mux cell $ternary$rtl/femtorv32_quark.v:295$98:
+      Old ports: A=0, B={ \instr [29:10] 12'000000000000 }, Y=$ternary$rtl/femtorv32_quark.v:295$98_Y
+      New ports: A=20'00000000000000000000, B=\instr [29:10], Y=$ternary$rtl/femtorv32_quark.v:295$98_Y [31:12]
+      New connections: $ternary$rtl/femtorv32_quark.v:295$98_Y [11:0] = 12'000000000000
+    Consolidated identical input bits for $mux cell $ternary$rtl/femtorv32_quark.v:352$124:
+      Old ports: A=4'0100, B=4'1000, Y=$ternary$rtl/femtorv32_quark.v:352$124_Y
+      New ports: A=2'01, B=2'10, Y=$ternary$rtl/femtorv32_quark.v:352$124_Y [3:2]
+      New connections: $ternary$rtl/femtorv32_quark.v:352$124_Y [1:0] = 2'00
+    Consolidated identical input bits for $mux cell $ternary$rtl/femtorv32_quark.v:356$127:
+      Old ports: A=4'0011, B=4'1100, Y=$ternary$rtl/femtorv32_quark.v:356$127_Y
+      New ports: A=2'01, B=2'10, Y={ $ternary$rtl/femtorv32_quark.v:356$127_Y [2] $ternary$rtl/femtorv32_quark.v:356$127_Y [0] }
+      New connections: { $ternary$rtl/femtorv32_quark.v:356$127_Y [3] $ternary$rtl/femtorv32_quark.v:356$127_Y [1] } = { $ternary$rtl/femtorv32_quark.v:356$127_Y [2] $ternary$rtl/femtorv32_quark.v:356$127_Y [0] }
+  Optimizing cells in module \FemtoRV32.
+    Consolidated identical input bits for $mux cell $ternary$rtl/femtorv32_quark.v:276$92:
+      Old ports: A=$ternary$rtl/femtorv32_quark.v:277$91_Y, B={ \instr [29] \instr [29] \instr [29] \instr [29] \instr [17:10] \instr [18] \instr [28:19] 1'0 }, Y=$ternary$rtl/femtorv32_quark.v:276$92_Y
+      New ports: A=$ternary$rtl/femtorv32_quark.v:277$91_Y [23:1], B={ \instr [29] \instr [29] \instr [29] \instr [29] \instr [17:10] \instr [18] \instr [28:19] }, Y=$ternary$rtl/femtorv32_quark.v:276$92_Y [23:1]
+      New connections: $ternary$rtl/femtorv32_quark.v:276$92_Y [0] = 1'0
+    Consolidated identical input bits for $mux cell $ternary$rtl/femtorv32_quark.v:355$128:
+      Old ports: A=4'1111, B=$ternary$rtl/femtorv32_quark.v:356$127_Y, Y=$ternary$rtl/femtorv32_quark.v:355$128_Y
+      New ports: A=2'11, B={ $ternary$rtl/femtorv32_quark.v:356$127_Y [2] $ternary$rtl/femtorv32_quark.v:356$127_Y [0] }, Y={ $ternary$rtl/femtorv32_quark.v:355$128_Y [2] $ternary$rtl/femtorv32_quark.v:355$128_Y [0] }
+      New connections: { $ternary$rtl/femtorv32_quark.v:355$128_Y [3] $ternary$rtl/femtorv32_quark.v:355$128_Y [1] } = { $ternary$rtl/femtorv32_quark.v:355$128_Y [2] $ternary$rtl/femtorv32_quark.v:355$128_Y [0] }
+  Optimizing cells in module \FemtoRV32.
+  Optimizing cells in module \soc_unificado.
+  Optimizing cells in module \stack_ram.
+  Optimizing cells in module \variable_ram.
+Performed a total of 14 changes.
+
+9.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus'.
+Finding identical cells in module `\FemtoRV32'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\soc_unificado'.
+Finding identical cells in module `\stack_ram'.
+Finding identical cells in module `\variable_ram'.
+Removed a total of 1 cells.
+
+9.19.6. Executing OPT_SHARE pass.
+
+9.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \soc_unificado..
+Finding unused cells or wires in module \stack_ram..
+Finding unused cells or wires in module \variable_ram..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+9.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+<suppressed ~1 debug messages>
+Optimizing module FemtoRV32.
+<suppressed ~6 debug messages>
+Optimizing module soc_unificado.
+Optimizing module stack_ram.
+Optimizing module variable_ram.
+
+9.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \soc_unificado..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \stack_ram..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \variable_ram..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~45 debug messages>
+
+9.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+  Optimizing cells in module \FemtoRV32.
+  Optimizing cells in module \soc_unificado.
+  Optimizing cells in module \stack_ram.
+  Optimizing cells in module \variable_ram.
+Performed a total of 0 changes.
+
+9.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus'.
+Finding identical cells in module `\FemtoRV32'.
+Finding identical cells in module `\soc_unificado'.
+Finding identical cells in module `\stack_ram'.
+Finding identical cells in module `\variable_ram'.
+Removed a total of 0 cells.
+
+9.19.14. Executing OPT_SHARE pass.
+
+9.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$964 ($sdffe) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+Setting constant 0-bit at position 1 on $auto$ff.cc:266:slice$964 ($sdffe) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+Setting constant 0-bit at position 2 on $auto$ff.cc:266:slice$964 ($sdffe) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+Setting constant 0-bit at position 4 on $auto$ff.cc:266:slice$964 ($sdffe) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+Setting constant 0-bit at position 5 on $auto$ff.cc:266:slice$964 ($sdffe) from module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+Adding EN signal on $auto$ff.cc:266:slice$1213 ($sdffe) from module FemtoRV32 (D = $procmux$656_Y [0], Q = \PC [0]).
+
+9.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \soc_unificado..
+Finding unused cells or wires in module \stack_ram..
+Finding unused cells or wires in module \variable_ram..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~2 debug messages>
+
+9.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+Optimizing module FemtoRV32.
+Optimizing module soc_unificado.
+Optimizing module stack_ram.
+Optimizing module variable_ram.
+
+9.19.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.19.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \soc_unificado..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \stack_ram..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \variable_ram..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~45 debug messages>
+
+9.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+  Optimizing cells in module \FemtoRV32.
+    New input vector for $reduce_and cell $auto$opt_dff.cc:220:make_patterns_logic$1227: { $auto$opt_dff.cc:194:make_patterns_logic$1214 $auto$opt_dff.cc:194:make_patterns_logic$1076 $auto$opt_dff.cc:194:make_patterns_logic$1078 $auto$opt_dff.cc:194:make_patterns_logic$1224 }
+    Consolidated identical input bits for $mux cell $procmux$648:
+      Old ports: A={ \PCplus4 [23:2] 2'x }, B={ \PCplusImm [23:1] 1'x }, Y=$procmux$648_Y
+      New ports: A={ \PCplus4 [23:2] 1'x }, B=\PCplusImm [23:1], Y=$procmux$648_Y [23:1]
+      New connections: $procmux$648_Y [0] = 1'x
+  Optimizing cells in module \FemtoRV32.
+  Optimizing cells in module \soc_unificado.
+  Optimizing cells in module \stack_ram.
+  Optimizing cells in module \variable_ram.
+Performed a total of 2 changes.
+
+9.19.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus'.
+Finding identical cells in module `\FemtoRV32'.
+Finding identical cells in module `\soc_unificado'.
+Finding identical cells in module `\stack_ram'.
+Finding identical cells in module `\variable_ram'.
+Removed a total of 0 cells.
+
+9.19.22. Executing OPT_SHARE pass.
+
+9.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \soc_unificado..
+Finding unused cells or wires in module \stack_ram..
+Finding unused cells or wires in module \variable_ram..
+
+9.19.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+Optimizing module FemtoRV32.
+Optimizing module soc_unificado.
+Optimizing module stack_ram.
+Optimizing module variable_ram.
+
+9.19.26. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.19.27. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \soc_unificado..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \stack_ram..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \variable_ram..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~45 debug messages>
+
+9.19.28. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+  Optimizing cells in module \FemtoRV32.
+  Optimizing cells in module \soc_unificado.
+  Optimizing cells in module \stack_ram.
+  Optimizing cells in module \variable_ram.
+Performed a total of 0 changes.
+
+9.19.29. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus'.
+Finding identical cells in module `\FemtoRV32'.
+Finding identical cells in module `\soc_unificado'.
+Finding identical cells in module `\stack_ram'.
+Finding identical cells in module `\variable_ram'.
+Removed a total of 0 cells.
+
+9.19.30. Executing OPT_SHARE pass.
+
+9.19.31. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.19.32. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \soc_unificado..
+Finding unused cells or wires in module \stack_ram..
+Finding unused cells or wires in module \variable_ram..
+
+9.19.33. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+Optimizing module FemtoRV32.
+Optimizing module soc_unificado.
+Optimizing module stack_ram.
+Optimizing module variable_ram.
+
+9.19.34. Finished OPT passes. (There is nothing left to do.)
+
+9.20. Executing TECHMAP pass (map to technology primitives).
+
+9.20.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+9.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $sdff.
+Using template $paramod$constmap:1b6115d36d46c0296d0024e3e3623593810ba834$paramod$3b3a66a7766bf28794ddcd35314b025da1fe57c8\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using template $paramod$dc04b7d98e503a7bab16fce2df70e6e2c5ca34d6\_90_alu for cells of type $alu.
+Using template $paramod$080e6a70eb8bfa1ccf22d9718e795074645029a4\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod$789c344356a154d2afc7b832b41d1067dbc946ba\_90_alu for cells of type $alu.
+Using template $paramod$448756c9a9dfaa49080ce4b90c6cc182883e181f\_90_alu for cells of type $alu.
+Using template $paramod$e82d3fc1811c5751348a3964470632b35a435fc7\_90_alu for cells of type $alu.
+Using template $paramod$6a42b6fefed750f8a1c58eab59479d960557103c\_90_alu for cells of type $alu.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $ne.
+Using template $paramod$c5c783b17ab1d780abfad8cfe6563a0a7b47a3b0\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $dffe.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010110 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100001 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010111 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011000 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using template $paramod$103b4016182df467cceab67bcf3e18e6361ec0fd\_90_alu for cells of type $alu.
+Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_90_alu for cells of type $alu.
+Using template $paramod$54a4503cc57b9df40b70c1899504d6aac2650719\_90_pmux for cells of type $pmux.
+Using template $paramod$ba698a254f9a5947e85cbe7beae6b161eefc5386\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000111 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~2838 debug messages>
+
+9.21. Executing OPT pass (performing simple optimizations).
+
+9.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+<suppressed ~162 debug messages>
+Optimizing module FemtoRV32.
+<suppressed ~931 debug messages>
+Optimizing module soc_unificado.
+<suppressed ~52 debug messages>
+Optimizing module stack_ram.
+<suppressed ~25 debug messages>
+Optimizing module variable_ram.
+<suppressed ~26 debug messages>
+
+9.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus'.
+<suppressed ~165 debug messages>
+Finding identical cells in module `\FemtoRV32'.
+<suppressed ~555 debug messages>
+Finding identical cells in module `\soc_unificado'.
+<suppressed ~66 debug messages>
+Finding identical cells in module `\stack_ram'.
+Finding identical cells in module `\variable_ram'.
+Removed a total of 262 cells.
+
+9.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \soc_unificado..
+Finding unused cells or wires in module \stack_ram..
+Finding unused cells or wires in module \variable_ram..
+Removed 147 unused cells and 958 unused wires.
+<suppressed ~156 debug messages>
+
+9.21.5. Finished fast OPT passes.
+
+9.22. Executing ABC pass (technology mapping using ABC).
+
+9.22.1. Extracting gate netlist of module `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus' to `<abc-temp-dir>/input.blif'..
+Extracted 563 gates and 796 wires to a netlist network with 231 inputs and 158 outputs.
+
+9.22.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.22.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      189
+ABC RESULTS:            ANDNOT cells:      101
+ABC RESULTS:               MUX cells:       93
+ABC RESULTS:              NAND cells:       12
+ABC RESULTS:               NOR cells:       11
+ABC RESULTS:               NOT cells:        6
+ABC RESULTS:                OR cells:       92
+ABC RESULTS:             ORNOT cells:       10
+ABC RESULTS:              XNOR cells:        4
+ABC RESULTS:               XOR cells:        6
+ABC RESULTS:        internal signals:      407
+ABC RESULTS:           input signals:      231
+ABC RESULTS:          output signals:      158
+Removing temp directory.
+
+9.22.2. Extracting gate netlist of module `\FemtoRV32' to `<abc-temp-dir>/input.blif'..
+Replacing 2 occurrences of constant undef bits with constant zero bits
+Extracted 2534 gates and 2879 wires to a netlist network with 342 inputs and 314 outputs.
+
+9.22.2.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.22.2.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       59
+ABC RESULTS:            ANDNOT cells:      858
+ABC RESULTS:               MUX cells:      510
+ABC RESULTS:              NAND cells:      115
+ABC RESULTS:               NOR cells:      161
+ABC RESULTS:               NOT cells:      183
+ABC RESULTS:                OR cells:      391
+ABC RESULTS:             ORNOT cells:       81
+ABC RESULTS:              XNOR cells:       42
+ABC RESULTS:               XOR cells:      202
+ABC RESULTS:        internal signals:     2223
+ABC RESULTS:           input signals:      342
+ABC RESULTS:          output signals:      314
+Removing temp directory.
+
+9.22.3. Extracting gate netlist of module `\soc_unificado' to `<abc-temp-dir>/input.blif'..
+Extracted 171 gates and 343 wires to a netlist network with 171 inputs and 74 outputs.
+
+9.22.3.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.22.3.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:            ANDNOT cells:       46
+ABC RESULTS:               MUX cells:       64
+ABC RESULTS:              NAND cells:        2
+ABC RESULTS:               NOR cells:        4
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:       39
+ABC RESULTS:             ORNOT cells:        3
+ABC RESULTS:        internal signals:       98
+ABC RESULTS:           input signals:      171
+ABC RESULTS:          output signals:       74
+Removing temp directory.
+
+9.22.4. Extracting gate netlist of module `\stack_ram' to `<abc-temp-dir>/input.blif'..
+Extracted 34 gates and 64 wires to a netlist network with 30 inputs and 3 outputs.
+
+9.22.4.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.22.4.2. Re-integrating ABC results.
+ABC RESULTS:            ANDNOT cells:        5
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:                OR cells:       19
+ABC RESULTS:             ORNOT cells:        2
+ABC RESULTS:        internal signals:       31
+ABC RESULTS:           input signals:       30
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+9.22.5. Extracting gate netlist of module `\variable_ram' to `<abc-temp-dir>/input.blif'..
+Extracted 34 gates and 65 wires to a netlist network with 31 inputs and 3 outputs.
+
+9.22.5.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.22.5.2. Re-integrating ABC results.
+ABC RESULTS:            ANDNOT cells:        5
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:                OR cells:       21
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:        internal signals:       31
+ABC RESULTS:           input signals:       31
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+9.23. Executing OPT pass (performing simple optimizations).
+
+9.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus.
+<suppressed ~1 debug messages>
+Optimizing module FemtoRV32.
+<suppressed ~85 debug messages>
+Optimizing module soc_unificado.
+<suppressed ~32 debug messages>
+Optimizing module stack_ram.
+Optimizing module variable_ram.
+
+9.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus'.
+Finding identical cells in module `\FemtoRV32'.
+<suppressed ~15 debug messages>
+Finding identical cells in module `\soc_unificado'.
+Finding identical cells in module `\stack_ram'.
+Finding identical cells in module `\variable_ram'.
+Removed a total of 5 cells.
+
+9.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus..
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \soc_unificado..
+Finding unused cells or wires in module \stack_ram..
+Finding unused cells or wires in module \variable_ram..
+Removed 0 unused cells and 1932 unused wires.
+<suppressed ~50 debug messages>
+
+9.23.5. Finished fast OPT passes.
+
+9.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `soc_unificado'. Setting top module to soc_unificado.
+
+9.24.1. Analyzing design hierarchy..
+Top module:  \soc_unificado
+Used module:     \FemtoRV32
+Used module:     $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus
+Used module:     \stack_ram
+Used module:     \variable_ram
+
+9.24.2. Analyzing design hierarchy..
+Top module:  \soc_unificado
+Used module:     \FemtoRV32
+Used module:     $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus
+Used module:     \stack_ram
+Used module:     \variable_ram
+Removed 0 unused modules.
+
+9.25. Printing statistics.
+
+=== $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus ===
+
+   Number of wires:                485
+   Number of wire bits:            800
+   Number of public wires:          24
+   Number of public wire bits:     276
+   Number of ports:                 14
+   Number of port bits:             99
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                730
+     $_ANDNOT_                     101
+     $_AND_                        189
+     $_DFF_P_                        3
+     $_MUX_                         93
+     $_NAND_                        12
+     $_NOR_                         11
+     $_NOT_                          6
+     $_ORNOT_                       10
+     $_OR_                          92
+     $_SDFFE_PN0P_                 201
+     $_SDFFE_PN1P_                   2
+     $_XNOR_                         4
+     $_XOR_                          6
+
+=== FemtoRV32 ===
+
+   Number of wires:               2504
+   Number of wire bits:           3244
+   Number of public wires:          40
+   Number of public wire bits:     718
+   Number of ports:                 10
+   Number of port bits:            106
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2846
+     $_ANDNOT_                     858
+     $_AND_                         59
+     $_DFFE_PP_                     32
+     $_DFF_P_                       37
+     $_MUX_                        510
+     $_NAND_                       115
+     $_NOR_                        158
+     $_NOT_                        183
+     $_ORNOT_                       81
+     $_OR_                         391
+     $_SDFFE_PN0P_                 171
+     $_SDFFE_PN1P_                   1
+     $_SDFF_PN0_                     7
+     $_XNOR_                        42
+     $_XOR_                        200
+     sky130_sram_32x32_1rw1r         1
+
+=== soc_unificado ===
+
+   Number of wires:                152
+   Number of wire bits:            403
+   Number of public wires:          27
+   Number of public wire bits:     278
+   Number of ports:                  9
+   Number of port bits:             40
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                231
+     $_ANDNOT_                      46
+     $_AND_                          1
+     $_MUX_                         64
+     $_NAND_                         2
+     $_NOR_                          4
+     $_NOT_                          2
+     $_ORNOT_                        3
+     $_OR_                          39
+     $_SDFFE_PN0P_                  65
+     $_SDFF_PP0_                     1
+     $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus      1
+     FemtoRV32                       1
+     stack_ram                       1
+     variable_ram                    1
+
+=== stack_ram ===
+
+   Number of wires:                 36
+   Number of wire bits:            164
+   Number of public wires:           8
+   Number of public wire bits:     136
+   Number of ports:                  7
+   Number of port bits:            103
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 30
+     $_ANDNOT_                       5
+     $_NAND_                         1
+     $_NOR_                          2
+     $_ORNOT_                        2
+     $_OR_                          19
+     sky130_sram_stack_32x32         1
+
+=== variable_ram ===
+
+   Number of wires:                 37
+   Number of wire bits:            165
+   Number of public wires:           8
+   Number of public wire bits:     136
+   Number of ports:                  7
+   Number of port bits:            103
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 31
+     $_ANDNOT_                       5
+     $_NAND_                         1
+     $_NOR_                          2
+     $_ORNOT_                        1
+     $_OR_                          21
+     sky130_sram_miniram_32x32       1
+
+=== design hierarchy ===
+
+   soc_unificado                     1
+     $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus      1
+     FemtoRV32                       1
+     stack_ram                       1
+     variable_ram                    1
+
+   Number of wires:               3214
+   Number of wire bits:           4776
+   Number of public wires:         107
+   Number of public wire bits:    1544
+   Number of ports:                 47
+   Number of port bits:            451
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3864
+     $_ANDNOT_                    1015
+     $_AND_                        249
+     $_DFFE_PP_                     32
+     $_DFF_P_                       40
+     $_MUX_                        667
+     $_NAND_                       131
+     $_NOR_                        177
+     $_NOT_                        191
+     $_ORNOT_                       97
+     $_OR_                         562
+     $_SDFFE_PN0P_                 437
+     $_SDFFE_PN1P_                   3
+     $_SDFF_PN0_                     7
+     $_SDFF_PP0_                     1
+     $_XNOR_                        46
+     $_XOR_                        206
+     sky130_sram_32x32_1rw1r         1
+     sky130_sram_miniram_32x32       1
+     sky130_sram_stack_32x32         1
+
+9.26. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus...
+Checking module FemtoRV32...
+Checking module soc_unificado...
+Checking module stack_ram...
+Checking module variable_ram...
+Found and reported 0 problems.
+
+10. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus...
+Checking module FemtoRV32...
+Checking module soc_unificado...
+Checking module stack_ram...
+Checking module variable_ram...
+Found and reported 0 problems.
+
+11. Printing statistics.
+
+=== $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus ===
+
+   Number of wires:                485
+   Number of wire bits:            800
+   Number of public wires:          24
+   Number of public wire bits:     276
+   Number of ports:                 14
+   Number of port bits:             99
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                730
+     $_ANDNOT_                     101
+     $_AND_                        189
+     $_DFF_P_                        3
+     $_MUX_                         93
+     $_NAND_                        12
+     $_NOR_                         11
+     $_NOT_                          6
+     $_ORNOT_                       10
+     $_OR_                          92
+     $_SDFFE_PN0P_                 201
+     $_SDFFE_PN1P_                   2
+     $_XNOR_                         4
+     $_XOR_                          6
+
+=== FemtoRV32 ===
+
+   Number of wires:               2504
+   Number of wire bits:           3244
+   Number of public wires:          40
+   Number of public wire bits:     718
+   Number of ports:                 10
+   Number of port bits:            106
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2846
+     $_ANDNOT_                     858
+     $_AND_                         59
+     $_DFFE_PP_                     32
+     $_DFF_P_                       37
+     $_MUX_                        510
+     $_NAND_                       115
+     $_NOR_                        158
+     $_NOT_                        183
+     $_ORNOT_                       81
+     $_OR_                         391
+     $_SDFFE_PN0P_                 171
+     $_SDFFE_PN1P_                   1
+     $_SDFF_PN0_                     7
+     $_XNOR_                        42
+     $_XOR_                        200
+     sky130_sram_32x32_1rw1r         1
+
+=== soc_unificado ===
+
+   Number of wires:                152
+   Number of wire bits:            403
+   Number of public wires:          27
+   Number of public wire bits:     278
+   Number of ports:                  9
+   Number of port bits:             40
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                231
+     $_ANDNOT_                      46
+     $_AND_                          1
+     $_MUX_                         64
+     $_NAND_                         2
+     $_NOR_                          4
+     $_NOT_                          2
+     $_ORNOT_                        3
+     $_OR_                          39
+     $_SDFFE_PN0P_                  65
+     $_SDFF_PP0_                     1
+     $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus      1
+     FemtoRV32                       1
+     stack_ram                       1
+     variable_ram                    1
+
+=== stack_ram ===
+
+   Number of wires:                 36
+   Number of wire bits:            164
+   Number of public wires:           8
+   Number of public wire bits:     136
+   Number of ports:                  7
+   Number of port bits:            103
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 30
+     $_ANDNOT_                       5
+     $_NAND_                         1
+     $_NOR_                          2
+     $_ORNOT_                        2
+     $_OR_                          19
+     sky130_sram_stack_32x32         1
+
+=== variable_ram ===
+
+   Number of wires:                 37
+   Number of wire bits:            165
+   Number of public wires:           8
+   Number of public wire bits:     136
+   Number of ports:                  7
+   Number of port bits:            103
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 31
+     $_ANDNOT_                       5
+     $_NAND_                         1
+     $_NOR_                          2
+     $_ORNOT_                        1
+     $_OR_                          21
+     sky130_sram_miniram_32x32       1
+
+=== design hierarchy ===
+
+   soc_unificado                     1
+     $paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus      1
+     FemtoRV32                       1
+     stack_ram                       1
+     variable_ram                    1
+
+   Number of wires:               3214
+   Number of wire bits:           4776
+   Number of public wires:         107
+   Number of public wire bits:    1544
+   Number of ports:                 47
+   Number of port bits:            451
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3864
+     $_ANDNOT_                    1015
+     $_AND_                        249
+     $_DFFE_PP_                     32
+     $_DFF_P_                       40
+     $_MUX_                        667
+     $_NAND_                       131
+     $_NOR_                        177
+     $_NOT_                        191
+     $_ORNOT_                       97
+     $_OR_                         562
+     $_SDFFE_PN0P_                 437
+     $_SDFFE_PN1P_                   3
+     $_SDFF_PN0_                     7
+     $_SDFF_PP0_                     1
+     $_XNOR_                        46
+     $_XOR_                        206
+     sky130_sram_32x32_1rw1r         1
+     sky130_sram_miniram_32x32       1
+     sky130_sram_stack_32x32         1
+
+12. Executing Verilog backend.
+
+12.1. Executing BMUXMAP pass.
+
+12.2. Executing DEMUXMAP pass.
+Dumping module `$paramod$dbb6e94e2ba296a328ace858d2576cf844dabb55\MappedSPIBus'.
+Dumping module `\FemtoRV32'.
+Dumping module `\soc_unificado'.
+Dumping module `\stack_ram'.
+Dumping module `\variable_ram'.
+
+End of script. Logfile hash: ae93708e0e, CPU: user 1.99s system 0.04s, MEM: 31.86 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 20% 31x opt_clean (0 sec), 19% 42x opt_expr (0 sec), ...

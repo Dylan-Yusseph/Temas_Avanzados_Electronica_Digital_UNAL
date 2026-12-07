@@ -1,0 +1,68 @@
+make -f Makefile.irq sim \
+DESIGN_SOURCES=/home/dylan/Electronica_Digital/Mi_Repositorio/12_Banco_Registros_OpenRAM/sim/../synthesis/soc_openram_netlist.v \
+SIM_BUILD=sim_build/irq_post_syn \
+COCOTB_RESULTS_FILE=results_irq_post_syn.xml
+make[1]: se entra en el directorio '/home/dylan/Electronica_Digital/Mi_Repositorio/12_Banco_Registros_OpenRAM/sim'
+rm -f results_irq_post_syn.xml
+mkdir -p sim_build/irq_post_syn
+/usr/bin/iverilog -o sim_build/irq_post_syn/sim.vvp -s soc_unificado -g2012 -f sim_build/irq_post_syn/cmds.f -s cocotb_iverilog_dump  /home/dylan/Electronica_Digital/Mi_Repositorio/12_Banco_Registros_OpenRAM/sim/../synthesis/soc_openram_netlist.v /home/dylan/Electronica_Digital/Mi_Repositorio/12_Banco_Registros_OpenRAM/sim/../../.deps/openram/open_ram/macros/sky130_sram_stack_32x32.v /home/dylan/Electronica_Digital/Mi_Repositorio/12_Banco_Registros_OpenRAM/sim/../../.deps/openram/open_ram/macros/sky130_sram_miniram_32x32.v /home/dylan/Electronica_Digital/Mi_Repositorio/12_Banco_Registros_OpenRAM/sim/../../.deps/openram/open_ram/macros/sky130_sram_32x32_1rw1r.v sim_build/irq_post_syn/cocotb_iverilog_dump.v
+rm -f results_irq_post_syn.xml
+COCOTB_TEST_MODULES=test_irq COCOTB_TESTCASE=  COCOTB_TOPLEVEL=soc_unificado TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/irq_post_syn/sim.vvp -fst  
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.14.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /home/dylan/Electronica_Digital/entorno_digital/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796674627
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_irq.prueba_interrupcion (1/1)
+ 12920.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000000: 0x00000413
+ 25800.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000004: 0x00000493
+ 38680.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000008: 0x10000293
+ 51560.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00000C: 0x30529073
+ 64440.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000010: 0x30502373
+ 77320.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000014: 0x04629863
+ 90200.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000018: 0x000109B7
+103080.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00001C: 0x01098993
+115960.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000020: 0xA5C3AA37
+128840.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000024: 0xE71A0A13
+141720.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000028: 0x0149A023
+141811.00ns INFO     cocotb.soc_unificado               IRQ EXTERNA DURANTE TRANSFERENCIA RAM
+143400.00ns INFO     cocotb.soc_unificado               RAM WREN
+156300.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000010: 0xA5C39E71
+169160.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000100: 0x34102973
+182040.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000104: 0x00148493
+194920.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000108: 0x30200073
+207800.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00002C: 0x00140413
+220680.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000030: 0x00100293
+233560.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000034: 0x02549863
+246440.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000038: 0x02541663
+259320.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00003C: 0x0009AA83
+272180.00ns INFO     cocotb.soc_unificado               RAM READ 0x000010: 0xA5C39E71
+285020.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000040: 0x034A9263
+297900.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000044: 0x00000297
+310780.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000048: 0xFE828293
+323660.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00004C: 0x00591C63
+336540.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000050: 0x004002B7
+349420.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000054: 0x600D6337
+362300.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000058: 0x00D30313
+375180.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00005C: 0x0062A023
+375260.00ns INFO     cocotb.soc_unificado               MTVEC: 0x00000100
+375260.00ns INFO     cocotb.soc_unificado               MEPC: 0x0000002C
+375260.00ns INFO     cocotb.soc_unificado               RUTINA IRQ EJECUTADA UNA VEZ
+375260.00ns INFO     cocotb.soc_unificado               MRET Y RETORNO CORRECTOS
+375260.00ns INFO     cocotb.soc_unificado               TRANSFERENCIA SPI RAM CONSERVADA
+375260.00ns INFO     cocotb.soc_unificado               Ciclos empleados: 18759
+375260.00ns INFO     cocotb.soc_unificado               STATUS CORRECTO: 0x600D600D
+375260.00ns INFO     cocotb.regression                  test_irq.prueba_interrupcion passed
+375260.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_irq.prueba_interrupcion   PASS      375260.00           5.41      69302.96  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0             375260.00           5.42      69295.26  **
+                                                        **************************************************************************************
+FST info: dumpfile sim_build/irq_post_syn/soc_unificado.fst opened for output.
+make[1]: se sale del directorio '/home/dylan/Electronica_Digital/Mi_Repositorio/12_Banco_Registros_OpenRAM/sim'

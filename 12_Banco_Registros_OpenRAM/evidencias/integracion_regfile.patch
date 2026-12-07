@@ -1,0 +1,176 @@
+--- evidencias/femtorv32_antes_openram.v.txt	2026-12-07 15:07:38.290760250 -0500
++++ rtl/femtorv32_quark.v	2026-12-07 15:12:17.576591505 -0500
+@@ -141,17 +141,46 @@
+    reg [31:0] rs2;
+    
+    //(* no_rw_check *)
+-   reg [31:0] registerFile [31:0];
++   
++   // Banco de registros OpenRAM.
+ 
+-   always @(negedge clk) begin
+-     registerFile[0] <= 0;
+-     if (writeBack)
+-       if (rdId != 0)
+-         registerFile[rdId] <= writeBackData;
+-   end
++   wire [31:0] rf_data1;
++   wire [31:0] rf_data2;
+ 
++   wire rf_read =
++       reset &&
++       state == WAIT_INSTR &&
++       !mem_rbusy;
++
++   wire rf_write =
++       reset &&
++       writeBack &&
++       rdId != 5'd0;
++
++   sky130_sram_32x32_1rw1r REGFILE (
++
++       .clk0(clk),
++       .csb0(!(rf_read || rf_write)),
++       .web0(!rf_write),
++       .wmask0(4'b1111),
++
++       .addr0(
++           rf_write ?
++           rdId : mem_rdata[19:15]
++       ),
++
++       .din0(writeBackData),
++       .dout0(rf_data1),
++
++       .clk1(clk),
++       .csb1(!rf_read),
++       .addr1(mem_rdata[24:20]),
++       .dout1(rf_data2)
++
++   );
++
++   /*********************************************************/
+ 
+-   /***************************************************************************/
+    // The ALU. Does operations and tests combinatorially, except shifts.
+    /***************************************************************************/
+ 
+@@ -335,7 +364,9 @@
+    localparam WAIT_INSTR_bit      = 1;
+    localparam EXECUTE_bit         = 2;
+    localparam WAIT_ALU_OR_MEM_bit = 3;
+-   localparam NB_STATES           = 4;
++   localparam RF_LATCH_bit = 4;
++   localparam NB_STATES = 5;
++   localparam RF_LATCH = 1 << RF_LATCH_bit;
+ 
+    localparam FETCH_INSTR     = 1 << FETCH_INSTR_bit;
+    localparam WAIT_INSTR      = 1 << WAIT_INSTR_bit;
+@@ -444,6 +475,7 @@
+    if(!reset) begin
+      state     <= WAIT_ALU_OR_MEM;
+      PC        <= RESET_ADDR[ADDR_WIDTH-1:0];
++     instr     <= 30'h00000004;
+ 
+      mtvec <= 0;
+      mepc <= 0;
+@@ -477,16 +509,33 @@
+          end
+        end
+ 
+-       WAIT_INSTR:begin
+-//           aluWr     <= 0;
++       
++       WAIT_INSTR: begin
++
+            mem_wmask <= 0;
+-           if(!mem_rbusy) begin // may be high when executing from SPI flash
+-              rs1 <= registerFile[mem_rdata[19:15]];
+-              rs2 <= registerFile[mem_rdata[24:20]];
+-              instr <= mem_rdata[31:2]; // Bits 0 and 1 are ignored
+-              state <= EXECUTE;
+-           end else
+-             state <= WAIT_INSTR;
++
++           if (!mem_rbusy) begin
++
++               instr <= mem_rdata[31:2];
++
++               state <= RF_LATCH;
++
++           end
++
++       end
++
++       RF_LATCH: begin
++
++           mem_wmask <= 0;
++
++           rs1 <= instr[19:15] == 5'd0 ?
++                  32'd0 : rf_data1;
++
++           rs2 <= instr[24:20] == 5'd0 ?
++                  32'd0 : rf_data2;
++
++           state <= EXECUTE;
++
+        end
+ 
+        EXECUTE:begin    
+@@ -578,11 +627,17 @@
+             EXECUTE: begin
+                 mem_rstrb = isLoad;
+                 aluWr = isALU;
+-                writeBack = ~(isBranch | isStore | isMRET);
++                writeBack =
++                    ~(isBranch | isStore | isMRET)
++                    && !needToWait;
+             end
+ 
+             WAIT_ALU_OR_MEM: begin
+-                writeBack = ~(isBranch | isStore | isMRET);
++                writeBack =
++                    ~(isBranch | isStore | isMRET)
++                    && !mem_rbusy
++                    && !mem_wbusy
++                    && !aluBusy;
+             end
+ 
+             default: begin
+@@ -628,36 +683,6 @@
+    initial begin
+       cycles = 0;
+       aluShamt = 0;
+-      registerFile[0] = 0;
+-      registerFile[1] = 0;
+-      registerFile[2] = 0;
+-      registerFile[3] = 0;
+-      registerFile[5] = 0;
+-      registerFile[6] = 0;
+-      registerFile[7] = 0;
+-      registerFile[8] = 0;
+-      registerFile[9] = 0;
+-      registerFile[10] = 0;
+-      registerFile[11] = 0;
+-      registerFile[12] = 0;
+-      registerFile[13] = 0;
+-      registerFile[14] = 0;
+-      registerFile[15] = 0;
+-      registerFile[16] = 0;
+-      registerFile[17] = 0;
+-      registerFile[18] = 0;
+-      registerFile[19] = 0;
+-      registerFile[20] = 0;
+-      registerFile[21] = 0;
+-      registerFile[22] = 0;
+-      registerFile[23] = 0;
+-      registerFile[24] = 0;
+-      registerFile[25] = 0;
+-      registerFile[26] = 0;
+-      registerFile[27] = 0;
+-      registerFile[28] = 0;
+-      registerFile[29] = 0;
+-      registerFile[30] = 0;
+    end
+ `endif
+ 

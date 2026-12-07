@@ -139,3 +139,20 @@ externas en FemtoRV32.
 - CPU con IRQ: 5850 celdas.
 - SoC integrado: 6871 celdas.
 - Cero latches.
+
+## 12. Banco de registros OpenRAM
+
+[Ver practica 12](12_Banco_Registros_OpenRAM/README.md)
+
+Sustitucion del banco de registros del procesador
+por una macro OpenRAM de 32 x 32 bits.
+
+- Seis simulaciones exitosas.
+- 32 registros verificados.
+- 11 operaciones adicionales verificadas.
+- Proteccion de x0.
+- CPU: 2849 celdas.
+- SoC: 3864 celdas.
+- Reduccion de celdas del SoC: 43.76%.
+- Tres macros OpenRAM.
+- Cero latches.

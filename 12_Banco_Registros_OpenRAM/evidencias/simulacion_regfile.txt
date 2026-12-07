@@ -1,0 +1,252 @@
+rm -f results_regfile.xml
+mkdir -p sim_build/regfile
+/usr/bin/iverilog -o sim_build/regfile/sim.vvp -s soc_unificado -g2012 -f sim_build/regfile/cmds.f -s cocotb_iverilog_dump  /home/dylan/Electronica_Digital/Mi_Repositorio/12_Banco_Registros_OpenRAM/sim/../rtl/femtorv32_quark.v /home/dylan/Electronica_Digital/Mi_Repositorio/12_Banco_Registros_OpenRAM/sim/../rtl/MappedSPIBus.v /home/dylan/Electronica_Digital/Mi_Repositorio/12_Banco_Registros_OpenRAM/sim/../rtl/soc_unificado.v /home/dylan/Electronica_Digital/Mi_Repositorio/12_Banco_Registros_OpenRAM/sim/../rtl/stack_ram.v /home/dylan/Electronica_Digital/Mi_Repositorio/12_Banco_Registros_OpenRAM/sim/../rtl/variable_ram.v /home/dylan/Electronica_Digital/Mi_Repositorio/12_Banco_Registros_OpenRAM/sim/../../.deps/openram/open_ram/macros/sky130_sram_stack_32x32.v /home/dylan/Electronica_Digital/Mi_Repositorio/12_Banco_Registros_OpenRAM/sim/../../.deps/openram/open_ram/macros/sky130_sram_miniram_32x32.v /home/dylan/Electronica_Digital/Mi_Repositorio/12_Banco_Registros_OpenRAM/sim/../../.deps/openram/open_ram/macros/sky130_sram_32x32_1rw1r.v sim_build/regfile/cocotb_iverilog_dump.v
+rm -f results_regfile.xml
+COCOTB_TEST_MODULES=test_regfile COCOTB_TESTCASE=  COCOTB_TOPLEVEL=soc_unificado TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/regfile/sim.vvp -fst  
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.14.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /home/dylan/Electronica_Digital/entorno_digital/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796674578
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_regfile.prueba_banco_registros (1/1)
+ 12920.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000000: 0x10100093
+ 25800.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000004: 0x10200113
+ 38680.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000008: 0x10300193
+ 51560.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00000C: 0x10400213
+ 64440.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000010: 0x10500293
+ 77320.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000014: 0x10600313
+ 90200.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000018: 0x10700393
+103080.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00001C: 0x10800413
+115960.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000020: 0x10900493
+128840.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000024: 0x10A00513
+141720.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000028: 0x10B00593
+154600.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00002C: 0x10C00613
+167480.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000030: 0x10D00693
+180360.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000034: 0x10E00713
+193240.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000038: 0x10F00793
+206120.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00003C: 0x11000813
+219000.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000040: 0x11100893
+231880.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000044: 0x11200913
+244760.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000048: 0x11300993
+257640.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00004C: 0x11400A13
+270520.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000050: 0x11500A93
+283400.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000054: 0x11600B13
+296280.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000058: 0x11700B93
+309160.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00005C: 0x11800C13
+322040.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000060: 0x11900C93
+334920.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000064: 0x11A00D13
+347800.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000068: 0x11B00D93
+360680.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00006C: 0x11C00E13
+373560.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000070: 0x11D00E93
+386440.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000074: 0x11E00F13
+399320.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000078: 0x00010FB7
+412200.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00007C: 0x07B00013
+425080.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000080: 0x000FA023
+426760.00ns INFO     cocotb.soc_unificado               RAM WREN
+439660.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000000: 0x00000000
+452500.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000084: 0x001FA223
+454180.00ns INFO     cocotb.soc_unificado               RAM WREN
+467080.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000004: 0x00000101
+479920.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000088: 0x002FA423
+481600.00ns INFO     cocotb.soc_unificado               RAM WREN
+494500.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000008: 0x00000102
+507340.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00008C: 0x003FA623
+509020.00ns INFO     cocotb.soc_unificado               RAM WREN
+521920.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x00000C: 0x00000103
+534760.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000090: 0x004FA823
+536440.00ns INFO     cocotb.soc_unificado               RAM WREN
+549340.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000010: 0x00000104
+562180.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000094: 0x005FAA23
+563860.00ns INFO     cocotb.soc_unificado               RAM WREN
+576760.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000014: 0x00000105
+589600.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000098: 0x006FAC23
+591280.00ns INFO     cocotb.soc_unificado               RAM WREN
+604180.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000018: 0x00000106
+617020.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00009C: 0x007FAE23
+618700.00ns INFO     cocotb.soc_unificado               RAM WREN
+631600.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x00001C: 0x00000107
+644440.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x0000A0: 0x028FA023
+646120.00ns INFO     cocotb.soc_unificado               RAM WREN
+659020.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000020: 0x00000108
+671860.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x0000A4: 0x029FA223
+673540.00ns INFO     cocotb.soc_unificado               RAM WREN
+686440.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000024: 0x00000109
+699280.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x0000A8: 0x02AFA423
+700960.00ns INFO     cocotb.soc_unificado               RAM WREN
+713860.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000028: 0x0000010A
+726700.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x0000AC: 0x02BFA623
+728380.00ns INFO     cocotb.soc_unificado               RAM WREN
+741280.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x00002C: 0x0000010B
+754120.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x0000B0: 0x02CFA823
+755800.00ns INFO     cocotb.soc_unificado               RAM WREN
+768700.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000030: 0x0000010C
+781540.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x0000B4: 0x02DFAA23
+783220.00ns INFO     cocotb.soc_unificado               RAM WREN
+796120.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000034: 0x0000010D
+808960.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x0000B8: 0x02EFAC23
+810640.00ns INFO     cocotb.soc_unificado               RAM WREN
+823540.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000038: 0x0000010E
+836380.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x0000BC: 0x02FFAE23
+838060.00ns INFO     cocotb.soc_unificado               RAM WREN
+850960.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x00003C: 0x0000010F
+863800.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x0000C0: 0x050FA023
+865480.00ns INFO     cocotb.soc_unificado               RAM WREN
+878380.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000040: 0x00000110
+891220.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x0000C4: 0x051FA223
+892900.00ns INFO     cocotb.soc_unificado               RAM WREN
+905800.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000044: 0x00000111
+918640.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x0000C8: 0x052FA423
+920320.00ns INFO     cocotb.soc_unificado               RAM WREN
+933220.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000048: 0x00000112
+946060.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x0000CC: 0x053FA623
+947740.00ns INFO     cocotb.soc_unificado               RAM WREN
+960640.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x00004C: 0x00000113
+973480.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x0000D0: 0x054FA823
+975160.00ns INFO     cocotb.soc_unificado               RAM WREN
+988060.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000050: 0x00000114
+1000900.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x0000D4: 0x055FAA23
+1002580.00ns INFO     cocotb.soc_unificado               RAM WREN
+1015480.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000054: 0x00000115
+1028320.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x0000D8: 0x056FAC23
+1030000.00ns INFO     cocotb.soc_unificado               RAM WREN
+1042900.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000058: 0x00000116
+1055740.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x0000DC: 0x057FAE23
+1057420.00ns INFO     cocotb.soc_unificado               RAM WREN
+1070320.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x00005C: 0x00000117
+1083160.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x0000E0: 0x078FA023
+1084840.00ns INFO     cocotb.soc_unificado               RAM WREN
+1097740.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000060: 0x00000118
+1110580.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x0000E4: 0x079FA223
+1112260.00ns INFO     cocotb.soc_unificado               RAM WREN
+1125160.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000064: 0x00000119
+1138000.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x0000E8: 0x07AFA423
+1139680.00ns INFO     cocotb.soc_unificado               RAM WREN
+1152580.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000068: 0x0000011A
+1165420.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x0000EC: 0x07BFA623
+1167100.00ns INFO     cocotb.soc_unificado               RAM WREN
+1180000.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x00006C: 0x0000011B
+1192840.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x0000F0: 0x07CFA823
+1194520.00ns INFO     cocotb.soc_unificado               RAM WREN
+1207420.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000070: 0x0000011C
+1220260.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x0000F4: 0x07DFAA23
+1221940.00ns INFO     cocotb.soc_unificado               RAM WREN
+1234840.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000074: 0x0000011D
+1247680.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x0000F8: 0x07EFAC23
+1249360.00ns INFO     cocotb.soc_unificado               RAM WREN
+1262260.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000078: 0x0000011E
+1275100.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x0000FC: 0x07FFAE23
+1276780.00ns INFO     cocotb.soc_unificado               RAM WREN
+1289680.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x00007C: 0x00010000
+1302520.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000100: 0x002082B3
+1315400.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000104: 0x085FA023
+1317080.00ns INFO     cocotb.soc_unificado               RAM WREN
+1329980.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000080: 0x00000203
+1342820.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000108: 0x00409313
+1355800.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00010C: 0x086FA223
+1357480.00ns INFO     cocotb.soc_unificado               RAM WREN
+1370380.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000084: 0x00001010
+1383220.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000110: 0x00435393
+1396200.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000114: 0x087FA423
+1397880.00ns INFO     cocotb.soc_unificado               RAM WREN
+1410780.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000088: 0x00000101
+1423620.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000118: 0x80000437
+1436500.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00011C: 0x40445493
+1449480.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000120: 0x089FA623
+1451160.00ns INFO     cocotb.soc_unificado               RAM WREN
+1464060.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x00008C: 0xF8000000
+1476900.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000124: 0x00300513
+1489780.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000128: 0x00A095B3
+1502740.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00012C: 0x08BFA823
+1504420.00ns INFO     cocotb.soc_unificado               RAM WREN
+1517320.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000090: 0x00000808
+1530160.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000130: 0x00A5D633
+1543120.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000134: 0x08CFAA23
+1544800.00ns INFO     cocotb.soc_unificado               RAM WREN
+1557700.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000094: 0x00000101
+1570540.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000138: 0x40A456B3
+1583500.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00013C: 0x08DFAC23
+1585180.00ns INFO     cocotb.soc_unificado               RAM WREN
+1598080.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000098: 0xF0000000
+1610920.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000140: 0x00100733
+1623800.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000144: 0x08EFAE23
+1625480.00ns INFO     cocotb.soc_unificado               RAM WREN
+1638380.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x00009C: 0x00000101
+1651220.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000148: 0x000087B3
+1664100.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00014C: 0x0AFFA023
+1665780.00ns INFO     cocotb.soc_unificado               RAM WREN
+1678680.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x0000A0: 0x00000101
+1691520.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000150: 0x00009813
+1704420.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000154: 0x0B0FA223
+1706100.00ns INFO     cocotb.soc_unificado               RAM WREN
+1719000.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x0000A4: 0x00000101
+1731840.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000158: 0x000098B3
+1744740.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00015C: 0x0B1FA423
+1746420.00ns INFO     cocotb.soc_unificado               RAM WREN
+1759320.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x0000A8: 0x00000101
+1772160.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000160: 0x004002B7
+1785040.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000164: 0x600D6337
+1797920.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000168: 0x00D30313
+1810800.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00016C: 0x0062A023
+1810880.00ns INFO     cocotb.soc_unificado               x00: 0x00000000 PASS
+1810880.00ns INFO     cocotb.soc_unificado               x01: 0x00000101 PASS
+1810880.00ns INFO     cocotb.soc_unificado               x02: 0x00000102 PASS
+1810880.00ns INFO     cocotb.soc_unificado               x03: 0x00000103 PASS
+1810880.00ns INFO     cocotb.soc_unificado               x04: 0x00000104 PASS
+1810880.00ns INFO     cocotb.soc_unificado               x05: 0x00000105 PASS
+1810880.00ns INFO     cocotb.soc_unificado               x06: 0x00000106 PASS
+1810880.00ns INFO     cocotb.soc_unificado               x07: 0x00000107 PASS
+1810880.00ns INFO     cocotb.soc_unificado               x08: 0x00000108 PASS
+1810880.00ns INFO     cocotb.soc_unificado               x09: 0x00000109 PASS
+1810880.00ns INFO     cocotb.soc_unificado               x10: 0x0000010A PASS
+1810880.00ns INFO     cocotb.soc_unificado               x11: 0x0000010B PASS
+1810880.00ns INFO     cocotb.soc_unificado               x12: 0x0000010C PASS
+1810880.00ns INFO     cocotb.soc_unificado               x13: 0x0000010D PASS
+1810880.00ns INFO     cocotb.soc_unificado               x14: 0x0000010E PASS
+1810880.00ns INFO     cocotb.soc_unificado               x15: 0x0000010F PASS
+1810880.00ns INFO     cocotb.soc_unificado               x16: 0x00000110 PASS
+1810880.00ns INFO     cocotb.soc_unificado               x17: 0x00000111 PASS
+1810880.00ns INFO     cocotb.soc_unificado               x18: 0x00000112 PASS
+1810880.00ns INFO     cocotb.soc_unificado               x19: 0x00000113 PASS
+1810880.00ns INFO     cocotb.soc_unificado               x20: 0x00000114 PASS
+1810880.00ns INFO     cocotb.soc_unificado               x21: 0x00000115 PASS
+1810880.00ns INFO     cocotb.soc_unificado               x22: 0x00000116 PASS
+1810880.00ns INFO     cocotb.soc_unificado               x23: 0x00000117 PASS
+1810880.00ns INFO     cocotb.soc_unificado               x24: 0x00000118 PASS
+1810880.00ns INFO     cocotb.soc_unificado               x25: 0x00000119 PASS
+1810880.00ns INFO     cocotb.soc_unificado               x26: 0x0000011A PASS
+1810880.00ns INFO     cocotb.soc_unificado               x27: 0x0000011B PASS
+1810880.00ns INFO     cocotb.soc_unificado               x28: 0x0000011C PASS
+1810880.00ns INFO     cocotb.soc_unificado               x29: 0x0000011D PASS
+1810880.00ns INFO     cocotb.soc_unificado               x30: 0x0000011E PASS
+1810880.00ns INFO     cocotb.soc_unificado               x31: 0x00010000 PASS
+1810880.00ns INFO     cocotb.soc_unificado               ALU 0x0080: 0x00000203 PASS
+1810880.00ns INFO     cocotb.soc_unificado               ALU 0x0084: 0x00001010 PASS
+1810880.00ns INFO     cocotb.soc_unificado               ALU 0x0088: 0x00000101 PASS
+1810880.00ns INFO     cocotb.soc_unificado               ALU 0x008C: 0xF8000000 PASS
+1810880.00ns INFO     cocotb.soc_unificado               ALU 0x0090: 0x00000808 PASS
+1810880.00ns INFO     cocotb.soc_unificado               ALU 0x0094: 0x00000101 PASS
+1810880.00ns INFO     cocotb.soc_unificado               ALU 0x0098: 0xF0000000 PASS
+1810880.00ns INFO     cocotb.soc_unificado               ALU 0x009C: 0x00000101 PASS
+1810880.00ns INFO     cocotb.soc_unificado               ALU 0x00A0: 0x00000101 PASS
+1810880.00ns INFO     cocotb.soc_unificado               ALU 0x00A4: 0x00000101 PASS
+1810880.00ns INFO     cocotb.soc_unificado               ALU 0x00A8: 0x00000101 PASS
+1810880.00ns INFO     cocotb.soc_unificado               REGISTROS VERIFICADOS: 32/32
+1810880.00ns INFO     cocotb.soc_unificado               OPERACIONES ADICIONALES: 11/11
+1810880.00ns INFO     cocotb.soc_unificado               PROTECCION X0: PASS
+1810880.00ns INFO     cocotb.soc_unificado               DESPLAZAMIENTOS ALU: PASS
+1810880.00ns INFO     cocotb.soc_unificado               Instrucciones desde Flash: 92
+1810880.00ns INFO     cocotb.soc_unificado               Ciclos empleados: 90540
+1810880.00ns INFO     cocotb.soc_unificado               STATUS CORRECTO: 0x600D600D
+1810880.00ns INFO     cocotb.regression                  test_regfile.prueba_banco_registros passed
+1810880.00ns INFO     cocotb.regression                  *********************************************************************************************
+                                                        ** TEST                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************
+                                                        ** test_regfile.prueba_banco_registros   PASS     1810880.00           7.85     230704.11  **
+                                                        *********************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                   1810880.00           7.85     230686.79  **
+                                                        *********************************************************************************************
+FST info: dumpfile sim_build/regfile/soc_unificado.fst opened for output.
