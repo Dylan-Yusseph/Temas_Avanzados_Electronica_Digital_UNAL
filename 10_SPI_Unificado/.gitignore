@@ -1,0 +1,4 @@
+/sim/results*.xml
+/sim/sim_build/
+/sim/__pycache__/
+/firmware/program.elf

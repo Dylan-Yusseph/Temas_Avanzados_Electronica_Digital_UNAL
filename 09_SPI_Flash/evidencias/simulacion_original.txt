@@ -1,0 +1,49 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s MappedSPIFlash -g2012 -f sim_build/cmds.f -s cocotb_iverilog_dump  /home/dylan/Electronica_Digital/Mi_Repositorio/09_SPI_Flash/sim/../rtl/MappedSPIFlash.v sim_build/cocotb_iverilog_dump.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_flash COCOTB_TESTCASE=  COCOTB_TOPLEVEL=MappedSPIFlash TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp -fst  
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.14.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /home/dylan/Electronica_Digital/entorno_digital/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796670346
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_flash.prueba_lectura (1/3)
+  4010.00ns INFO     cocotb.MappedSPIFlash              FLASH READ 0x000000: 0x12345678, 64 pulsos
+  4021.00ns INFO     cocotb.regression                  test_flash.prueba_lectura passed
+  4021.00ns INFO     cocotb.regression                  running test_flash.prueba_lecturas_consecutivas (2/3)
+  8051.00ns INFO     cocotb.MappedSPIFlash              FLASH READ 0x000000: 0x00000013, 64 pulsos
+ 11931.00ns INFO     cocotb.MappedSPIFlash              FLASH READ 0x000004: 0xA5C39E71, 64 pulsos
+ 15811.00ns INFO     cocotb.MappedSPIFlash              FLASH READ 0x000008: 0xFFFFFFFF, 64 pulsos
+ 19691.00ns INFO     cocotb.MappedSPIFlash              FLASH READ 0x00000C: 0x00000000, 64 pulsos
+ 23571.00ns INFO     cocotb.MappedSPIFlash              FLASH READ 0x3FFFFC: 0x80000001, 64 pulsos
+ 23582.00ns INFO     cocotb.regression                  test_flash.prueba_lecturas_consecutivas passed
+ 23582.00ns INFO     cocotb.regression                  running test_flash.prueba_primera_solicitud_reset (3/3)
+ 23703.00ns WARNING  cocotb.regression                  test_flash.prueba_primera_solicitud_reset failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/dylan/Electronica_Digital/Mi_Repositorio/09_SPI_Flash/sim/test_flash.py", line 190, in prueba_primera_solicitud_reset
+                                                            await leer_palabra(dut, 0, 0x00000013)
+                                                          File "/home/dylan/Electronica_Digital/Mi_Repositorio/09_SPI_Flash/sim/test_flash.py", line 121, in leer_palabra
+                                                            assert int(dut.rbusy.value) == 1, (
+                                                                "El controlador no acepto la solicitud"
+                                                            )
+                                                        AssertionError: El controlador no acepto la solicitud
+                                                        assert 0 == 1
+                                                         +  where 0 = int(Logic('0'))
+                                                         +    where Logic('0') = LogicObject(MappedSPIFlash.rbusy).value
+                                                         +      where LogicObject(MappedSPIFlash.rbusy) = HierarchyObject(MappedSPIFlash with definition MappedSPIFlash (at /home/dylan/Electronica_Digital/Mi_Repositorio/09_SPI_Flash/sim/../rtl/MappedSPIFlash.v)).rbusy
+ 23703.00ns INFO     cocotb.regression                  ***************************************************************************************************
+                                                        ** TEST                                       STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************************
+                                                        ** test_flash.prueba_lectura                   PASS        4021.00           0.01     306752.66  **
+                                                        ** test_flash.prueba_lecturas_consecutivas     PASS       19561.00           0.05     383036.95  **
+                                                        ** test_flash.prueba_primera_solicitud_reset   FAIL         121.00           0.00     163982.19  **
+                                                        ***************************************************************************************************
+                                                        ** TESTS=3 PASS=2 FAIL=1 SKIP=0                           23703.00           0.07     349600.24  **
+                                                        ***************************************************************************************************
+FST info: dumpfile sim_build/MappedSPIFlash.fst opened for output.
+make: *** [/home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

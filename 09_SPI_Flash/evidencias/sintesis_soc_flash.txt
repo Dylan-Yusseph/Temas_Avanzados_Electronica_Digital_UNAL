@@ -1,0 +1,1817 @@
+
+-- Running command `read_verilog rtl/femtorv32_quark.v;
+read_verilog rtl/MappedSPIFlash.v;
+read_verilog rtl/soc_flash.v;
+synth -top soc_flash;
+check -assert;
+stat;
+write_verilog -noattr synthesis/soc_flash_netlist.v' --
+
+1. Executing Verilog-2005 frontend: rtl/femtorv32_quark.v
+Parsing Verilog input from `rtl/femtorv32_quark.v' to AST representation.
+Generating RTLIL representation for module `\FemtoRV32'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/MappedSPIFlash.v
+Parsing Verilog input from `rtl/MappedSPIFlash.v' to AST representation.
+Generating RTLIL representation for module `\MappedSPIFlash'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/soc_flash.v
+Parsing Verilog input from `rtl/soc_flash.v' to AST representation.
+Generating RTLIL representation for module `\soc_flash'.
+Successfully finished Verilog frontend.
+
+4. Executing SYNTH pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \soc_flash
+Used module:     \MappedSPIFlash
+Used module:     \FemtoRV32
+
+4.1.2. Analyzing design hierarchy..
+Top module:  \soc_flash
+Used module:     \MappedSPIFlash
+Used module:     \FemtoRV32
+Removed 0 unused modules.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$rtl/soc_flash.v:65$170 in module soc_flash.
+Marked 5 switch rules as full_case in process $proc$rtl/MappedSPIFlash.v:71$159 in module MappedSPIFlash.
+Marked 1 switch rules as full_case in process $proc$rtl/MappedSPIFlash.v:57$151 in module MappedSPIFlash.
+Marked 2 switch rules as full_case in process $proc$rtl/MappedSPIFlash.v:37$144 in module MappedSPIFlash.
+Marked 2 switch rules as full_case in process $proc$rtl/femtorv32_quark.v:480$137 in module FemtoRV32.
+Marked 2 switch rules as full_case in process $proc$rtl/femtorv32_quark.v:438$131 in module FemtoRV32.
+Marked 6 switch rules as full_case in process $proc$rtl/femtorv32_quark.v:333$120 in module FemtoRV32.
+Marked 1 switch rules as full_case in process $proc$rtl/femtorv32_quark.v:157$55 in module FemtoRV32.
+Marked 2 switch rules as full_case in process $proc$rtl/femtorv32_quark.v:104$14 in module FemtoRV32.
+Removed a total of 0 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 4 redundant assignments.
+Promoted 8 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~30 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\soc_flash.$proc$rtl/soc_flash.v:65$170'.
+     1/1: $0\status[31:0]
+Creating decoders for process `\MappedSPIFlash.$proc$rtl/MappedSPIFlash.v:71$159'.
+     1/7: $0\rcv_data[31:0]
+     2/7: $0\rcv_bitcount[5:0]
+     3/7: $0\cmd_addr[31:0]
+     4/7: $0\snd_bitcount[5:0]
+     5/7: $0\CS_N[0:0]
+     6/7: $0\rbusy[0:0]
+     7/7: $0\state[2:0]
+Creating decoders for process `\MappedSPIFlash.$proc$rtl/MappedSPIFlash.v:57$151'.
+     1/1: $0\CLK[0:0]
+Creating decoders for process `\MappedSPIFlash.$proc$rtl/MappedSPIFlash.v:37$144'.
+     1/3: $0\div_counter[5:0]
+     2/3: $0\clk_div_rise[0:0]
+     3/3: $0\clk_div[0:0]
+Creating decoders for process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:502$142'.
+Creating decoders for process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:480$137'.
+     1/2: $2\mem_addr[31:0]
+     2/2: $1\mem_addr[31:0]
+Creating decoders for process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:438$131'.
+     1/5: $2\writeBack[0:0]
+     2/5: $2\mem_rstrb[0:0]
+     3/5: $1\writeBack[0:0]
+     4/5: $1\mem_rstrb[0:0]
+     5/5: $0\aluWr[0:0]
+Creating decoders for process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:333$120'.
+     1/6: $0\mem_wmask[3:0]
+     2/6: $0\state[3:0]
+     3/6: $0\instr[29:0]
+     4/6: $0\PC[23:0]
+     5/6: $0\rs2[31:0]
+     6/6: $0\rs1[31:0]
+Creating decoders for process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:157$55'.
+     1/2: $0\aluShamt[4:0]
+     2/2: $0\aluReg[31:0]
+Creating decoders for process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:104$14'.
+     1/6: $2$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$25
+     2/6: $2$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_DATA[31:0]$24
+     3/6: $2$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_ADDR[4:0]$23
+     4/6: $1$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$21
+     5/6: $1$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_DATA[31:0]$20
+     6/6: $1$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_ADDR[4:0]$19
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\FemtoRV32.\mem_addr' from process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:480$137'.
+Latch inferred for signal `\FemtoRV32.\mem_rstrb' from process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:438$131': $auto$proc_dlatch.cc:432:proc_dlatch$507
+Latch inferred for signal `\FemtoRV32.\aluWr' from process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:438$131': $auto$proc_dlatch.cc:432:proc_dlatch$544
+Latch inferred for signal `\FemtoRV32.\writeBack' from process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:438$131': $auto$proc_dlatch.cc:432:proc_dlatch$589
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\soc_flash.\status' using process `\soc_flash.$proc$rtl/soc_flash.v:65$170'.
+  created $dff cell `$procdff$590' with positive edge clock.
+Creating register for signal `\MappedSPIFlash.\state' using process `\MappedSPIFlash.$proc$rtl/MappedSPIFlash.v:71$159'.
+  created $dff cell `$procdff$591' with negative edge clock.
+Creating register for signal `\MappedSPIFlash.\rbusy' using process `\MappedSPIFlash.$proc$rtl/MappedSPIFlash.v:71$159'.
+  created $dff cell `$procdff$592' with negative edge clock.
+Creating register for signal `\MappedSPIFlash.\CS_N' using process `\MappedSPIFlash.$proc$rtl/MappedSPIFlash.v:71$159'.
+  created $dff cell `$procdff$593' with negative edge clock.
+Creating register for signal `\MappedSPIFlash.\snd_bitcount' using process `\MappedSPIFlash.$proc$rtl/MappedSPIFlash.v:71$159'.
+  created $dff cell `$procdff$594' with negative edge clock.
+Creating register for signal `\MappedSPIFlash.\cmd_addr' using process `\MappedSPIFlash.$proc$rtl/MappedSPIFlash.v:71$159'.
+  created $dff cell `$procdff$595' with negative edge clock.
+Creating register for signal `\MappedSPIFlash.\rcv_bitcount' using process `\MappedSPIFlash.$proc$rtl/MappedSPIFlash.v:71$159'.
+  created $dff cell `$procdff$596' with negative edge clock.
+Creating register for signal `\MappedSPIFlash.\rcv_data' using process `\MappedSPIFlash.$proc$rtl/MappedSPIFlash.v:71$159'.
+  created $dff cell `$procdff$597' with negative edge clock.
+Creating register for signal `\MappedSPIFlash.\CLK' using process `\MappedSPIFlash.$proc$rtl/MappedSPIFlash.v:57$151'.
+  created $dff cell `$procdff$598' with negative edge clock.
+Creating register for signal `\MappedSPIFlash.\clk_div' using process `\MappedSPIFlash.$proc$rtl/MappedSPIFlash.v:37$144'.
+  created $dff cell `$procdff$599' with negative edge clock.
+Creating register for signal `\MappedSPIFlash.\div_counter' using process `\MappedSPIFlash.$proc$rtl/MappedSPIFlash.v:37$144'.
+  created $dff cell `$procdff$600' with negative edge clock.
+Creating register for signal `\MappedSPIFlash.\clk_div_rise' using process `\MappedSPIFlash.$proc$rtl/MappedSPIFlash.v:37$144'.
+  created $dff cell `$procdff$601' with negative edge clock.
+Creating register for signal `\FemtoRV32.\cycles' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:502$142'.
+  created $dff cell `$procdff$602' with positive edge clock.
+Creating register for signal `\FemtoRV32.\mem_wmask' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:333$120'.
+  created $dff cell `$procdff$603' with positive edge clock.
+Creating register for signal `\FemtoRV32.\rs1' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:333$120'.
+  created $dff cell `$procdff$604' with positive edge clock.
+Creating register for signal `\FemtoRV32.\rs2' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:333$120'.
+  created $dff cell `$procdff$605' with positive edge clock.
+Creating register for signal `\FemtoRV32.\PC' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:333$120'.
+  created $dff cell `$procdff$606' with positive edge clock.
+Creating register for signal `\FemtoRV32.\instr' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:333$120'.
+  created $dff cell `$procdff$607' with positive edge clock.
+Creating register for signal `\FemtoRV32.\state' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:333$120'.
+  created $dff cell `$procdff$608' with positive edge clock.
+Creating register for signal `\FemtoRV32.\aluReg' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:157$55'.
+  created $dff cell `$procdff$609' with positive edge clock.
+Creating register for signal `\FemtoRV32.\aluShamt' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:157$55'.
+  created $dff cell `$procdff$610' with positive edge clock.
+Creating register for signal `\FemtoRV32.$memwr$\registerFile$rtl/femtorv32_quark.v:105$1_EN' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:104$14'.
+  created $dff cell `$procdff$611' with negative edge clock.
+Creating register for signal `\FemtoRV32.$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_ADDR' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:104$14'.
+  created $dff cell `$procdff$612' with negative edge clock.
+Creating register for signal `\FemtoRV32.$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_DATA' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:104$14'.
+  created $dff cell `$procdff$613' with negative edge clock.
+Creating register for signal `\FemtoRV32.$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:104$14'.
+  created $dff cell `$procdff$614' with negative edge clock.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `\soc_flash.$proc$rtl/soc_flash.v:65$170'.
+Removing empty process `soc_flash.$proc$rtl/soc_flash.v:65$170'.
+Found and cleaned up 7 empty switches in `\MappedSPIFlash.$proc$rtl/MappedSPIFlash.v:71$159'.
+Removing empty process `MappedSPIFlash.$proc$rtl/MappedSPIFlash.v:71$159'.
+Found and cleaned up 2 empty switches in `\MappedSPIFlash.$proc$rtl/MappedSPIFlash.v:57$151'.
+Removing empty process `MappedSPIFlash.$proc$rtl/MappedSPIFlash.v:57$151'.
+Found and cleaned up 2 empty switches in `\MappedSPIFlash.$proc$rtl/MappedSPIFlash.v:37$144'.
+Removing empty process `MappedSPIFlash.$proc$rtl/MappedSPIFlash.v:37$144'.
+Removing empty process `FemtoRV32.$proc$rtl/femtorv32_quark.v:502$142'.
+Found and cleaned up 2 empty switches in `\FemtoRV32.$proc$rtl/femtorv32_quark.v:480$137'.
+Removing empty process `FemtoRV32.$proc$rtl/femtorv32_quark.v:480$137'.
+Found and cleaned up 2 empty switches in `\FemtoRV32.$proc$rtl/femtorv32_quark.v:438$131'.
+Removing empty process `FemtoRV32.$proc$rtl/femtorv32_quark.v:438$131'.
+Found and cleaned up 7 empty switches in `\FemtoRV32.$proc$rtl/femtorv32_quark.v:333$120'.
+Removing empty process `FemtoRV32.$proc$rtl/femtorv32_quark.v:333$120'.
+Found and cleaned up 4 empty switches in `\FemtoRV32.$proc$rtl/femtorv32_quark.v:157$55'.
+Removing empty process `FemtoRV32.$proc$rtl/femtorv32_quark.v:157$55'.
+Found and cleaned up 2 empty switches in `\FemtoRV32.$proc$rtl/femtorv32_quark.v:104$14'.
+Removing empty process `FemtoRV32.$proc$rtl/femtorv32_quark.v:104$14'.
+Cleaned up 30 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_flash.
+<suppressed ~2 debug messages>
+Optimizing module MappedSPIFlash.
+<suppressed ~13 debug messages>
+Optimizing module FemtoRV32.
+<suppressed ~60 debug messages>
+
+4.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_flash.
+Optimizing module MappedSPIFlash.
+Optimizing module FemtoRV32.
+
+4.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \soc_flash..
+Finding unused cells or wires in module \MappedSPIFlash..
+Finding unused cells or wires in module \FemtoRV32..
+Removed 14 unused cells and 206 unused wires.
+<suppressed ~19 debug messages>
+
+4.5. Executing CHECK pass (checking for obvious problems).
+Checking module FemtoRV32...
+Checking module MappedSPIFlash...
+Checking module soc_flash...
+Found and reported 0 problems.
+
+4.6. Executing OPT pass (performing simple optimizations).
+
+4.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+Optimizing module MappedSPIFlash.
+Optimizing module soc_flash.
+
+4.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+<suppressed ~114 debug messages>
+Finding identical cells in module `\MappedSPIFlash'.
+<suppressed ~54 debug messages>
+Finding identical cells in module `\soc_flash'.
+Removed a total of 56 cells.
+
+4.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$311.
+    dead port 2/2 on $mux $procmux$440.
+    dead port 2/2 on $mux $procmux$446.
+    dead port 2/2 on $mux $procmux$452.
+Running muxtree optimizer on module \MappedSPIFlash..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \soc_flash..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 4 multiplexer ports.
+<suppressed ~52 debug messages>
+
+4.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \FemtoRV32.
+    New ctrl vector for $pmux cell $procmux$317: $auto$opt_reduce.cc:137:opt_pmux$618
+    New ctrl vector for $pmux cell $procmux$326: { $procmux$319_CMP $auto$opt_reduce.cc:137:opt_pmux$620 }
+    New ctrl vector for $pmux cell $procmux$341: $procmux$319_CMP
+    Consolidated identical input bits for $mux cell $procmux$438:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$438_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$438_Y [0]
+      New connections: $procmux$438_Y [31:1] = { $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] $procmux$438_Y [0] }
+  Optimizing cells in module \FemtoRV32.
+    Consolidated identical input bits for $mux cell $procmux$455:
+      Old ports: A=0, B=$2$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$25, Y=$0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18
+      New ports: A=1'0, B=$procmux$438_Y [0], Y=$0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0]
+      New connections: $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [31:1] = { $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:108$2_EN[31:0]$18 [0] }
+  Optimizing cells in module \FemtoRV32.
+  Optimizing cells in module \MappedSPIFlash.
+  Optimizing cells in module \soc_flash.
+Performed a total of 5 changes.
+
+4.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+Finding identical cells in module `\MappedSPIFlash'.
+Finding identical cells in module `\soc_flash'.
+Removed a total of 0 cells.
+
+4.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \MappedSPIFlash..
+Finding unused cells or wires in module \soc_flash..
+Removed 0 unused cells and 60 unused wires.
+<suppressed ~2 debug messages>
+
+4.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+Optimizing module MappedSPIFlash.
+Optimizing module soc_flash.
+
+4.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \MappedSPIFlash..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \soc_flash..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~52 debug messages>
+
+4.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \FemtoRV32.
+  Optimizing cells in module \MappedSPIFlash.
+  Optimizing cells in module \soc_flash.
+Performed a total of 0 changes.
+
+4.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+Finding identical cells in module `\MappedSPIFlash'.
+Finding identical cells in module `\soc_flash'.
+Removed a total of 0 cells.
+
+4.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \MappedSPIFlash..
+Finding unused cells or wires in module \soc_flash..
+
+4.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+Optimizing module MappedSPIFlash.
+Optimizing module soc_flash.
+
+4.6.16. Finished OPT passes. (There is nothing left to do.)
+
+4.7. Executing FSM pass (extract and optimize FSM).
+
+4.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register FemtoRV32.state.
+Found FSM state register MappedSPIFlash.state.
+
+4.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\state' from module `\FemtoRV32'.
+  found $dff cell for state register: $procdff$608
+  root of input selection tree: $0\state[3:0]
+  found reset state: 4'1000 (guessed from mux tree)
+  found ctrl input: \reset
+  found state code: 4'1000
+  found ctrl input: $procmux$318_CMP
+  found ctrl input: $procmux$319_CMP
+  found ctrl input: $eq$rtl/femtorv32_quark.v:484$139_Y
+  found state code: 4'0010
+  found ctrl input: $and$rtl/femtorv32_quark.v:418$130_Y
+  found state code: 4'0001
+  found ctrl input: \needToWait
+  found ctrl input: \mem_rbusy
+  found state code: 4'0100
+  found ctrl output: $eq$rtl/femtorv32_quark.v:484$139_Y
+  found ctrl output: $eq$rtl/femtorv32_quark.v:484$140_Y
+  found ctrl output: $procmux$318_CMP
+  found ctrl output: $procmux$319_CMP
+  ctrl inputs: { $and$rtl/femtorv32_quark.v:418$130_Y \needToWait \reset \mem_rbusy }
+  ctrl outputs: { $procmux$319_CMP $procmux$318_CMP $eq$rtl/femtorv32_quark.v:484$140_Y $eq$rtl/femtorv32_quark.v:484$139_Y $0\state[3:0] }
+  transition:     4'1000 4'--0- ->     4'1000 8'01001000
+  transition:     4'1000 4'0-1- ->     4'1000 8'01001000
+  transition:     4'1000 4'1-1- ->     4'0001 8'01000001
+  transition:     4'0100 4'--0- ->     4'1000 8'10001000
+  transition:     4'0100 4'-01- ->     4'0001 8'10000001
+  transition:     4'0100 4'-11- ->     4'1000 8'10001000
+  transition:     4'0010 4'--0- ->     4'1000 8'00011000
+  transition:     4'0010 4'--10 ->     4'0100 8'00010100
+  transition:     4'0010 4'--11 ->     4'0010 8'00010010
+  transition:     4'0001 4'--0- ->     4'1000 8'00101000
+  transition:     4'0001 4'--1- ->     4'0010 8'00100010
+Extracting FSM `\state' from module `\MappedSPIFlash'.
+  found $dff cell for state register: $procdff$591
+  root of input selection tree: $0\state[2:0]
+  found reset state: 3'001 (guessed from mux tree)
+  found ctrl input: \reset
+  found state code: 3'001
+  found ctrl input: $procmux$186_CMP
+  found ctrl input: $procmux$203_CMP
+  found ctrl input: $eq$rtl/MappedSPIFlash.v:38$146_Y
+  found ctrl input: $procmux$204_CMP
+  found state code: 3'000
+  found ctrl input: \clk_div_rise
+  found ctrl input: $eq$rtl/MappedSPIFlash.v:119$163_Y
+  found state code: 3'011
+  found ctrl input: \clk_div
+  found ctrl input: $eq$rtl/MappedSPIFlash.v:104$161_Y
+  found state code: 3'010
+  found ctrl input: \rstrb
+  found ctrl output: $eq$rtl/MappedSPIFlash.v:38$146_Y
+  found ctrl output: $procmux$186_CMP
+  found ctrl output: $procmux$203_CMP
+  found ctrl output: $procmux$204_CMP
+  ctrl inputs: { $eq$rtl/MappedSPIFlash.v:119$163_Y $eq$rtl/MappedSPIFlash.v:104$161_Y \clk_div_rise \clk_div \rstrb \reset }
+  ctrl outputs: { $procmux$204_CMP $procmux$203_CMP $procmux$186_CMP $0\state[2:0] $eq$rtl/MappedSPIFlash.v:38$146_Y }
+  transition:      3'000 6'-----0 ->      3'001 7'1000010
+  transition:      3'000 6'-----1 ->      3'001 7'1000010
+  transition:      3'010 6'-----0 ->      3'001 7'0100010
+  transition:      3'010 6'---0-1 ->      3'010 7'0100100
+  transition:      3'010 6'-0-1-1 ->      3'010 7'0100100
+  transition:      3'010 6'-1-1-1 ->      3'011 7'0100110
+  transition:      3'001 6'-----0 ->      3'001 7'0000011
+  transition:      3'001 6'----01 ->      3'001 7'0000011
+  transition:      3'001 6'----11 ->      3'010 7'0000101
+  transition:      3'011 6'-----0 ->      3'001 7'0010010
+  transition:      3'011 6'--0--1 ->      3'011 7'0010110
+  transition:      3'011 6'0-1--1 ->      3'011 7'0010110
+  transition:      3'011 6'1-1--1 ->      3'000 7'0010000
+
+4.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$621' from module `\FemtoRV32'.
+Optimizing FSM `$fsm$\state$627' from module `\MappedSPIFlash'.
+  Merging pattern 6'-----0 and 6'-----1 from group (0 2 7'1000010).
+  Merging pattern 6'-----1 and 6'-----0 from group (0 2 7'1000010).
+
+4.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \MappedSPIFlash..
+Finding unused cells or wires in module \soc_flash..
+Removed 22 unused cells and 22 unused wires.
+<suppressed ~24 debug messages>
+
+4.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$621' from module `\FemtoRV32'.
+  Removing unused output signal $0\state[3:0] [0].
+  Removing unused output signal $0\state[3:0] [1].
+  Removing unused output signal $0\state[3:0] [2].
+  Removing unused output signal $0\state[3:0] [3].
+Optimizing FSM `$fsm$\state$627' from module `\MappedSPIFlash'.
+  Removing unused output signal $0\state[2:0] [0].
+  Removing unused output signal $0\state[2:0] [1].
+  Removing unused output signal $0\state[2:0] [2].
+
+4.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\state$621' from module `\FemtoRV32' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  1000 -> ---1
+  0100 -> --1-
+  0010 -> -1--
+  0001 -> 1---
+Recoding FSM `$fsm$\state$627' from module `\MappedSPIFlash' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  000 -> --1-
+  010 -> -1--
+  001 -> ---1
+  011 -> 1---
+
+4.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\state$621' from module `FemtoRV32':
+-------------------------------------
+
+  Information on FSM $fsm$\state$621 (\state):
+
+  Number of input signals:    4
+  Number of output signals:   4
+  Number of state bits:       4
+
+  Input signals:
+    0: \mem_rbusy
+    1: \reset
+    2: \needToWait
+    3: $and$rtl/femtorv32_quark.v:418$130_Y
+
+  Output signals:
+    0: $eq$rtl/femtorv32_quark.v:484$139_Y
+    1: $eq$rtl/femtorv32_quark.v:484$140_Y
+    2: $procmux$318_CMP
+    3: $procmux$319_CMP
+
+  State encoding:
+    0:     4'---1  <RESET STATE>
+    1:     4'--1-
+    2:     4'-1--
+    3:     4'1---
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 4'--0-   ->     0 4'0100
+      1:     0 4'0-1-   ->     0 4'0100
+      2:     0 4'1-1-   ->     3 4'0100
+      3:     1 4'--0-   ->     0 4'1000
+      4:     1 4'-11-   ->     0 4'1000
+      5:     1 4'-01-   ->     3 4'1000
+      6:     2 4'--0-   ->     0 4'0001
+      7:     2 4'--10   ->     1 4'0001
+      8:     2 4'--11   ->     2 4'0001
+      9:     3 4'--0-   ->     0 4'0010
+     10:     3 4'--1-   ->     2 4'0010
+
+-------------------------------------
+
+FSM `$fsm$\state$627' from module `MappedSPIFlash':
+-------------------------------------
+
+  Information on FSM $fsm$\state$627 (\state):
+
+  Number of input signals:    6
+  Number of output signals:   4
+  Number of state bits:       4
+
+  Input signals:
+    0: \reset
+    1: \rstrb
+    2: \clk_div
+    3: \clk_div_rise
+    4: $eq$rtl/MappedSPIFlash.v:104$161_Y
+    5: $eq$rtl/MappedSPIFlash.v:119$163_Y
+
+  Output signals:
+    0: $eq$rtl/MappedSPIFlash.v:38$146_Y
+    1: $procmux$186_CMP
+    2: $procmux$203_CMP
+    3: $procmux$204_CMP
+
+  State encoding:
+    0:     4'--1-
+    1:     4'-1--
+    2:     4'---1  <RESET STATE>
+    3:     4'1---
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 6'------   ->     2 4'1000
+      1:     1 6'---0-1   ->     1 4'0100
+      2:     1 6'-0-1-1   ->     1 4'0100
+      3:     1 6'-----0   ->     2 4'0100
+      4:     1 6'-1-1-1   ->     3 4'0100
+      5:     2 6'----11   ->     1 4'0001
+      6:     2 6'-----0   ->     2 4'0001
+      7:     2 6'----01   ->     2 4'0001
+      8:     3 6'1-1--1   ->     0 4'0010
+      9:     3 6'-----0   ->     2 4'0010
+     10:     3 6'--0--1   ->     3 4'0010
+     11:     3 6'0-1--1   ->     3 4'0010
+
+-------------------------------------
+
+4.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\state$621' from module `\FemtoRV32'.
+Mapping FSM `$fsm$\state$627' from module `\MappedSPIFlash'.
+
+4.8. Executing OPT pass (performing simple optimizations).
+
+4.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+<suppressed ~2 debug messages>
+Optimizing module MappedSPIFlash.
+<suppressed ~1 debug messages>
+Optimizing module soc_flash.
+
+4.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+Finding identical cells in module `\MappedSPIFlash'.
+Finding identical cells in module `\soc_flash'.
+Removed a total of 0 cells.
+
+4.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \MappedSPIFlash..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \soc_flash..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~50 debug messages>
+
+4.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \FemtoRV32.
+  Optimizing cells in module \MappedSPIFlash.
+  Optimizing cells in module \soc_flash.
+Performed a total of 0 changes.
+
+4.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+Finding identical cells in module `\MappedSPIFlash'.
+Finding identical cells in module `\soc_flash'.
+Removed a total of 0 cells.
+
+4.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$610 ($dff) from module FemtoRV32 (D = $procmux$422_Y, Q = \aluShamt, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:266:slice$711 ($sdff) from module FemtoRV32 (D = $procmux$422_Y, Q = \aluShamt).
+Adding EN signal on $procdff$609 ($dff) from module FemtoRV32 (D = $procmux$431_Y, Q = \aluReg).
+Adding EN signal on $procdff$607 ($dff) from module FemtoRV32 (D = \mem_rdata [31:2], Q = \instr).
+Adding SRST signal on $procdff$606 ($dff) from module FemtoRV32 (D = $procmux$391_Y, Q = \PC, rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$731 ($sdff) from module FemtoRV32 (D = $procmux$389_Y, Q = \PC).
+Adding SRST signal on $procdff$605 ($dff) from module FemtoRV32 (D = $procmux$402_Y, Q = \rs2, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$733 ($sdff) from module FemtoRV32 (D = $memrd$\registerFile$rtl/femtorv32_quark.v:391$124_DATA, Q = \rs2).
+Adding SRST signal on $procdff$604 ($dff) from module FemtoRV32 (D = $procmux$413_Y, Q = \rs1, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$739 ($sdff) from module FemtoRV32 (D = $memrd$\registerFile$rtl/femtorv32_quark.v:390$123_DATA, Q = \rs1).
+Adding SRST signal on $procdff$603 ($dff) from module FemtoRV32 (D = $and$rtl/femtorv32_quark.v:400$125_Y, Q = \mem_wmask, rval = 4'0000).
+Adding SRST signal on $procdff$601 ($dff) from module MappedSPIFlash (D = $eq$rtl/MappedSPIFlash.v:44$148_Y, Q = \clk_div_rise, rval = 1'0).
+Adding SRST signal on $procdff$600 ($dff) from module MappedSPIFlash (D = $add$rtl/MappedSPIFlash.v:52$150_Y [5:0], Q = \div_counter, rval = 6'000000).
+Adding SRST signal on $procdff$599 ($dff) from module MappedSPIFlash (D = $procmux$302_Y, Q = \clk_div, rval = 1'0).
+Adding SRST signal on $procdff$598 ($dff) from module MappedSPIFlash (D = $procmux$287_Y, Q = \CLK, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$753 ($sdff) from module MappedSPIFlash (D = $not$rtl/MappedSPIFlash.v:63$158_Y, Q = \CLK).
+Adding SRST signal on $procdff$597 ($dff) from module MappedSPIFlash (D = $procmux$185_Y, Q = \rcv_data, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$755 ($sdff) from module MappedSPIFlash (D = { \rcv_data [30:0] \MISO }, Q = \rcv_data).
+Adding EN signal on $procdff$596 ($dff) from module MappedSPIFlash (D = $procmux$196_Y, Q = \rcv_bitcount).
+Adding SRST signal on $procdff$595 ($dff) from module MappedSPIFlash (D = $procmux$215_Y, Q = \cmd_addr, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$772 ($sdff) from module MappedSPIFlash (D = $procmux$215_Y, Q = \cmd_addr).
+Adding EN signal on $procdff$594 ($dff) from module MappedSPIFlash (D = $procmux$231_Y, Q = \snd_bitcount).
+Adding SRST signal on $procdff$593 ($dff) from module MappedSPIFlash (D = $procmux$247_Y, Q = \CS_N, rval = 1'1).
+Adding EN signal on $auto$ff.cc:266:slice$795 ($sdff) from module MappedSPIFlash (D = $procmux$247_Y, Q = \CS_N).
+Adding SRST signal on $procdff$592 ($dff) from module MappedSPIFlash (D = $procmux$259_Y, Q = \rbusy, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$803 ($sdff) from module MappedSPIFlash (D = $procmux$259_Y, Q = \rbusy).
+Adding SRST signal on $procdff$590 ($dff) from module soc_flash (D = $procmux$175_Y, Q = \status, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$811 ($sdff) from module soc_flash (D = \mem_wdata, Q = \status).
+
+4.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \MappedSPIFlash..
+Finding unused cells or wires in module \soc_flash..
+Removed 31 unused cells and 46 unused wires.
+<suppressed ~34 debug messages>
+
+4.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+<suppressed ~2 debug messages>
+Optimizing module MappedSPIFlash.
+<suppressed ~5 debug messages>
+Optimizing module soc_flash.
+
+4.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \MappedSPIFlash..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \soc_flash..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~41 debug messages>
+
+4.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \FemtoRV32.
+  Optimizing cells in module \MappedSPIFlash.
+  Optimizing cells in module \soc_flash.
+Performed a total of 0 changes.
+
+4.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+<suppressed ~15 debug messages>
+Finding identical cells in module `\MappedSPIFlash'.
+<suppressed ~24 debug messages>
+Finding identical cells in module `\soc_flash'.
+Removed a total of 13 cells.
+
+4.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \MappedSPIFlash..
+Finding unused cells or wires in module \soc_flash..
+Removed 0 unused cells and 13 unused wires.
+<suppressed ~2 debug messages>
+
+4.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+Optimizing module MappedSPIFlash.
+Optimizing module soc_flash.
+
+4.8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \MappedSPIFlash..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \soc_flash..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~41 debug messages>
+
+4.8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \FemtoRV32.
+  Optimizing cells in module \MappedSPIFlash.
+  Optimizing cells in module \soc_flash.
+Performed a total of 0 changes.
+
+4.8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+Finding identical cells in module `\MappedSPIFlash'.
+Finding identical cells in module `\soc_flash'.
+Removed a total of 0 cells.
+
+4.8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \MappedSPIFlash..
+Finding unused cells or wires in module \soc_flash..
+
+4.8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+Optimizing module MappedSPIFlash.
+Optimizing module soc_flash.
+
+4.8.23. Finished OPT passes. (There is nothing left to do.)
+
+4.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 27 address bits (of 32) from memory init port FemtoRV32.$auto$proc_memwr.cc:45:proc_memwr$615 (registerFile).
+Removed top 7 bits (of 8) from port A of cell FemtoRV32.$shl$rtl/femtorv32_quark.v:68$3 ($shl).
+Removed top 2 bits (of 5) from port B of cell FemtoRV32.$eq$rtl/femtorv32_quark.v:81$5 ($eq).
+Removed top 1 bits (of 5) from port B of cell FemtoRV32.$eq$rtl/femtorv32_quark.v:82$6 ($eq).
+Removed top 1 bits (of 5) from port B of cell FemtoRV32.$eq$rtl/femtorv32_quark.v:83$7 ($eq).
+Removed top 1 bits (of 5) from port B of cell FemtoRV32.$eq$rtl/femtorv32_quark.v:87$10 ($eq).
+Removed top 2 bits (of 5) from port B of cell FemtoRV32.$eq$rtl/femtorv32_quark.v:88$11 ($eq).
+Removed top 1 bits (of 33) from port B of cell FemtoRV32.$add$rtl/femtorv32_quark.v:135$31 ($add).
+Removed top 32 bits (of 33) from port B of cell FemtoRV32.$add$rtl/femtorv32_quark.v:135$32 ($add).
+Removed top 31 bits (of 32) from mux cell FemtoRV32.$ternary$rtl/femtorv32_quark.v:148$39 ($mux).
+Removed top 31 bits (of 32) from port B of cell FemtoRV32.$or$rtl/femtorv32_quark.v:147$40 ($or).
+Removed top 31 bits (of 32) from mux cell FemtoRV32.$ternary$rtl/femtorv32_quark.v:149$41 ($mux).
+Removed top 31 bits (of 32) from port B of cell FemtoRV32.$or$rtl/femtorv32_quark.v:147$42 ($or).
+Removed top 31 bits (of 32) from port B of cell FemtoRV32.$sub$rtl/femtorv32_quark.v:173$58 ($sub).
+Removed top 27 bits (of 32) from port Y of cell FemtoRV32.$sub$rtl/femtorv32_quark.v:173$58 ($sub).
+Removed top 29 bits (of 32) from port B of cell FemtoRV32.$add$rtl/femtorv32_quark.v:200$76 ($add).
+Removed top 8 bits (of 32) from port Y of cell FemtoRV32.$add$rtl/femtorv32_quark.v:200$76 ($add).
+Removed top 19 bits (of 24) from mux cell FemtoRV32.$ternary$rtl/femtorv32_quark.v:212$80 ($mux).
+Removed top 8 bits (of 32) from mux cell FemtoRV32.$ternary$rtl/femtorv32_quark.v:226$88 ($mux).
+Removed top 8 bits (of 32) from port B of cell FemtoRV32.$or$rtl/femtorv32_quark.v:223$89 ($or).
+Removed top 8 bits (of 32) from mux cell FemtoRV32.$ternary$rtl/femtorv32_quark.v:227$92 ($mux).
+Removed top 8 bits (of 32) from port B of cell FemtoRV32.$or$rtl/femtorv32_quark.v:223$93 ($or).
+Removed top 1 bits (of 2) from port B of cell FemtoRV32.$eq$rtl/femtorv32_quark.v:244$97 ($eq).
+Removed top 2 bits (of 4) from mux cell FemtoRV32.$ternary$rtl/femtorv32_quark.v:282$110 ($mux).
+Removed top 31 bits (of 32) from port B of cell FemtoRV32.$add$rtl/femtorv32_quark.v:502$143 ($add).
+Removed top 8 bits (of 32) from mux cell FemtoRV32.$procmux$308 ($mux).
+Removed top 8 bits (of 32) from mux cell FemtoRV32.$procmux$314 ($mux).
+Removed top 1 bits (of 3) from port B of cell FemtoRV32.$auto$opt_dff.cc:195:make_patterns_logic$716 ($ne).
+Removed top 1 bits (of 2) from port B of cell FemtoRV32.$auto$fsm_map.cc:77:implement_pattern_cache$662 ($eq).
+Removed top 1 bits (of 2) from port B of cell FemtoRV32.$auto$fsm_map.cc:77:implement_pattern_cache$644 ($eq).
+Removed top 8 bits (of 32) from wire FemtoRV32.$2\mem_addr[31:0].
+Removed top 27 bits (of 32) from wire FemtoRV32.$sub$rtl/femtorv32_quark.v:173$58_Y.
+Removed top 31 bits (of 32) from wire FemtoRV32.$ternary$rtl/femtorv32_quark.v:148$39_Y.
+Removed top 31 bits (of 32) from wire FemtoRV32.$ternary$rtl/femtorv32_quark.v:149$41_Y.
+Removed top 8 bits (of 32) from wire FemtoRV32.$ternary$rtl/femtorv32_quark.v:226$88_Y.
+Removed top 8 bits (of 32) from wire FemtoRV32.$ternary$rtl/femtorv32_quark.v:227$92_Y.
+Removed top 2 bits (of 4) from wire FemtoRV32.$ternary$rtl/femtorv32_quark.v:282$110_Y.
+Removed top 5 bits (of 6) from port B of cell MappedSPIFlash.$eq$rtl/MappedSPIFlash.v:44$148 ($eq).
+Removed top 30 bits (of 32) from port B of cell MappedSPIFlash.$ge$rtl/MappedSPIFlash.v:46$149 ($ge).
+Removed top 31 bits (of 32) from port B of cell MappedSPIFlash.$add$rtl/MappedSPIFlash.v:52$150 ($add).
+Removed top 26 bits (of 32) from port Y of cell MappedSPIFlash.$add$rtl/MappedSPIFlash.v:52$150 ($add).
+Removed top 4 bits (of 6) from port B of cell MappedSPIFlash.$eq$rtl/MappedSPIFlash.v:62$156 ($eq).
+Removed top 5 bits (of 6) from port B of cell MappedSPIFlash.$sub$rtl/MappedSPIFlash.v:109$162 ($sub).
+Removed top 5 bits (of 6) from port B of cell MappedSPIFlash.$eq$rtl/MappedSPIFlash.v:119$163 ($eq).
+Removed top 5 bits (of 6) from port B of cell MappedSPIFlash.$sub$rtl/MappedSPIFlash.v:124$164 ($sub).
+Removed top 1 bits (of 2) from port B of cell MappedSPIFlash.$auto$fsm_map.cc:77:implement_pattern_cache$703 ($eq).
+Removed top 1 bits (of 3) from port B of cell MappedSPIFlash.$auto$fsm_map.cc:77:implement_pattern_cache$707 ($eq).
+Removed top 1 bits (of 2) from port B of cell MappedSPIFlash.$auto$fsm_map.cc:77:implement_pattern_cache$683 ($eq).
+Removed top 1 bits (of 3) from port B of cell MappedSPIFlash.$auto$fsm_map.cc:77:implement_pattern_cache$687 ($eq).
+Removed top 1 bits (of 2) from port B of cell MappedSPIFlash.$auto$fsm_map.cc:77:implement_pattern_cache$694 ($eq).
+Removed top 26 bits (of 32) from wire MappedSPIFlash.$add$rtl/MappedSPIFlash.v:52$150_Y.
+Removed top 9 bits (of 32) from port B of cell soc_flash.$eq$rtl/soc_flash.v:71$172 ($eq).
+
+4.10. Executing PEEPOPT pass (run peephole optimizers).
+
+4.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \MappedSPIFlash..
+Finding unused cells or wires in module \soc_flash..
+Removed 0 unused cells and 9 unused wires.
+<suppressed ~2 debug messages>
+
+4.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module FemtoRV32:
+  creating $macc model for $add$rtl/femtorv32_quark.v:131$29 ($add).
+  creating $macc model for $add$rtl/femtorv32_quark.v:135$31 ($add).
+  creating $macc model for $add$rtl/femtorv32_quark.v:135$32 ($add).
+  creating $macc model for $add$rtl/femtorv32_quark.v:200$76 ($add).
+  creating $macc model for $add$rtl/femtorv32_quark.v:205$79 ($add).
+  creating $macc model for $add$rtl/femtorv32_quark.v:211$81 ($add).
+  creating $macc model for $add$rtl/femtorv32_quark.v:502$143 ($add).
+  creating $macc model for $sub$rtl/femtorv32_quark.v:173$58 ($sub).
+  merging $macc model for $add$rtl/femtorv32_quark.v:135$31 into $add$rtl/femtorv32_quark.v:135$32.
+  creating $alu model for $macc $add$rtl/femtorv32_quark.v:502$143.
+  creating $alu model for $macc $add$rtl/femtorv32_quark.v:211$81.
+  creating $alu model for $macc $add$rtl/femtorv32_quark.v:205$79.
+  creating $alu model for $macc $add$rtl/femtorv32_quark.v:200$76.
+  creating $alu model for $macc $add$rtl/femtorv32_quark.v:135$32.
+  creating $alu model for $macc $sub$rtl/femtorv32_quark.v:173$58.
+  creating $alu model for $macc $add$rtl/femtorv32_quark.v:131$29.
+  creating $alu cell for $add$rtl/femtorv32_quark.v:131$29: $auto$alumacc.cc:495:replace_alu$821
+  creating $alu cell for $sub$rtl/femtorv32_quark.v:173$58: $auto$alumacc.cc:495:replace_alu$824
+  creating $alu cell for $add$rtl/femtorv32_quark.v:135$32: $auto$alumacc.cc:495:replace_alu$827
+  creating $alu cell for $add$rtl/femtorv32_quark.v:200$76: $auto$alumacc.cc:495:replace_alu$830
+  creating $alu cell for $add$rtl/femtorv32_quark.v:205$79: $auto$alumacc.cc:495:replace_alu$833
+  creating $alu cell for $add$rtl/femtorv32_quark.v:211$81: $auto$alumacc.cc:495:replace_alu$836
+  creating $alu cell for $add$rtl/femtorv32_quark.v:502$143: $auto$alumacc.cc:495:replace_alu$839
+  created 7 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module MappedSPIFlash:
+  creating $macc model for $add$rtl/MappedSPIFlash.v:52$150 ($add).
+  creating $macc model for $sub$rtl/MappedSPIFlash.v:109$162 ($sub).
+  creating $macc model for $sub$rtl/MappedSPIFlash.v:124$164 ($sub).
+  creating $alu model for $macc $sub$rtl/MappedSPIFlash.v:124$164.
+  creating $alu model for $macc $sub$rtl/MappedSPIFlash.v:109$162.
+  creating $alu model for $macc $add$rtl/MappedSPIFlash.v:52$150.
+  creating $alu model for $ge$rtl/MappedSPIFlash.v:46$149 ($ge): new $alu
+  creating $alu model for $eq$rtl/MappedSPIFlash.v:119$163 ($eq): merged with $sub$rtl/MappedSPIFlash.v:124$164.
+  creating $alu model for $eq$rtl/MappedSPIFlash.v:62$156 ($eq): merged with $ge$rtl/MappedSPIFlash.v:46$149.
+  creating $alu cell for $ge$rtl/MappedSPIFlash.v:46$149, $eq$rtl/MappedSPIFlash.v:62$156: $auto$alumacc.cc:495:replace_alu$843
+  creating $alu cell for $add$rtl/MappedSPIFlash.v:52$150: $auto$alumacc.cc:495:replace_alu$856
+  creating $alu cell for $sub$rtl/MappedSPIFlash.v:109$162: $auto$alumacc.cc:495:replace_alu$859
+  creating $alu cell for $sub$rtl/MappedSPIFlash.v:124$164, $eq$rtl/MappedSPIFlash.v:119$163: $auto$alumacc.cc:495:replace_alu$862
+  created 4 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module soc_flash:
+  created 0 $alu and 0 $macc cells.
+
+4.13. Executing SHARE pass (SAT-based resource sharing).
+
+4.14. Executing OPT pass (performing simple optimizations).
+
+4.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+Optimizing module MappedSPIFlash.
+Optimizing module soc_flash.
+
+4.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+Finding identical cells in module `\MappedSPIFlash'.
+Finding identical cells in module `\soc_flash'.
+Removed a total of 0 cells.
+
+4.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \MappedSPIFlash..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \soc_flash..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~41 debug messages>
+
+4.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \FemtoRV32.
+  Optimizing cells in module \MappedSPIFlash.
+    New input vector for $reduce_or cell $auto$opt_dff.cc:254:combine_resets$751: { $auto$rtlil.cc:2782:ReduceAnd$849 $auto$rtlil.cc:2779:Not$853 $logic_or$rtl/MappedSPIFlash.v:38$147_Y }
+  Optimizing cells in module \MappedSPIFlash.
+  Optimizing cells in module \soc_flash.
+Performed a total of 1 changes.
+
+4.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+Finding identical cells in module `\MappedSPIFlash'.
+Finding identical cells in module `\soc_flash'.
+Removed a total of 0 cells.
+
+4.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \MappedSPIFlash..
+Finding unused cells or wires in module \soc_flash..
+Removed 1 unused cells and 4 unused wires.
+<suppressed ~3 debug messages>
+
+4.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+Optimizing module MappedSPIFlash.
+Optimizing module soc_flash.
+
+4.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \MappedSPIFlash..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \soc_flash..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~41 debug messages>
+
+4.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \FemtoRV32.
+  Optimizing cells in module \MappedSPIFlash.
+  Optimizing cells in module \soc_flash.
+Performed a total of 0 changes.
+
+4.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+Finding identical cells in module `\MappedSPIFlash'.
+Finding identical cells in module `\soc_flash'.
+Removed a total of 0 cells.
+
+4.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \MappedSPIFlash..
+Finding unused cells or wires in module \soc_flash..
+
+4.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+Optimizing module MappedSPIFlash.
+Optimizing module soc_flash.
+
+4.14.16. Finished OPT passes. (There is nothing left to do.)
+
+4.15. Executing MEMORY pass.
+
+4.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+4.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 1 transformations.
+
+4.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing FemtoRV32.registerFile write port 0.
+  Analyzing FemtoRV32.registerFile write port 1.
+
+4.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+4.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\registerFile'[0] in module `\FemtoRV32': merging output FF to cell.
+Checking read port `\registerFile'[1] in module `\FemtoRV32': merging output FF to cell.
+
+4.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \MappedSPIFlash..
+Finding unused cells or wires in module \soc_flash..
+Removed 2 unused cells and 66 unused wires.
+<suppressed ~3 debug messages>
+
+4.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+Consolidating read ports of memory FemtoRV32.registerFile by address:
+Consolidating write ports of memory FemtoRV32.registerFile by address:
+
+4.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+4.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \MappedSPIFlash..
+Finding unused cells or wires in module \soc_flash..
+
+4.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \MappedSPIFlash..
+Finding unused cells or wires in module \soc_flash..
+
+4.17. Executing OPT pass (performing simple optimizations).
+
+4.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+<suppressed ~38 debug messages>
+Optimizing module MappedSPIFlash.
+<suppressed ~21 debug messages>
+Optimizing module soc_flash.
+
+4.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\MappedSPIFlash'.
+Finding identical cells in module `\soc_flash'.
+Removed a total of 1 cells.
+
+4.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $auto$ff.cc:266:slice$732 ($sdffe) from module FemtoRV32 (D = $procmux$389_Y [1:0], Q = \PC [1:0]).
+
+4.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \MappedSPIFlash..
+Finding unused cells or wires in module \soc_flash..
+Removed 0 unused cells and 31 unused wires.
+<suppressed ~2 debug messages>
+
+4.17.5. Rerunning OPT passes. (Removed registers in this run.)
+
+4.17.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+<suppressed ~1 debug messages>
+Optimizing module MappedSPIFlash.
+<suppressed ~1 debug messages>
+Optimizing module soc_flash.
+
+4.17.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+Finding identical cells in module `\MappedSPIFlash'.
+Finding identical cells in module `\soc_flash'.
+Removed a total of 0 cells.
+
+4.17.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.17.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \MappedSPIFlash..
+Finding unused cells or wires in module \soc_flash..
+
+4.17.10. Finished fast OPT passes.
+
+4.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \registerFile in module \FemtoRV32:
+  created 32 $dff cells and 0 static cells of width 32.
+Extracted data FF from read port 0 of FemtoRV32.registerFile: $\registerFile$rdreg[0]
+Extracted data FF from read port 1 of FemtoRV32.registerFile: $\registerFile$rdreg[1]
+  read interface: 2 $dff and 62 $mux cells.
+  write interface: 64 write mux blocks.
+
+4.19. Executing OPT pass (performing simple optimizations).
+
+4.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+<suppressed ~90 debug messages>
+Optimizing module MappedSPIFlash.
+Optimizing module soc_flash.
+
+4.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+Finding identical cells in module `\MappedSPIFlash'.
+Finding identical cells in module `\soc_flash'.
+Removed a total of 0 cells.
+
+4.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \MappedSPIFlash..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \soc_flash..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~65 debug messages>
+
+4.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \FemtoRV32.
+    Consolidated identical input bits for $mux cell $ternary$rtl/femtorv32_quark.v:206$77:
+      Old ports: A={ \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [5] \instr [28:23] \instr [9:6] 1'0 }, B={ \instr [21:10] 12'000000000000 }, Y=$ternary$rtl/femtorv32_quark.v:206$77_Y
+      New ports: A={ \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [5] \instr [28:23] \instr [9:6] }, B={ \instr [21:10] 11'00000000000 }, Y=$ternary$rtl/femtorv32_quark.v:206$77_Y [23:1]
+      New connections: $ternary$rtl/femtorv32_quark.v:206$77_Y [0] = 1'0
+    Consolidated identical input bits for $mux cell $ternary$rtl/femtorv32_quark.v:224$83:
+      Old ports: A=0, B={ \instr [29:10] 12'000000000000 }, Y=$ternary$rtl/femtorv32_quark.v:224$83_Y
+      New ports: A=20'00000000000000000000, B=\instr [29:10], Y=$ternary$rtl/femtorv32_quark.v:224$83_Y [31:12]
+      New connections: $ternary$rtl/femtorv32_quark.v:224$83_Y [11:0] = 12'000000000000
+    Consolidated identical input bits for $mux cell $ternary$rtl/femtorv32_quark.v:281$109:
+      Old ports: A=4'0100, B=4'1000, Y=$ternary$rtl/femtorv32_quark.v:281$109_Y
+      New ports: A=2'01, B=2'10, Y=$ternary$rtl/femtorv32_quark.v:281$109_Y [3:2]
+      New connections: $ternary$rtl/femtorv32_quark.v:281$109_Y [1:0] = 2'00
+    Consolidated identical input bits for $mux cell $ternary$rtl/femtorv32_quark.v:285$112:
+      Old ports: A=4'0011, B=4'1100, Y=$ternary$rtl/femtorv32_quark.v:285$112_Y
+      New ports: A=2'01, B=2'10, Y={ $ternary$rtl/femtorv32_quark.v:285$112_Y [2] $ternary$rtl/femtorv32_quark.v:285$112_Y [0] }
+      New connections: { $ternary$rtl/femtorv32_quark.v:285$112_Y [3] $ternary$rtl/femtorv32_quark.v:285$112_Y [1] } = { $ternary$rtl/femtorv32_quark.v:285$112_Y [2] $ternary$rtl/femtorv32_quark.v:285$112_Y [0] }
+  Optimizing cells in module \FemtoRV32.
+    Consolidated identical input bits for $mux cell $ternary$rtl/femtorv32_quark.v:205$78:
+      Old ports: A=$ternary$rtl/femtorv32_quark.v:206$77_Y, B={ \instr [29] \instr [29] \instr [29] \instr [29] \instr [17:10] \instr [18] \instr [28:19] 1'0 }, Y=$ternary$rtl/femtorv32_quark.v:205$78_Y
+      New ports: A=$ternary$rtl/femtorv32_quark.v:206$77_Y [23:1], B={ \instr [29] \instr [29] \instr [29] \instr [29] \instr [17:10] \instr [18] \instr [28:19] }, Y=$ternary$rtl/femtorv32_quark.v:205$78_Y [23:1]
+      New connections: $ternary$rtl/femtorv32_quark.v:205$78_Y [0] = 1'0
+    Consolidated identical input bits for $mux cell $ternary$rtl/femtorv32_quark.v:284$113:
+      Old ports: A=4'1111, B=$ternary$rtl/femtorv32_quark.v:285$112_Y, Y=$ternary$rtl/femtorv32_quark.v:284$113_Y
+      New ports: A=2'11, B={ $ternary$rtl/femtorv32_quark.v:285$112_Y [2] $ternary$rtl/femtorv32_quark.v:285$112_Y [0] }, Y={ $ternary$rtl/femtorv32_quark.v:284$113_Y [2] $ternary$rtl/femtorv32_quark.v:284$113_Y [0] }
+      New connections: { $ternary$rtl/femtorv32_quark.v:284$113_Y [3] $ternary$rtl/femtorv32_quark.v:284$113_Y [1] } = { $ternary$rtl/femtorv32_quark.v:284$113_Y [2] $ternary$rtl/femtorv32_quark.v:284$113_Y [0] }
+  Optimizing cells in module \FemtoRV32.
+  Optimizing cells in module \MappedSPIFlash.
+  Optimizing cells in module \soc_flash.
+Performed a total of 6 changes.
+
+4.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\MappedSPIFlash'.
+Finding identical cells in module `\soc_flash'.
+Removed a total of 1 cells.
+
+4.19.6. Executing OPT_SHARE pass.
+
+4.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \MappedSPIFlash..
+Finding unused cells or wires in module \soc_flash..
+Removed 1 unused cells and 181 unused wires.
+<suppressed ~2 debug messages>
+
+4.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+<suppressed ~6 debug messages>
+Optimizing module MappedSPIFlash.
+Optimizing module soc_flash.
+
+4.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \MappedSPIFlash..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \soc_flash..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~65 debug messages>
+
+4.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \FemtoRV32.
+  Optimizing cells in module \MappedSPIFlash.
+  Optimizing cells in module \soc_flash.
+Performed a total of 0 changes.
+
+4.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+Finding identical cells in module `\MappedSPIFlash'.
+Finding identical cells in module `\soc_flash'.
+Removed a total of 0 cells.
+
+4.19.14. Executing OPT_SHARE pass.
+
+4.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\registerFile[9]$975 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[9]).
+Adding EN signal on $memory\registerFile[8]$973 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[8]).
+Adding EN signal on $memory\registerFile[7]$971 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[7]).
+Adding EN signal on $memory\registerFile[6]$969 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[6]).
+Adding EN signal on $memory\registerFile[5]$967 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[5]).
+Adding EN signal on $memory\registerFile[4]$965 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[4]).
+Adding EN signal on $memory\registerFile[3]$963 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[3]).
+Adding EN signal on $memory\registerFile[31]$1019 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[31]).
+Adding EN signal on $memory\registerFile[30]$1017 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[30]).
+Adding EN signal on $memory\registerFile[2]$961 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[2]).
+Adding EN signal on $memory\registerFile[29]$1015 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[29]).
+Adding EN signal on $memory\registerFile[28]$1013 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[28]).
+Adding EN signal on $memory\registerFile[27]$1011 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[27]).
+Adding EN signal on $memory\registerFile[26]$1009 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[26]).
+Adding EN signal on $memory\registerFile[25]$1007 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[25]).
+Adding EN signal on $memory\registerFile[24]$1005 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[24]).
+Adding EN signal on $memory\registerFile[23]$1003 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[23]).
+Adding EN signal on $memory\registerFile[22]$1001 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[22]).
+Adding EN signal on $memory\registerFile[21]$999 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[21]).
+Adding EN signal on $memory\registerFile[20]$997 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[20]).
+Adding EN signal on $memory\registerFile[1]$959 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[1]).
+Adding EN signal on $memory\registerFile[19]$995 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[19]).
+Adding EN signal on $memory\registerFile[18]$993 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[18]).
+Adding EN signal on $memory\registerFile[17]$991 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[17]).
+Adding EN signal on $memory\registerFile[16]$989 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[16]).
+Adding EN signal on $memory\registerFile[15]$987 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[15]).
+Adding EN signal on $memory\registerFile[14]$985 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[14]).
+Adding EN signal on $memory\registerFile[13]$983 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[13]).
+Adding EN signal on $memory\registerFile[12]$981 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[12]).
+Adding EN signal on $memory\registerFile[11]$979 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[11]).
+Adding EN signal on $memory\registerFile[10]$977 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[10]).
+Adding SRST signal on $memory\registerFile[0]$957 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[0], rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$951 ($sdffe) from module FemtoRV32 (D = $procmux$389_Y [0], Q = \PC [0]).
+
+4.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \MappedSPIFlash..
+Finding unused cells or wires in module \soc_flash..
+Removed 32 unused cells and 33 unused wires.
+<suppressed ~33 debug messages>
+
+4.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+Optimizing module MappedSPIFlash.
+Optimizing module soc_flash.
+
+4.19.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.19.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \MappedSPIFlash..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \soc_flash..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~33 debug messages>
+
+4.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \FemtoRV32.
+    New input vector for $reduce_and cell $auto$opt_dff.cc:220:make_patterns_logic$1646: { $auto$opt_dff.cc:194:make_patterns_logic$1643 $auto$opt_dff.cc:194:make_patterns_logic$952 \state [1] }
+    Consolidated identical input bits for $mux cell $procmux$386:
+      Old ports: A={ \PCplus4 [23:2] 2'x }, B={ \PCplusImm [23:1] 1'x }, Y=$procmux$386_Y
+      New ports: A={ \PCplus4 [23:2] 1'x }, B=\PCplusImm [23:1], Y=$procmux$386_Y [23:1]
+      New connections: $procmux$386_Y [0] = 1'x
+  Optimizing cells in module \FemtoRV32.
+  Optimizing cells in module \MappedSPIFlash.
+  Optimizing cells in module \soc_flash.
+Performed a total of 2 changes.
+
+4.19.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+Finding identical cells in module `\MappedSPIFlash'.
+Finding identical cells in module `\soc_flash'.
+Removed a total of 0 cells.
+
+4.19.22. Executing OPT_SHARE pass.
+
+4.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \MappedSPIFlash..
+Finding unused cells or wires in module \soc_flash..
+
+4.19.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+Optimizing module MappedSPIFlash.
+Optimizing module soc_flash.
+
+4.19.26. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.19.27. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \MappedSPIFlash..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \soc_flash..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~33 debug messages>
+
+4.19.28. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \FemtoRV32.
+  Optimizing cells in module \MappedSPIFlash.
+  Optimizing cells in module \soc_flash.
+Performed a total of 0 changes.
+
+4.19.29. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+Finding identical cells in module `\MappedSPIFlash'.
+Finding identical cells in module `\soc_flash'.
+Removed a total of 0 cells.
+
+4.19.30. Executing OPT_SHARE pass.
+
+4.19.31. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.19.32. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \MappedSPIFlash..
+Finding unused cells or wires in module \soc_flash..
+
+4.19.33. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+Optimizing module MappedSPIFlash.
+Optimizing module soc_flash.
+
+4.19.34. Finished OPT passes. (There is nothing left to do.)
+
+4.20. Executing TECHMAP pass (map to technology primitives).
+
+4.20.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+4.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $sdffe.
+Using template $paramod$a04dd9d4d8b430140c4ff94b50470fb380fda2a0\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $ne.
+Using template $paramod$32efbfac1c4dc57230cf86180788fdfd12e3b511\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$ed0bb9616228df1e6c226f91f8133e751815f1b1\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $dff.
+Using template $paramod$dc04b7d98e503a7bab16fce2df70e6e2c5ca34d6\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod$constmap:1b6115d36d46c0296d0024e3e3623593810ba834$paramod$3b3a66a7766bf28794ddcd35314b025da1fe57c8\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using template $paramod$080e6a70eb8bfa1ccf22d9718e795074645029a4\_90_alu for cells of type $alu.
+Using template $paramod$789c344356a154d2afc7b832b41d1067dbc946ba\_90_alu for cells of type $alu.
+Using template $paramod$448756c9a9dfaa49080ce4b90c6cc182883e181f\_90_alu for cells of type $alu.
+Using template $paramod$e82d3fc1811c5751348a3964470632b35a435fc7\_90_alu for cells of type $alu.
+Using template $paramod$6a42b6fefed750f8a1c58eab59479d960557103c\_90_alu for cells of type $alu.
+Using template $paramod$c5c783b17ab1d780abfad8cfe6563a0a7b47a3b0\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $dlatch.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010110 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100001 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010111 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011000 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~2642 debug messages>
+
+4.21. Executing OPT pass (performing simple optimizations).
+
+4.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+<suppressed ~761 debug messages>
+Optimizing module MappedSPIFlash.
+<suppressed ~173 debug messages>
+Optimizing module soc_flash.
+<suppressed ~68 debug messages>
+
+4.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+<suppressed ~348 debug messages>
+Finding identical cells in module `\MappedSPIFlash'.
+<suppressed ~102 debug messages>
+Finding identical cells in module `\soc_flash'.
+<suppressed ~33 debug messages>
+Removed a total of 161 cells.
+
+4.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \MappedSPIFlash..
+Finding unused cells or wires in module \soc_flash..
+Removed 180 unused cells and 731 unused wires.
+<suppressed ~188 debug messages>
+
+4.21.5. Finished fast OPT passes.
+
+4.22. Executing ABC pass (technology mapping using ABC).
+
+4.22.1. Extracting gate netlist of module `\FemtoRV32' to `<abc-temp-dir>/input.blif'..
+Replacing 2 occurrences of constant undef bits with constant zero bits
+Extracted 4250 gates and 5505 wires to a netlist network with 1252 inputs and 289 outputs.
+
+4.22.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.22.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       36
+ABC RESULTS:            ANDNOT cells:      822
+ABC RESULTS:               MUX cells:     2354
+ABC RESULTS:              NAND cells:      100
+ABC RESULTS:               NOR cells:      151
+ABC RESULTS:               NOT cells:      180
+ABC RESULTS:                OR cells:      369
+ABC RESULTS:             ORNOT cells:       79
+ABC RESULTS:              XNOR cells:       42
+ABC RESULTS:               XOR cells:      201
+ABC RESULTS:              ZERO cells:        1
+ABC RESULTS:        internal signals:     3964
+ABC RESULTS:           input signals:     1252
+ABC RESULTS:          output signals:      289
+Removing temp directory.
+
+4.22.2. Extracting gate netlist of module `\MappedSPIFlash' to `<abc-temp-dir>/input.blif'..
+Extracted 227 gates and 307 wires to a netlist network with 78 inputs and 65 outputs.
+
+4.22.2.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.22.2.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       12
+ABC RESULTS:            ANDNOT cells:       59
+ABC RESULTS:               MUX cells:       23
+ABC RESULTS:              NAND cells:        6
+ABC RESULTS:               NOR cells:       13
+ABC RESULTS:               NOT cells:        6
+ABC RESULTS:                OR cells:       31
+ABC RESULTS:             ORNOT cells:       17
+ABC RESULTS:              XNOR cells:        6
+ABC RESULTS:               XOR cells:        8
+ABC RESULTS:        internal signals:      164
+ABC RESULTS:           input signals:       78
+ABC RESULTS:          output signals:       65
+Removing temp directory.
+
+4.22.3. Extracting gate netlist of module `\soc_flash' to `<abc-temp-dir>/input.blif'..
+Extracted 82 gates and 154 wires to a netlist network with 71 inputs and 35 outputs.
+
+4.22.3.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.22.3.2. Re-integrating ABC results.
+ABC RESULTS:            ANDNOT cells:       38
+ABC RESULTS:              NAND cells:        2
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:       31
+ABC RESULTS:             ORNOT cells:        2
+ABC RESULTS:        internal signals:       48
+ABC RESULTS:           input signals:       71
+ABC RESULTS:          output signals:       35
+Removing temp directory.
+
+4.23. Executing OPT pass (performing simple optimizations).
+
+4.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+<suppressed ~1000 debug messages>
+Optimizing module MappedSPIFlash.
+<suppressed ~1 debug messages>
+Optimizing module soc_flash.
+
+4.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+<suppressed ~12 debug messages>
+Finding identical cells in module `\MappedSPIFlash'.
+<suppressed ~9 debug messages>
+Finding identical cells in module `\soc_flash'.
+Removed a total of 7 cells.
+
+4.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$6840 ($_SDFFE_PN0P_) from module FemtoRV32.
+
+4.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \MappedSPIFlash..
+Finding unused cells or wires in module \soc_flash..
+Removed 1 unused cells and 2517 unused wires.
+<suppressed ~31 debug messages>
+
+4.23.5. Rerunning OPT passes. (Removed registers in this run.)
+
+4.23.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+Optimizing module MappedSPIFlash.
+Optimizing module soc_flash.
+
+4.23.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+Finding identical cells in module `\MappedSPIFlash'.
+Finding identical cells in module `\soc_flash'.
+Removed a total of 0 cells.
+
+4.23.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.23.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Finding unused cells or wires in module \MappedSPIFlash..
+Finding unused cells or wires in module \soc_flash..
+
+4.23.10. Finished fast OPT passes.
+
+4.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `soc_flash'. Setting top module to soc_flash.
+
+4.24.1. Analyzing design hierarchy..
+Top module:  \soc_flash
+Used module:     \FemtoRV32
+Used module:     \MappedSPIFlash
+
+4.24.2. Analyzing design hierarchy..
+Top module:  \soc_flash
+Used module:     \FemtoRV32
+Used module:     \MappedSPIFlash
+Removed 0 unused modules.
+
+4.25. Printing statistics.
+
+=== FemtoRV32 ===
+
+   Number of wires:               4219
+   Number of wire bits:           5881
+   Number of public wires:          62
+   Number of public wire bits:    1600
+   Number of ports:                  9
+   Number of port bits:            105
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               5550
+     $_ANDNOT_                     821
+     $_AND_                         35
+     $_DFFE_NP_                    992
+     $_DFFE_PP_                     62
+     $_DFF_P_                       36
+     $_DLATCH_N_                     3
+     $_MUX_                       2354
+     $_NAND_                       100
+     $_NOR_                        149
+     $_NOT_                        180
+     $_ORNOT_                       79
+     $_OR_                         369
+     $_SDFFE_PN0P_                  92
+     $_SDFF_NN0_                    32
+     $_SDFF_PN0_                     4
+     $_XNOR_                        42
+     $_XOR_                        200
+
+=== MappedSPIFlash ===
+
+   Number of wires:                182
+   Number of wire bits:            332
+   Number of public wires:          18
+   Number of public wire bits:     148
+   Number of ports:                 10
+   Number of port bits:             60
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                269
+     $_ANDNOT_                      59
+     $_AND_                         12
+     $_DFFE_NP_                     12
+     $_DFF_N_                        4
+     $_MUX_                         23
+     $_NAND_                         6
+     $_NOR_                         10
+     $_NOT_                          6
+     $_ORNOT_                       17
+     $_OR_                          31
+     $_SDFFE_NN0P_                  65
+     $_SDFFE_NN1P_                   1
+     $_SDFFE_NP0P_                   1
+     $_SDFF_NP0_                     8
+     $_XNOR_                         6
+     $_XOR_                          8
+
+=== soc_flash ===
+
+   Number of wires:                 57
+   Number of wire bits:            215
+   Number of public wires:          17
+   Number of public wire bits:     175
+   Number of ports:                  7
+   Number of port bits:             38
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                108
+     $_ANDNOT_                      38
+     $_NAND_                         2
+     $_NOR_                          1
+     $_ORNOT_                        2
+     $_OR_                          31
+     $_SDFFE_PN0P_                  32
+     FemtoRV32                       1
+     MappedSPIFlash                  1
+
+=== design hierarchy ===
+
+   soc_flash                         1
+     FemtoRV32                       1
+     MappedSPIFlash                  1
+
+   Number of wires:               4458
+   Number of wire bits:           6428
+   Number of public wires:          97
+   Number of public wire bits:    1923
+   Number of ports:                 26
+   Number of port bits:            203
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               5925
+     $_ANDNOT_                     918
+     $_AND_                         47
+     $_DFFE_NP_                   1004
+     $_DFFE_PP_                     62
+     $_DFF_N_                        4
+     $_DFF_P_                       36
+     $_DLATCH_N_                     3
+     $_MUX_                       2377
+     $_NAND_                       108
+     $_NOR_                        160
+     $_NOT_                        186
+     $_ORNOT_                       98
+     $_OR_                         431
+     $_SDFFE_NN0P_                  65
+     $_SDFFE_NN1P_                   1
+     $_SDFFE_NP0P_                   1
+     $_SDFFE_PN0P_                 124
+     $_SDFF_NN0_                    32
+     $_SDFF_NP0_                     8
+     $_SDFF_PN0_                     4
+     $_XNOR_                        48
+     $_XOR_                        208
+
+4.26. Executing CHECK pass (checking for obvious problems).
+Checking module FemtoRV32...
+Checking module MappedSPIFlash...
+Checking module soc_flash...
+Found and reported 0 problems.
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module FemtoRV32...
+Checking module MappedSPIFlash...
+Checking module soc_flash...
+Found and reported 0 problems.
+
+6. Printing statistics.
+
+=== FemtoRV32 ===
+
+   Number of wires:               4219
+   Number of wire bits:           5881
+   Number of public wires:          62
+   Number of public wire bits:    1600
+   Number of ports:                  9
+   Number of port bits:            105
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               5550
+     $_ANDNOT_                     821
+     $_AND_                         35
+     $_DFFE_NP_                    992
+     $_DFFE_PP_                     62
+     $_DFF_P_                       36
+     $_DLATCH_N_                     3
+     $_MUX_                       2354
+     $_NAND_                       100
+     $_NOR_                        149
+     $_NOT_                        180
+     $_ORNOT_                       79
+     $_OR_                         369
+     $_SDFFE_PN0P_                  92
+     $_SDFF_NN0_                    32
+     $_SDFF_PN0_                     4
+     $_XNOR_                        42
+     $_XOR_                        200
+
+=== MappedSPIFlash ===
+
+   Number of wires:                182
+   Number of wire bits:            332
+   Number of public wires:          18
+   Number of public wire bits:     148
+   Number of ports:                 10
+   Number of port bits:             60
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                269
+     $_ANDNOT_                      59
+     $_AND_                         12
+     $_DFFE_NP_                     12
+     $_DFF_N_                        4
+     $_MUX_                         23
+     $_NAND_                         6
+     $_NOR_                         10
+     $_NOT_                          6
+     $_ORNOT_                       17
+     $_OR_                          31
+     $_SDFFE_NN0P_                  65
+     $_SDFFE_NN1P_                   1
+     $_SDFFE_NP0P_                   1
+     $_SDFF_NP0_                     8
+     $_XNOR_                         6
+     $_XOR_                          8
+
+=== soc_flash ===
+
+   Number of wires:                 57
+   Number of wire bits:            215
+   Number of public wires:          17
+   Number of public wire bits:     175
+   Number of ports:                  7
+   Number of port bits:             38
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                108
+     $_ANDNOT_                      38
+     $_NAND_                         2
+     $_NOR_                          1
+     $_ORNOT_                        2
+     $_OR_                          31
+     $_SDFFE_PN0P_                  32
+     FemtoRV32                       1
+     MappedSPIFlash                  1
+
+=== design hierarchy ===
+
+   soc_flash                         1
+     FemtoRV32                       1
+     MappedSPIFlash                  1
+
+   Number of wires:               4458
+   Number of wire bits:           6428
+   Number of public wires:          97
+   Number of public wire bits:    1923
+   Number of ports:                 26
+   Number of port bits:            203
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               5925
+     $_ANDNOT_                     918
+     $_AND_                         47
+     $_DFFE_NP_                   1004
+     $_DFFE_PP_                     62
+     $_DFF_N_                        4
+     $_DFF_P_                       36
+     $_DLATCH_N_                     3
+     $_MUX_                       2377
+     $_NAND_                       108
+     $_NOR_                        160
+     $_NOT_                        186
+     $_ORNOT_                       98
+     $_OR_                         431
+     $_SDFFE_NN0P_                  65
+     $_SDFFE_NN1P_                   1
+     $_SDFFE_NP0P_                   1
+     $_SDFFE_PN0P_                 124
+     $_SDFF_NN0_                    32
+     $_SDFF_NP0_                     8
+     $_SDFF_PN0_                     4
+     $_XNOR_                        48
+     $_XOR_                        208
+
+7. Executing Verilog backend.
+
+7.1. Executing BMUXMAP pass.
+
+7.2. Executing DEMUXMAP pass.
+Dumping module `\FemtoRV32'.
+Dumping module `\MappedSPIFlash'.
+Dumping module `\soc_flash'.
+
+End of script. Logfile hash: 046f753c27, CPU: user 2.21s system 0.03s, MEM: 36.48 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 21% 1x abc (0 sec), 20% 29x opt_clean (0 sec), ...

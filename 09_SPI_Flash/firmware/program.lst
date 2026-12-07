@@ -1,0 +1,15 @@
+
+program.elf:     formato del fichero elf32-littleriscv
+
+
+Desensamblado de la sección .text:
+
+00000000 <_start>:
+   0:	02500293          	li	t0,37
+   4:	00500313          	li	t1,5
+   8:	006283b3          	add	t2,t0,t1
+   c:	00400e37          	lui	t3,0x400
+  10:	007e2023          	sw	t2,0(t3) # 400000 <fin+0x3fffec>
+
+00000014 <fin>:
+  14:	0000006f          	j	14 <fin>

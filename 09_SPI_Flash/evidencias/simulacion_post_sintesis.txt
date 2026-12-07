@@ -1,0 +1,43 @@
+make sim \
+DESIGN_SOURCE=/home/dylan/Electronica_Digital/Mi_Repositorio/09_SPI_Flash/sim/../synthesis/MappedSPIFlash_netlist.v \
+SIM_BUILD=sim_build/post_syn \
+COCOTB_RESULTS_FILE=results_post_syn.xml
+make[1]: se entra en el directorio '/home/dylan/Electronica_Digital/Mi_Repositorio/09_SPI_Flash/sim'
+rm -f results_post_syn.xml
+mkdir -p sim_build/post_syn
+/usr/bin/iverilog -o sim_build/post_syn/sim.vvp -s MappedSPIFlash -g2012 -f sim_build/post_syn/cmds.f -s cocotb_iverilog_dump  /home/dylan/Electronica_Digital/Mi_Repositorio/09_SPI_Flash/sim/../synthesis/MappedSPIFlash_netlist.v sim_build/post_syn/cocotb_iverilog_dump.v
+rm -f results_post_syn.xml
+COCOTB_TEST_MODULES=test_flash COCOTB_TESTCASE=  COCOTB_TOPLEVEL=MappedSPIFlash TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/post_syn/sim.vvp -fst  
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.14.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /home/dylan/Electronica_Digital/entorno_digital/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796670623
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_flash.prueba_lectura (1/3)
+  4010.00ns INFO     cocotb.MappedSPIFlash              FLASH READ 0x000000: 0x12345678, 64 pulsos
+  4021.00ns INFO     cocotb.regression                  test_flash.prueba_lectura passed
+  4021.00ns INFO     cocotb.regression                  running test_flash.prueba_lecturas_consecutivas (2/3)
+  8051.00ns INFO     cocotb.MappedSPIFlash              FLASH READ 0x000000: 0x00000013, 64 pulsos
+ 11931.00ns INFO     cocotb.MappedSPIFlash              FLASH READ 0x000004: 0xA5C39E71, 64 pulsos
+ 15811.00ns INFO     cocotb.MappedSPIFlash              FLASH READ 0x000008: 0xFFFFFFFF, 64 pulsos
+ 19691.00ns INFO     cocotb.MappedSPIFlash              FLASH READ 0x00000C: 0x00000000, 64 pulsos
+ 23571.00ns INFO     cocotb.MappedSPIFlash              FLASH READ 0x3FFFFC: 0x80000001, 64 pulsos
+ 23582.00ns INFO     cocotb.regression                  test_flash.prueba_lecturas_consecutivas passed
+ 23582.00ns INFO     cocotb.regression                  running test_flash.prueba_primera_solicitud_reset (3/3)
+ 27552.00ns INFO     cocotb.MappedSPIFlash              FLASH READ 0x000000: 0x00000013, 64 pulsos
+ 27563.00ns INFO     cocotb.regression                  test_flash.prueba_primera_solicitud_reset passed
+ 27563.00ns INFO     cocotb.regression                  ***************************************************************************************************
+                                                        ** TEST                                       STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************************
+                                                        ** test_flash.prueba_lectura                   PASS        4021.00           0.02     209172.49  **
+                                                        ** test_flash.prueba_lecturas_consecutivas     PASS       19561.00           0.08     232676.44  **
+                                                        ** test_flash.prueba_primera_solicitud_reset   PASS        3981.00           0.02     232524.86  **
+                                                        ***************************************************************************************************
+                                                        ** TESTS=3 PASS=3 FAIL=0 SKIP=0                           27563.00           0.12     226455.32  **
+                                                        ***************************************************************************************************
+FST info: dumpfile sim_build/post_syn/MappedSPIFlash.fst opened for output.
+make[1]: se sale del directorio '/home/dylan/Electronica_Digital/Mi_Repositorio/09_SPI_Flash/sim'

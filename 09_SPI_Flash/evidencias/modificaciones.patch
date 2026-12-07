@@ -1,0 +1,11 @@
+--- evidencias/MappedSPIFlash_original.v.txt	2026-12-07 14:03:42.497038556 -0500
++++ rtl/MappedSPIFlash.v	2026-12-07 14:09:06.279441854 -0500
+@@ -70,7 +70,7 @@
+ 
+ always @(negedge clk) begin
+     if (!reset) begin
+-      state    <= START;
++      state    <= WAIT_STRB;
+       rbusy    <= 1'b0;
+       rcv_data <= 0;
+       CS_N     <= 1; 

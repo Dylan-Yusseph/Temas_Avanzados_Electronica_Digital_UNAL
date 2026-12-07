@@ -1,0 +1,32 @@
+rm -f results_soc.xml
+mkdir -p sim_build/soc
+/usr/bin/iverilog -o sim_build/soc/sim.vvp -s soc_flash -g2012 -f sim_build/soc/cmds.f -s cocotb_iverilog_dump  /home/dylan/Electronica_Digital/Mi_Repositorio/09_SPI_Flash/sim/../rtl/femtorv32_quark.v /home/dylan/Electronica_Digital/Mi_Repositorio/09_SPI_Flash/sim/../rtl/MappedSPIFlash.v /home/dylan/Electronica_Digital/Mi_Repositorio/09_SPI_Flash/sim/../rtl/soc_flash.v sim_build/soc/cocotb_iverilog_dump.v
+rm -f results_soc.xml
+COCOTB_TEST_MODULES=test_soc_flash COCOTB_TESTCASE=  COCOTB_TOPLEVEL=soc_flash TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/soc/sim.vvp -fst  
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.14.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /home/dylan/Electronica_Digital/entorno_digital/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796670792
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_soc_flash.ejecucion_desde_flash (1/1)
+  3970.00ns INFO     cocotb.soc_flash                   FETCH 0x000000: 0x02500293
+  7870.00ns INFO     cocotb.soc_flash                   FETCH 0x000004: 0x00500313
+ 11770.00ns INFO     cocotb.soc_flash                   FETCH 0x000008: 0x006283B3
+ 15670.00ns INFO     cocotb.soc_flash                   FETCH 0x00000C: 0x00400E37
+ 19570.00ns INFO     cocotb.soc_flash                   FETCH 0x000010: 0x007E2023
+ 19620.00ns INFO     cocotb.soc_flash                   RESULTADO CORRECTO: 42
+ 19620.00ns INFO     cocotb.soc_flash                   Ciclos empleados: 977
+ 19620.00ns INFO     cocotb.soc_flash                   Firmware ejecutado desde SPI Flash
+ 19620.00ns INFO     cocotb.regression                  test_soc_flash.ejecucion_desde_flash passed
+ 19620.00ns INFO     cocotb.regression                  **********************************************************************************************
+                                                        ** TEST                                  STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **********************************************************************************************
+                                                        ** test_soc_flash.ejecucion_desde_flash   PASS       19620.00           0.09     208183.79  **
+                                                        **********************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                      19620.00           0.09     206822.72  **
+                                                        **********************************************************************************************
+FST info: dumpfile sim_build/soc/soc_flash.fst opened for output.

@@ -1,0 +1,31 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s MappedSPIBus -g2012 -f sim_build/cmds.f -s cocotb_iverilog_dump  /home/dylan/Electronica_Digital/Mi_Repositorio/10_SPI_Unificado/sim/../rtl/MappedSPIBus.v sim_build/cocotb_iverilog_dump.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_spi_bus COCOTB_TESTCASE=  COCOTB_TOPLEVEL=MappedSPIBus TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp -fst  
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.14.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /home/dylan/Electronica_Digital/entorno_digital/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796672332
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_spi_bus.prueba_bus_compartido (1/1)
+ 12900.00ns INFO     cocotb.MappedSPIBus                FLASH READ 0x000000: 0x02500293, 64 pulsos
+ 14540.00ns INFO     cocotb.MappedSPIBus                RAM WREN: 8 pulsos
+ 27440.00ns INFO     cocotb.MappedSPIBus                RAM WRITE 0x000010: 0xA5C39E71, 64 pulsos
+ 40280.00ns INFO     cocotb.MappedSPIBus                FLASH READ 0x000004: 0x00500313, 64 pulsos
+ 53120.00ns INFO     cocotb.MappedSPIBus                RAM READ 0x000010: 0xA5C39E71, 64 pulsos
+ 65960.00ns INFO     cocotb.MappedSPIBus                FLASH READ 0x000008: 0x006283B3, 64 pulsos
+ 65980.00ns INFO     cocotb.MappedSPIBus                BUS SPI COMPARTIDO: 5 OPERACIONES EXITOSAS
+ 65980.00ns INFO     cocotb.regression                  test_spi_bus.prueba_bus_compartido passed
+ 65980.00ns INFO     cocotb.regression                  ********************************************************************************************
+                                                        ** TEST                                STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************
+                                                        ** test_spi_bus.prueba_bus_compartido   PASS       65980.00           0.12     560607.78  **
+                                                        ********************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                    65980.00           0.12     558278.87  **
+                                                        ********************************************************************************************
+FST info: dumpfile sim_build/MappedSPIBus.fst opened for output.

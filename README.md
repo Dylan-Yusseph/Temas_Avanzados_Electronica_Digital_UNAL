@@ -93,3 +93,33 @@ Simulacion post-sintesis:
 Cada practica contiene su propia documentacion
 e instrucciones de ejecucion.
 
+
+## 09. Memoria SPI Flash
+
+[Ver practica 09](09_SPI_Flash/README.md)
+
+Correccion del controlador SPI Flash, verificacion
+de la primera solicitud despues del reset e
+integracion con el procesador FemtoRV32.
+
+Resultados:
+
+- RTL del controlador: 3/3 pruebas exitosas.
+- Post-sintesis: 3/3 pruebas exitosas.
+- Integracion RTL y post-sintesis: 2/2.
+- Firmware ejecutado desde Flash: resultado 42.
+- Sintesis del SoC: 5925 celdas genericas.
+
+## 10. Controlador SPI unificado
+
+[Ver practica 10](10_SPI_Unificado/README.md)
+
+Integracion del procesador FemtoRV32 con memoria
+Flash, SPI RAM, OpenRAM de pila y variables.
+
+- Bus SPI compartido.
+- Implementacion WREN.
+- Cuatro pruebas finales exitosas.
+- 38 instrucciones ejecutadas desde Flash.
+- STATUS final: 0x600D600D.
+- Sintesis del SoC: 6574 celdas reportadas.
