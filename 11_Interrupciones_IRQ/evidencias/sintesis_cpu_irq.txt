@@ -1,0 +1,1146 @@
+
+-- Running command `read_verilog rtl/femtorv32_quark.v;
+synth -top FemtoRV32;
+check -assert;
+select -assert-none t:$_DLATCH_* t:$dlatch;
+stat;
+write_verilog -noattr synthesis/FemtoRV32_irq_netlist.v' --
+
+1. Executing Verilog-2005 frontend: rtl/femtorv32_quark.v
+Parsing Verilog input from `rtl/femtorv32_quark.v' to AST representation.
+Generating RTLIL representation for module `\FemtoRV32'.
+Successfully finished Verilog frontend.
+
+2. Executing SYNTH pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \FemtoRV32
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \FemtoRV32
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$rtl/femtorv32_quark.v:603$167 in module FemtoRV32.
+Marked 2 switch rules as full_case in process $proc$rtl/femtorv32_quark.v:559$159 in module FemtoRV32.
+Marked 9 switch rules as full_case in process $proc$rtl/femtorv32_quark.v:408$147 in module FemtoRV32.
+Marked 1 switch rules as full_case in process $proc$rtl/femtorv32_quark.v:354$138 in module FemtoRV32.
+Marked 1 switch rules as full_case in process $proc$rtl/femtorv32_quark.v:199$71 in module FemtoRV32.
+Marked 2 switch rules as full_case in process $proc$rtl/femtorv32_quark.v:146$30 in module FemtoRV32.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 4 redundant assignments.
+Promoted 9 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~25 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:625$172'.
+Creating decoders for process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:603$167'.
+     1/2: $2\mem_addr[31:0]
+     2/2: $1\mem_addr[31:0]
+Creating decoders for process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:559$159'.
+     1/6: $2\mem_rstrb[0:0]
+     2/6: $2\writeBack[0:0]
+     3/6: $2\aluWr[0:0]
+     4/6: $1\writeBack[0:0]
+     5/6: $1\aluWr[0:0]
+     6/6: $1\mem_rstrb[0:0]
+Creating decoders for process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:408$147'.
+     1/10: $0\mem_wmask[3:0]
+     2/10: $0\state[3:0]
+     3/10: $0\instr[29:0]
+     4/10: $0\PC[23:0]
+     5/10: $0\rs2[31:0]
+     6/10: $0\rs1[31:0]
+     7/10: $0\in_irq[0:0]
+     8/10: $0\irq_enabled[0:0]
+     9/10: $0\mepc[23:0]
+    10/10: $0\mtvec[23:0]
+Creating decoders for process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:354$138'.
+     1/4: $0\irq_prev[0:0]
+     2/4: $0\irq_sync[0:0]
+     3/4: $0\irq_meta[0:0]
+     4/4: $0\irq_pending[0:0]
+Creating decoders for process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:199$71'.
+     1/2: $0\aluShamt[4:0]
+     2/2: $0\aluReg[31:0]
+Creating decoders for process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:146$30'.
+     1/6: $2$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$41
+     2/6: $2$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_DATA[31:0]$40
+     3/6: $2$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_ADDR[4:0]$39
+     4/6: $1$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$37
+     5/6: $1$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_DATA[31:0]$36
+     6/6: $1$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_ADDR[4:0]$35
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\FemtoRV32.\mem_addr' from process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:603$167'.
+No latch inferred for signal `\FemtoRV32.\mem_rstrb' from process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:559$159'.
+No latch inferred for signal `\FemtoRV32.\aluWr' from process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:559$159'.
+No latch inferred for signal `\FemtoRV32.\writeBack' from process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:559$159'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\FemtoRV32.\cycles' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:625$172'.
+  created $dff cell `$procdff$411' with positive edge clock.
+Creating register for signal `\FemtoRV32.\mem_wmask' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:408$147'.
+  created $dff cell `$procdff$412' with positive edge clock.
+Creating register for signal `\FemtoRV32.\mtvec' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:408$147'.
+  created $dff cell `$procdff$413' with positive edge clock.
+Creating register for signal `\FemtoRV32.\mepc' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:408$147'.
+  created $dff cell `$procdff$414' with positive edge clock.
+Creating register for signal `\FemtoRV32.\irq_enabled' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:408$147'.
+  created $dff cell `$procdff$415' with positive edge clock.
+Creating register for signal `\FemtoRV32.\in_irq' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:408$147'.
+  created $dff cell `$procdff$416' with positive edge clock.
+Creating register for signal `\FemtoRV32.\rs1' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:408$147'.
+  created $dff cell `$procdff$417' with positive edge clock.
+Creating register for signal `\FemtoRV32.\rs2' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:408$147'.
+  created $dff cell `$procdff$418' with positive edge clock.
+Creating register for signal `\FemtoRV32.\PC' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:408$147'.
+  created $dff cell `$procdff$419' with positive edge clock.
+Creating register for signal `\FemtoRV32.\instr' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:408$147'.
+  created $dff cell `$procdff$420' with positive edge clock.
+Creating register for signal `\FemtoRV32.\state' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:408$147'.
+  created $dff cell `$procdff$421' with positive edge clock.
+Creating register for signal `\FemtoRV32.\irq_meta' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:354$138'.
+  created $dff cell `$procdff$422' with positive edge clock.
+Creating register for signal `\FemtoRV32.\irq_sync' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:354$138'.
+  created $dff cell `$procdff$423' with positive edge clock.
+Creating register for signal `\FemtoRV32.\irq_prev' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:354$138'.
+  created $dff cell `$procdff$424' with positive edge clock.
+Creating register for signal `\FemtoRV32.\irq_pending' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:354$138'.
+  created $dff cell `$procdff$425' with positive edge clock.
+Creating register for signal `\FemtoRV32.\aluReg' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:199$71'.
+  created $dff cell `$procdff$426' with positive edge clock.
+Creating register for signal `\FemtoRV32.\aluShamt' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:199$71'.
+  created $dff cell `$procdff$427' with positive edge clock.
+Creating register for signal `\FemtoRV32.$memwr$\registerFile$rtl/femtorv32_quark.v:147$1_EN' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:146$30'.
+  created $dff cell `$procdff$428' with negative edge clock.
+Creating register for signal `\FemtoRV32.$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_ADDR' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:146$30'.
+  created $dff cell `$procdff$429' with negative edge clock.
+Creating register for signal `\FemtoRV32.$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_DATA' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:146$30'.
+  created $dff cell `$procdff$430' with negative edge clock.
+Creating register for signal `\FemtoRV32.$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN' using process `\FemtoRV32.$proc$rtl/femtorv32_quark.v:146$30'.
+  created $dff cell `$procdff$431' with negative edge clock.
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `FemtoRV32.$proc$rtl/femtorv32_quark.v:625$172'.
+Found and cleaned up 2 empty switches in `\FemtoRV32.$proc$rtl/femtorv32_quark.v:603$167'.
+Removing empty process `FemtoRV32.$proc$rtl/femtorv32_quark.v:603$167'.
+Found and cleaned up 2 empty switches in `\FemtoRV32.$proc$rtl/femtorv32_quark.v:559$159'.
+Removing empty process `FemtoRV32.$proc$rtl/femtorv32_quark.v:559$159'.
+Found and cleaned up 12 empty switches in `\FemtoRV32.$proc$rtl/femtorv32_quark.v:408$147'.
+Removing empty process `FemtoRV32.$proc$rtl/femtorv32_quark.v:408$147'.
+Found and cleaned up 3 empty switches in `\FemtoRV32.$proc$rtl/femtorv32_quark.v:354$138'.
+Removing empty process `FemtoRV32.$proc$rtl/femtorv32_quark.v:354$138'.
+Found and cleaned up 4 empty switches in `\FemtoRV32.$proc$rtl/femtorv32_quark.v:199$71'.
+Removing empty process `FemtoRV32.$proc$rtl/femtorv32_quark.v:199$71'.
+Found and cleaned up 2 empty switches in `\FemtoRV32.$proc$rtl/femtorv32_quark.v:146$30'.
+Removing empty process `FemtoRV32.$proc$rtl/femtorv32_quark.v:146$30'.
+Cleaned up 25 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+<suppressed ~28 debug messages>
+
+2.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+
+2.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Removed 9 unused cells and 163 unused wires.
+<suppressed ~12 debug messages>
+
+2.5. Executing CHECK pass (checking for obvious problems).
+Checking module FemtoRV32...
+Found and reported 0 problems.
+
+2.6. Executing OPT pass (performing simple optimizations).
+
+2.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+
+2.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+<suppressed ~72 debug messages>
+Removed a total of 24 cells.
+
+2.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$178.
+    dead port 2/2 on $mux $procmux$189.
+    dead port 2/2 on $mux $procmux$196.
+    dead port 2/2 on $mux $procmux$203.
+    dead port 2/2 on $mux $procmux$388.
+    dead port 2/2 on $mux $procmux$394.
+    dead port 2/2 on $mux $procmux$400.
+Removed 7 multiplexer ports.
+<suppressed ~49 debug messages>
+
+2.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \FemtoRV32.
+    New ctrl vector for $pmux cell $procmux$193: $auto$opt_reduce.cc:137:opt_pmux$435
+    Consolidated identical input bits for $mux cell $procmux$386:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$386_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$386_Y [0]
+      New connections: $procmux$386_Y [31:1] = { $procmux$386_Y [0] $procmux$386_Y [0] $procmux$386_Y [0] $procmux$386_Y [0] $procmux$386_Y [0] $procmux$386_Y [0] $procmux$386_Y [0] $procmux$386_Y [0] $procmux$386_Y [0] $procmux$386_Y [0] $procmux$386_Y [0] $procmux$386_Y [0] $procmux$386_Y [0] $procmux$386_Y [0] $procmux$386_Y [0] $procmux$386_Y [0] $procmux$386_Y [0] $procmux$386_Y [0] $procmux$386_Y [0] $procmux$386_Y [0] $procmux$386_Y [0] $procmux$386_Y [0] $procmux$386_Y [0] $procmux$386_Y [0] $procmux$386_Y [0] $procmux$386_Y [0] $procmux$386_Y [0] $procmux$386_Y [0] $procmux$386_Y [0] $procmux$386_Y [0] $procmux$386_Y [0] }
+  Optimizing cells in module \FemtoRV32.
+    Consolidated identical input bits for $mux cell $procmux$403:
+      Old ports: A=0, B=$2$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$41, Y=$0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34
+      New ports: A=1'0, B=$procmux$386_Y [0], Y=$0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0]
+      New connections: $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [31:1] = { $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] $0$memwr$\registerFile$rtl/femtorv32_quark.v:150$2_EN[31:0]$34 [0] }
+  Optimizing cells in module \FemtoRV32.
+Performed a total of 3 changes.
+
+2.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+Removed a total of 0 cells.
+
+2.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Removed 0 unused cells and 31 unused wires.
+<suppressed ~1 debug messages>
+
+2.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+
+2.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~49 debug messages>
+
+2.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \FemtoRV32.
+Performed a total of 0 changes.
+
+2.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+Removed a total of 0 cells.
+
+2.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+
+2.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+
+2.6.16. Finished OPT passes. (There is nothing left to do.)
+
+2.7. Executing FSM pass (extract and optimize FSM).
+
+2.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register FemtoRV32.state.
+
+2.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\state' from module `\FemtoRV32'.
+  found $dff cell for state register: $procdff$421
+  root of input selection tree: $0\state[3:0]
+  found reset state: 4'1000 (guessed from mux tree)
+  found ctrl input: \reset
+  found state code: 4'1000
+  found ctrl input: $procmux$194_CMP
+  found ctrl input: $procmux$187_CMP
+  found ctrl input: $eq$rtl/femtorv32_quark.v:607$169_Y
+  found ctrl input: $eq$rtl/femtorv32_quark.v:349$132_Y
+  found state code: 4'0010
+  found ctrl input: $and$rtl/femtorv32_quark.v:539$158_Y
+  found state code: 4'0001
+  found ctrl input: \needToWait
+  found ctrl input: \mem_rbusy
+  found state code: 4'0100
+  found ctrl input: \take_irq
+  found ctrl output: $eq$rtl/femtorv32_quark.v:349$132_Y
+  found ctrl output: $eq$rtl/femtorv32_quark.v:607$169_Y
+  found ctrl output: $procmux$187_CMP
+  found ctrl output: $procmux$194_CMP
+  ctrl inputs: { $and$rtl/femtorv32_quark.v:539$158_Y \needToWait \take_irq \reset \mem_rbusy }
+  ctrl outputs: { $procmux$194_CMP $procmux$187_CMP $eq$rtl/femtorv32_quark.v:607$169_Y $0\state[3:0] $eq$rtl/femtorv32_quark.v:349$132_Y }
+  transition:     4'1000 5'---0- ->     4'1000 8'10010000
+  transition:     4'1000 5'0--1- ->     4'1000 8'10010000
+  transition:     4'1000 5'1--1- ->     4'0001 8'10000010
+  transition:     4'0100 5'---0- ->     4'1000 8'01010000
+  transition:     4'0100 5'-0-1- ->     4'0001 8'01000010
+  transition:     4'0100 5'-1-1- ->     4'1000 8'01010000
+  transition:     4'0010 5'---0- ->     4'1000 8'00110000
+  transition:     4'0010 5'---10 ->     4'0100 8'00101000
+  transition:     4'0010 5'---11 ->     4'0010 8'00100100
+  transition:     4'0001 5'---0- ->     4'1000 8'00010001
+  transition:     4'0001 5'--01- ->     4'0010 8'00000101
+  transition:     4'0001 5'--11- ->     4'0001 8'00000011
+
+2.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$436' from module `\FemtoRV32'.
+
+2.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Removed 11 unused cells and 11 unused wires.
+<suppressed ~12 debug messages>
+
+2.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$436' from module `\FemtoRV32'.
+  Removing unused output signal $0\state[3:0] [0].
+  Removing unused output signal $0\state[3:0] [1].
+  Removing unused output signal $0\state[3:0] [2].
+  Removing unused output signal $0\state[3:0] [3].
+
+2.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\state$436' from module `\FemtoRV32' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  1000 -> ---1
+  0100 -> --1-
+  0010 -> -1--
+  0001 -> 1---
+
+2.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\state$436' from module `FemtoRV32':
+-------------------------------------
+
+  Information on FSM $fsm$\state$436 (\state):
+
+  Number of input signals:    5
+  Number of output signals:   4
+  Number of state bits:       4
+
+  Input signals:
+    0: \mem_rbusy
+    1: \reset
+    2: \take_irq
+    3: \needToWait
+    4: $and$rtl/femtorv32_quark.v:539$158_Y
+
+  Output signals:
+    0: $eq$rtl/femtorv32_quark.v:349$132_Y
+    1: $eq$rtl/femtorv32_quark.v:607$169_Y
+    2: $procmux$187_CMP
+    3: $procmux$194_CMP
+
+  State encoding:
+    0:     4'---1  <RESET STATE>
+    1:     4'--1-
+    2:     4'-1--
+    3:     4'1---
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 5'---0-   ->     0 4'1000
+      1:     0 5'0--1-   ->     0 4'1000
+      2:     0 5'1--1-   ->     3 4'1000
+      3:     1 5'---0-   ->     0 4'0100
+      4:     1 5'-1-1-   ->     0 4'0100
+      5:     1 5'-0-1-   ->     3 4'0100
+      6:     2 5'---0-   ->     0 4'0010
+      7:     2 5'---10   ->     1 4'0010
+      8:     2 5'---11   ->     2 4'0010
+      9:     3 5'---0-   ->     0 4'0001
+     10:     3 5'--01-   ->     2 4'0001
+     11:     3 5'--11-   ->     3 4'0001
+
+-------------------------------------
+
+2.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\state$436' from module `\FemtoRV32'.
+
+2.8. Executing OPT pass (performing simple optimizations).
+
+2.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+<suppressed ~1 debug messages>
+
+2.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+Removed a total of 0 cells.
+
+2.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~48 debug messages>
+
+2.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \FemtoRV32.
+Performed a total of 0 changes.
+
+2.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+Removed a total of 0 cells.
+
+2.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$427 ($dff) from module FemtoRV32 (D = $procmux$370_Y, Q = \aluShamt, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:266:slice$483 ($sdff) from module FemtoRV32 (D = $procmux$370_Y, Q = \aluShamt).
+Adding EN signal on $procdff$426 ($dff) from module FemtoRV32 (D = $procmux$379_Y, Q = \aluReg).
+Adding SRST signal on $procdff$425 ($dff) from module FemtoRV32 (D = $procmux$361_Y, Q = \irq_pending, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$498 ($sdff) from module FemtoRV32 (D = $procmux$361_Y, Q = \irq_pending).
+Adding SRST signal on $procdff$424 ($dff) from module FemtoRV32 (D = \irq_sync, Q = \irq_prev, rval = 1'0).
+Adding SRST signal on $procdff$423 ($dff) from module FemtoRV32 (D = \irq_meta, Q = \irq_sync, rval = 1'0).
+Adding SRST signal on $procdff$422 ($dff) from module FemtoRV32 (D = \irq, Q = \irq_meta, rval = 1'0).
+Adding EN signal on $procdff$420 ($dff) from module FemtoRV32 (D = \mem_rdata [31:2], Q = \instr).
+Adding SRST signal on $procdff$419 ($dff) from module FemtoRV32 (D = $procmux$263_Y, Q = \PC, rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$510 ($sdff) from module FemtoRV32 (D = $procmux$263_Y, Q = \PC).
+Adding SRST signal on $procdff$418 ($dff) from module FemtoRV32 (D = $procmux$278_Y, Q = \rs2, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$518 ($sdff) from module FemtoRV32 (D = $memrd$\registerFile$rtl/femtorv32_quark.v:485$151_DATA, Q = \rs2).
+Adding SRST signal on $procdff$417 ($dff) from module FemtoRV32 (D = $procmux$289_Y, Q = \rs1, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$524 ($sdff) from module FemtoRV32 (D = $memrd$\registerFile$rtl/femtorv32_quark.v:484$150_DATA, Q = \rs1).
+Adding SRST signal on $procdff$416 ($dff) from module FemtoRV32 (D = $procmux$299_Y, Q = \in_irq, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$530 ($sdff) from module FemtoRV32 (D = $procmux$299_Y, Q = \in_irq).
+Adding SRST signal on $procdff$415 ($dff) from module FemtoRV32 (D = $procmux$315_Y, Q = \irq_enabled, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$540 ($sdff) from module FemtoRV32 (D = 1'1, Q = \irq_enabled).
+Adding SRST signal on $procdff$414 ($dff) from module FemtoRV32 (D = $procmux$329_Y, Q = \mepc, rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$544 ($sdff) from module FemtoRV32 (D = $procmux$329_Y, Q = \mepc).
+Adding SRST signal on $procdff$413 ($dff) from module FemtoRV32 (D = $procmux$345_Y, Q = \mtvec, rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$558 ($sdff) from module FemtoRV32 (D = { \csr_new [23:2] 2'00 }, Q = \mtvec).
+Adding SRST signal on $procdff$412 ($dff) from module FemtoRV32 (D = $and$rtl/femtorv32_quark.v:494$152_Y, Q = \mem_wmask, rval = 4'0000).
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$559 ($sdffe) from module FemtoRV32.
+Setting constant 0-bit at position 1 on $auto$ff.cc:266:slice$559 ($sdffe) from module FemtoRV32.
+
+2.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Removed 28 unused cells and 35 unused wires.
+<suppressed ~29 debug messages>
+
+2.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+<suppressed ~6 debug messages>
+
+2.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~39 debug messages>
+
+2.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \FemtoRV32.
+Performed a total of 0 changes.
+
+2.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+<suppressed ~30 debug messages>
+Removed a total of 10 cells.
+
+2.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Removed 0 unused cells and 10 unused wires.
+<suppressed ~1 debug messages>
+
+2.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+
+2.8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~39 debug messages>
+
+2.8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \FemtoRV32.
+Performed a total of 0 changes.
+
+2.8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+Removed a total of 0 cells.
+
+2.8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+
+2.8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+
+2.8.23. Finished OPT passes. (There is nothing left to do.)
+
+2.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 27 address bits (of 32) from memory init port FemtoRV32.$auto$proc_memwr.cc:45:proc_memwr$432 (registerFile).
+Removed top 7 bits (of 8) from port A of cell FemtoRV32.$shl$rtl/femtorv32_quark.v:69$3 ($shl).
+Removed top 2 bits (of 5) from port B of cell FemtoRV32.$eq$rtl/femtorv32_quark.v:82$5 ($eq).
+Removed top 1 bits (of 5) from port B of cell FemtoRV32.$eq$rtl/femtorv32_quark.v:83$6 ($eq).
+Removed top 1 bits (of 5) from port B of cell FemtoRV32.$eq$rtl/femtorv32_quark.v:84$7 ($eq).
+Removed top 1 bits (of 5) from port B of cell FemtoRV32.$eq$rtl/femtorv32_quark.v:88$10 ($eq).
+Removed top 2 bits (of 5) from port B of cell FemtoRV32.$eq$rtl/femtorv32_quark.v:89$11 ($eq).
+Removed top 2 bits (of 12) from port B of cell FemtoRV32.$eq$rtl/femtorv32_quark.v:106$14 ($eq).
+Removed top 2 bits (of 12) from port B of cell FemtoRV32.$eq$rtl/femtorv32_quark.v:109$15 ($eq).
+Removed top 2 bits (of 3) from port B of cell FemtoRV32.$eq$rtl/femtorv32_quark.v:112$16 ($eq).
+Removed top 1 bits (of 3) from port B of cell FemtoRV32.$eq$rtl/femtorv32_quark.v:115$18 ($eq).
+Removed top 2 bits (of 30) from port B of cell FemtoRV32.$eq$rtl/femtorv32_quark.v:122$23 ($eq).
+Removed top 8 bits (of 32) from port A of cell FemtoRV32.$or$rtl/femtorv32_quark.v:128$25 ($or).
+Removed top 8 bits (of 32) from mux cell FemtoRV32.$ternary$rtl/femtorv32_quark.v:128$26 ($mux).
+Removed top 1 bits (of 33) from port B of cell FemtoRV32.$add$rtl/femtorv32_quark.v:177$47 ($add).
+Removed top 32 bits (of 33) from port B of cell FemtoRV32.$add$rtl/femtorv32_quark.v:177$48 ($add).
+Removed top 31 bits (of 32) from mux cell FemtoRV32.$ternary$rtl/femtorv32_quark.v:190$55 ($mux).
+Removed top 31 bits (of 32) from port B of cell FemtoRV32.$or$rtl/femtorv32_quark.v:189$56 ($or).
+Removed top 31 bits (of 32) from mux cell FemtoRV32.$ternary$rtl/femtorv32_quark.v:191$57 ($mux).
+Removed top 31 bits (of 32) from port B of cell FemtoRV32.$or$rtl/femtorv32_quark.v:189$58 ($or).
+Removed top 31 bits (of 32) from port B of cell FemtoRV32.$sub$rtl/femtorv32_quark.v:215$74 ($sub).
+Removed top 27 bits (of 32) from port Y of cell FemtoRV32.$sub$rtl/femtorv32_quark.v:215$74 ($sub).
+Removed top 29 bits (of 32) from port B of cell FemtoRV32.$add$rtl/femtorv32_quark.v:242$92 ($add).
+Removed top 8 bits (of 32) from port Y of cell FemtoRV32.$add$rtl/femtorv32_quark.v:242$92 ($add).
+Removed top 19 bits (of 24) from mux cell FemtoRV32.$ternary$rtl/femtorv32_quark.v:254$96 ($mux).
+Removed top 8 bits (of 32) from mux cell FemtoRV32.$ternary$rtl/femtorv32_quark.v:268$105 ($mux).
+Removed top 8 bits (of 32) from port B of cell FemtoRV32.$or$rtl/femtorv32_quark.v:265$106 ($or).
+Removed top 8 bits (of 32) from mux cell FemtoRV32.$ternary$rtl/femtorv32_quark.v:269$109 ($mux).
+Removed top 8 bits (of 32) from port B of cell FemtoRV32.$or$rtl/femtorv32_quark.v:265$110 ($or).
+Removed top 1 bits (of 2) from port B of cell FemtoRV32.$eq$rtl/femtorv32_quark.v:286$114 ($eq).
+Removed top 2 bits (of 4) from mux cell FemtoRV32.$ternary$rtl/femtorv32_quark.v:324$127 ($mux).
+Removed top 31 bits (of 32) from port B of cell FemtoRV32.$add$rtl/femtorv32_quark.v:625$173 ($add).
+Removed top 8 bits (of 32) from mux cell FemtoRV32.$procmux$175 ($mux).
+Removed top 8 bits (of 32) from mux cell FemtoRV32.$procmux$181 ($mux).
+Removed top 1 bits (of 2) from port B of cell FemtoRV32.$auto$fsm_map.cc:77:implement_pattern_cache$466 ($eq).
+Removed top 1 bits (of 2) from port B of cell FemtoRV32.$auto$fsm_map.cc:77:implement_pattern_cache$453 ($eq).
+Removed top 1 bits (of 2) from port B of cell FemtoRV32.$auto$fsm_map.cc:77:implement_pattern_cache$475 ($eq).
+Removed top 1 bits (of 3) from port B of cell FemtoRV32.$auto$opt_dff.cc:195:make_patterns_logic$488 ($ne).
+Removed top 8 bits (of 32) from port Y of cell FemtoRV32.$or$rtl/femtorv32_quark.v:128$25 ($or).
+Removed top 8 bits (of 32) from port B of cell FemtoRV32.$or$rtl/femtorv32_quark.v:128$25 ($or).
+Removed top 8 bits (of 32) from wire FemtoRV32.$2\mem_addr[31:0].
+Removed top 8 bits (of 32) from wire FemtoRV32.$or$rtl/femtorv32_quark.v:128$25_Y.
+Removed top 27 bits (of 32) from wire FemtoRV32.$sub$rtl/femtorv32_quark.v:215$74_Y.
+Removed top 31 bits (of 32) from wire FemtoRV32.$ternary$rtl/femtorv32_quark.v:190$55_Y.
+Removed top 31 bits (of 32) from wire FemtoRV32.$ternary$rtl/femtorv32_quark.v:191$57_Y.
+Removed top 8 bits (of 32) from wire FemtoRV32.$ternary$rtl/femtorv32_quark.v:268$105_Y.
+Removed top 8 bits (of 32) from wire FemtoRV32.$ternary$rtl/femtorv32_quark.v:269$109_Y.
+Removed top 2 bits (of 4) from wire FemtoRV32.$ternary$rtl/femtorv32_quark.v:324$127_Y.
+Removed top 8 bits (of 32) from wire FemtoRV32.csr_new.
+Removed top 8 bits (of 32) from wire FemtoRV32.csr_read.
+
+2.10. Executing PEEPOPT pass (run peephole optimizers).
+
+2.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Removed 0 unused cells and 11 unused wires.
+<suppressed ~1 debug messages>
+
+2.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module FemtoRV32:
+  creating $macc model for $add$rtl/femtorv32_quark.v:173$45 ($add).
+  creating $macc model for $add$rtl/femtorv32_quark.v:177$47 ($add).
+  creating $macc model for $add$rtl/femtorv32_quark.v:177$48 ($add).
+  creating $macc model for $add$rtl/femtorv32_quark.v:242$92 ($add).
+  creating $macc model for $add$rtl/femtorv32_quark.v:247$95 ($add).
+  creating $macc model for $add$rtl/femtorv32_quark.v:253$97 ($add).
+  creating $macc model for $add$rtl/femtorv32_quark.v:625$173 ($add).
+  creating $macc model for $sub$rtl/femtorv32_quark.v:215$74 ($sub).
+  merging $macc model for $add$rtl/femtorv32_quark.v:177$47 into $add$rtl/femtorv32_quark.v:177$48.
+  creating $alu model for $macc $add$rtl/femtorv32_quark.v:625$173.
+  creating $alu model for $macc $add$rtl/femtorv32_quark.v:253$97.
+  creating $alu model for $macc $add$rtl/femtorv32_quark.v:247$95.
+  creating $alu model for $macc $add$rtl/femtorv32_quark.v:242$92.
+  creating $alu model for $macc $add$rtl/femtorv32_quark.v:177$48.
+  creating $alu model for $macc $sub$rtl/femtorv32_quark.v:215$74.
+  creating $alu model for $macc $add$rtl/femtorv32_quark.v:173$45.
+  creating $alu cell for $add$rtl/femtorv32_quark.v:173$45: $auto$alumacc.cc:495:replace_alu$576
+  creating $alu cell for $sub$rtl/femtorv32_quark.v:215$74: $auto$alumacc.cc:495:replace_alu$579
+  creating $alu cell for $add$rtl/femtorv32_quark.v:177$48: $auto$alumacc.cc:495:replace_alu$582
+  creating $alu cell for $add$rtl/femtorv32_quark.v:242$92: $auto$alumacc.cc:495:replace_alu$585
+  creating $alu cell for $add$rtl/femtorv32_quark.v:247$95: $auto$alumacc.cc:495:replace_alu$588
+  creating $alu cell for $add$rtl/femtorv32_quark.v:253$97: $auto$alumacc.cc:495:replace_alu$591
+  creating $alu cell for $add$rtl/femtorv32_quark.v:625$173: $auto$alumacc.cc:495:replace_alu$594
+  created 7 $alu and 0 $macc cells.
+
+2.13. Executing SHARE pass (SAT-based resource sharing).
+
+2.14. Executing OPT pass (performing simple optimizations).
+
+2.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+
+2.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+Removed a total of 0 cells.
+
+2.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~39 debug messages>
+
+2.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \FemtoRV32.
+Performed a total of 0 changes.
+
+2.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+Removed a total of 0 cells.
+
+2.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Removed 1 unused cells and 1 unused wires.
+<suppressed ~2 debug messages>
+
+2.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+
+2.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~39 debug messages>
+
+2.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \FemtoRV32.
+Performed a total of 0 changes.
+
+2.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+Removed a total of 0 cells.
+
+2.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+
+2.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+
+2.14.16. Finished OPT passes. (There is nothing left to do.)
+
+2.15. Executing MEMORY pass.
+
+2.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+2.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 1 transformations.
+
+2.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing FemtoRV32.registerFile write port 0.
+  Analyzing FemtoRV32.registerFile write port 1.
+
+2.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\registerFile'[0] in module `\FemtoRV32': merging output FF to cell.
+Checking read port `\registerFile'[1] in module `\FemtoRV32': merging output FF to cell.
+
+2.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Removed 2 unused cells and 66 unused wires.
+<suppressed ~3 debug messages>
+
+2.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+Consolidating read ports of memory FemtoRV32.registerFile by address:
+Consolidating write ports of memory FemtoRV32.registerFile by address:
+
+2.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+
+2.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+
+2.17. Executing OPT pass (performing simple optimizations).
+
+2.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+<suppressed ~51 debug messages>
+
+2.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+2.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $auto$ff.cc:266:slice$511 ($sdffe) from module FemtoRV32 (D = $procmux$263_Y [1:0], Q = \PC [1:0]).
+
+2.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Removed 0 unused cells and 25 unused wires.
+<suppressed ~1 debug messages>
+
+2.17.5. Rerunning OPT passes. (Removed registers in this run.)
+
+2.17.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+<suppressed ~1 debug messages>
+
+2.17.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+Removed a total of 0 cells.
+
+2.17.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.17.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+
+2.17.10. Finished fast OPT passes.
+
+2.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \registerFile in module \FemtoRV32:
+  created 32 $dff cells and 0 static cells of width 32.
+Extracted data FF from read port 0 of FemtoRV32.registerFile: $\registerFile$rdreg[0]
+Extracted data FF from read port 1 of FemtoRV32.registerFile: $\registerFile$rdreg[1]
+  read interface: 2 $dff and 62 $mux cells.
+  write interface: 64 write mux blocks.
+
+2.19. Executing OPT pass (performing simple optimizations).
+
+2.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+<suppressed ~90 debug messages>
+
+2.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+Removed a total of 0 cells.
+
+2.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~64 debug messages>
+
+2.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \FemtoRV32.
+    New input vector for $reduce_and cell $auto$opt_dff.cc:220:make_patterns_logic$683: { $auto$opt_dff.cc:194:make_patterns_logic$680 $auto$opt_dff.cc:194:make_patterns_logic$512 $auto$opt_dff.cc:194:make_patterns_logic$514 }
+    Consolidated identical input bits for $mux cell $ternary$rtl/femtorv32_quark.v:248$93:
+      Old ports: A={ \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [5] \instr [28:23] \instr [9:6] 1'0 }, B={ \instr [21:10] 12'000000000000 }, Y=$ternary$rtl/femtorv32_quark.v:248$93_Y
+      New ports: A={ \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [29] \instr [5] \instr [28:23] \instr [9:6] }, B={ \instr [21:10] 11'00000000000 }, Y=$ternary$rtl/femtorv32_quark.v:248$93_Y [23:1]
+      New connections: $ternary$rtl/femtorv32_quark.v:248$93_Y [0] = 1'0
+    Consolidated identical input bits for $mux cell $ternary$rtl/femtorv32_quark.v:266$100:
+      Old ports: A=0, B={ \instr [29:10] 12'000000000000 }, Y=$ternary$rtl/femtorv32_quark.v:266$100_Y
+      New ports: A=20'00000000000000000000, B=\instr [29:10], Y=$ternary$rtl/femtorv32_quark.v:266$100_Y [31:12]
+      New connections: $ternary$rtl/femtorv32_quark.v:266$100_Y [11:0] = 12'000000000000
+    Consolidated identical input bits for $mux cell $ternary$rtl/femtorv32_quark.v:323$126:
+      Old ports: A=4'0100, B=4'1000, Y=$ternary$rtl/femtorv32_quark.v:323$126_Y
+      New ports: A=2'01, B=2'10, Y=$ternary$rtl/femtorv32_quark.v:323$126_Y [3:2]
+      New connections: $ternary$rtl/femtorv32_quark.v:323$126_Y [1:0] = 2'00
+    Consolidated identical input bits for $mux cell $ternary$rtl/femtorv32_quark.v:327$129:
+      Old ports: A=4'0011, B=4'1100, Y=$ternary$rtl/femtorv32_quark.v:327$129_Y
+      New ports: A=2'01, B=2'10, Y={ $ternary$rtl/femtorv32_quark.v:327$129_Y [2] $ternary$rtl/femtorv32_quark.v:327$129_Y [0] }
+      New connections: { $ternary$rtl/femtorv32_quark.v:327$129_Y [3] $ternary$rtl/femtorv32_quark.v:327$129_Y [1] } = { $ternary$rtl/femtorv32_quark.v:327$129_Y [2] $ternary$rtl/femtorv32_quark.v:327$129_Y [0] }
+  Optimizing cells in module \FemtoRV32.
+    Consolidated identical input bits for $mux cell $ternary$rtl/femtorv32_quark.v:247$94:
+      Old ports: A=$ternary$rtl/femtorv32_quark.v:248$93_Y, B={ \instr [29] \instr [29] \instr [29] \instr [29] \instr [17:10] \instr [18] \instr [28:19] 1'0 }, Y=$ternary$rtl/femtorv32_quark.v:247$94_Y
+      New ports: A=$ternary$rtl/femtorv32_quark.v:248$93_Y [23:1], B={ \instr [29] \instr [29] \instr [29] \instr [29] \instr [17:10] \instr [18] \instr [28:19] }, Y=$ternary$rtl/femtorv32_quark.v:247$94_Y [23:1]
+      New connections: $ternary$rtl/femtorv32_quark.v:247$94_Y [0] = 1'0
+    Consolidated identical input bits for $mux cell $ternary$rtl/femtorv32_quark.v:326$130:
+      Old ports: A=4'1111, B=$ternary$rtl/femtorv32_quark.v:327$129_Y, Y=$ternary$rtl/femtorv32_quark.v:326$130_Y
+      New ports: A=2'11, B={ $ternary$rtl/femtorv32_quark.v:327$129_Y [2] $ternary$rtl/femtorv32_quark.v:327$129_Y [0] }, Y={ $ternary$rtl/femtorv32_quark.v:326$130_Y [2] $ternary$rtl/femtorv32_quark.v:326$130_Y [0] }
+      New connections: { $ternary$rtl/femtorv32_quark.v:326$130_Y [3] $ternary$rtl/femtorv32_quark.v:326$130_Y [1] } = { $ternary$rtl/femtorv32_quark.v:326$130_Y [2] $ternary$rtl/femtorv32_quark.v:326$130_Y [0] }
+  Optimizing cells in module \FemtoRV32.
+Performed a total of 7 changes.
+
+2.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+2.19.6. Executing OPT_SHARE pass.
+
+2.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Removed 1 unused cells and 181 unused wires.
+<suppressed ~2 debug messages>
+
+2.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+<suppressed ~6 debug messages>
+
+2.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~64 debug messages>
+
+2.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \FemtoRV32.
+Performed a total of 0 changes.
+
+2.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+Removed a total of 0 cells.
+
+2.19.14. Executing OPT_SHARE pass.
+
+2.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\registerFile[9]$703 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[9]).
+Adding EN signal on $memory\registerFile[8]$701 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[8]).
+Adding EN signal on $memory\registerFile[7]$699 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[7]).
+Adding EN signal on $memory\registerFile[6]$697 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[6]).
+Adding EN signal on $memory\registerFile[5]$695 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[5]).
+Adding EN signal on $memory\registerFile[4]$693 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[4]).
+Adding EN signal on $memory\registerFile[3]$691 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[3]).
+Adding EN signal on $memory\registerFile[31]$747 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[31]).
+Adding EN signal on $memory\registerFile[30]$745 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[30]).
+Adding EN signal on $memory\registerFile[2]$689 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[2]).
+Adding EN signal on $memory\registerFile[29]$743 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[29]).
+Adding EN signal on $memory\registerFile[28]$741 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[28]).
+Adding EN signal on $memory\registerFile[27]$739 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[27]).
+Adding EN signal on $memory\registerFile[26]$737 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[26]).
+Adding EN signal on $memory\registerFile[25]$735 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[25]).
+Adding EN signal on $memory\registerFile[24]$733 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[24]).
+Adding EN signal on $memory\registerFile[23]$731 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[23]).
+Adding EN signal on $memory\registerFile[22]$729 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[22]).
+Adding EN signal on $memory\registerFile[21]$727 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[21]).
+Adding EN signal on $memory\registerFile[20]$725 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[20]).
+Adding EN signal on $memory\registerFile[1]$687 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[1]).
+Adding EN signal on $memory\registerFile[19]$723 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[19]).
+Adding EN signal on $memory\registerFile[18]$721 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[18]).
+Adding EN signal on $memory\registerFile[17]$719 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[17]).
+Adding EN signal on $memory\registerFile[16]$717 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[16]).
+Adding EN signal on $memory\registerFile[15]$715 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[15]).
+Adding EN signal on $memory\registerFile[14]$713 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[14]).
+Adding EN signal on $memory\registerFile[13]$711 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[13]).
+Adding EN signal on $memory\registerFile[12]$709 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[12]).
+Adding EN signal on $memory\registerFile[11]$707 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[11]).
+Adding EN signal on $memory\registerFile[10]$705 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[10]).
+Adding SRST signal on $memory\registerFile[0]$685 ($dff) from module FemtoRV32 (D = \writeBackData, Q = \registerFile[0], rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$679 ($sdffe) from module FemtoRV32 (D = $procmux$263_Y [0], Q = \PC [0]).
+
+2.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Removed 32 unused cells and 33 unused wires.
+<suppressed ~33 debug messages>
+
+2.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+
+2.19.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.19.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~32 debug messages>
+
+2.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \FemtoRV32.
+    New input vector for $reduce_and cell $auto$opt_dff.cc:220:make_patterns_logic$1374: { $auto$opt_dff.cc:194:make_patterns_logic$1371 $auto$opt_dff.cc:194:make_patterns_logic$680 $auto$opt_dff.cc:194:make_patterns_logic$512 $auto$opt_dff.cc:194:make_patterns_logic$514 }
+    Consolidated identical input bits for $mux cell $procmux$255:
+      Old ports: A={ \PCplus4 [23:2] 2'x }, B={ \PCplusImm [23:1] 1'x }, Y=$procmux$255_Y
+      New ports: A={ \PCplus4 [23:2] 1'x }, B=\PCplusImm [23:1], Y=$procmux$255_Y [23:1]
+      New connections: $procmux$255_Y [0] = 1'x
+  Optimizing cells in module \FemtoRV32.
+Performed a total of 2 changes.
+
+2.19.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+Removed a total of 0 cells.
+
+2.19.22. Executing OPT_SHARE pass.
+
+2.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+
+2.19.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+
+2.19.26. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.19.27. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \FemtoRV32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~32 debug messages>
+
+2.19.28. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \FemtoRV32.
+Performed a total of 0 changes.
+
+2.19.29. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+Removed a total of 0 cells.
+
+2.19.30. Executing OPT_SHARE pass.
+
+2.19.31. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.19.32. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+
+2.19.33. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+
+2.19.34. Finished OPT passes. (There is nothing left to do.)
+
+2.20. Executing TECHMAP pass (map to technology primitives).
+
+2.20.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+2.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod$constmap:1b6115d36d46c0296d0024e3e3623593810ba834$paramod$3b3a66a7766bf28794ddcd35314b025da1fe57c8\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$dc04b7d98e503a7bab16fce2df70e6e2c5ca34d6\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$080e6a70eb8bfa1ccf22d9718e795074645029a4\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$789c344356a154d2afc7b832b41d1067dbc946ba\_90_alu for cells of type $alu.
+Using template $paramod$448756c9a9dfaa49080ce4b90c6cc182883e181f\_90_alu for cells of type $alu.
+Using template $paramod$e82d3fc1811c5751348a3964470632b35a435fc7\_90_alu for cells of type $alu.
+Using template $paramod$6a42b6fefed750f8a1c58eab59479d960557103c\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $dff.
+Using template $paramod$c5c783b17ab1d780abfad8cfe6563a0a7b47a3b0\_90_pmux for cells of type $pmux.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $sdff.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010110 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100001 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010111 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011000 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~2324 debug messages>
+
+2.21. Executing OPT pass (performing simple optimizations).
+
+2.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+<suppressed ~867 debug messages>
+
+2.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+<suppressed ~642 debug messages>
+Removed a total of 214 cells.
+
+2.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Removed 108 unused cells and 513 unused wires.
+<suppressed ~113 debug messages>
+
+2.21.5. Finished fast OPT passes.
+
+2.22. Executing ABC pass (technology mapping using ABC).
+
+2.22.1. Extracting gate netlist of module `\FemtoRV32' to `<abc-temp-dir>/input.blif'..
+Replacing 2 occurrences of constant undef bits with constant zero bits
+Extracted 4515 gates and 5819 wires to a netlist network with 1301 inputs and 338 outputs.
+
+2.22.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.22.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       65
+ABC RESULTS:            ANDNOT cells:      819
+ABC RESULTS:               MUX cells:     2489
+ABC RESULTS:              NAND cells:      103
+ABC RESULTS:               NOR cells:      157
+ABC RESULTS:               NOT cells:      183
+ABC RESULTS:                OR cells:      429
+ABC RESULTS:             ORNOT cells:       94
+ABC RESULTS:              XNOR cells:       42
+ABC RESULTS:               XOR cells:      201
+ABC RESULTS:        internal signals:     4180
+ABC RESULTS:           input signals:     1301
+ABC RESULTS:          output signals:      338
+Removing temp directory.
+
+2.23. Executing OPT pass (performing simple optimizations).
+
+2.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FemtoRV32.
+<suppressed ~1046 debug messages>
+
+2.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FemtoRV32'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+2.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FemtoRV32..
+Removed 0 unused cells and 2312 unused wires.
+<suppressed ~39 debug messages>
+
+2.23.5. Finished fast OPT passes.
+
+2.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `FemtoRV32'. Setting top module to FemtoRV32.
+
+2.24.1. Analyzing design hierarchy..
+Top module:  \FemtoRV32
+
+2.24.2. Analyzing design hierarchy..
+Top module:  \FemtoRV32
+Removed 0 unused modules.
+
+2.25. Printing statistics.
+
+=== FemtoRV32 ===
+
+   Number of wires:               4454
+   Number of wire bits:           6185
+   Number of public wires:          70
+   Number of public wire bits:    1677
+   Number of ports:                 10
+   Number of port bits:            106
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               5850
+     $_ANDNOT_                     819
+     $_AND_                         65
+     $_DFFE_NP_                    992
+     $_DFFE_PP_                     62
+     $_DFF_P_                       36
+     $_MUX_                       2489
+     $_NAND_                       103
+     $_NOR_                        155
+     $_NOT_                        183
+     $_ORNOT_                       94
+     $_OR_                         429
+     $_SDFFE_PN0P_                 142
+     $_SDFF_NN0_                    32
+     $_SDFF_PN0_                     7
+     $_XNOR_                        42
+     $_XOR_                        200
+
+2.26. Executing CHECK pass (checking for obvious problems).
+Checking module FemtoRV32...
+Found and reported 0 problems.
+
+3. Executing CHECK pass (checking for obvious problems).
+Checking module FemtoRV32...
+Found and reported 0 problems.
+
+4. Printing statistics.
+
+=== FemtoRV32 ===
+
+   Number of wires:               4454
+   Number of wire bits:           6185
+   Number of public wires:          70
+   Number of public wire bits:    1677
+   Number of ports:                 10
+   Number of port bits:            106
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               5850
+     $_ANDNOT_                     819
+     $_AND_                         65
+     $_DFFE_NP_                    992
+     $_DFFE_PP_                     62
+     $_DFF_P_                       36
+     $_MUX_                       2489
+     $_NAND_                       103
+     $_NOR_                        155
+     $_NOT_                        183
+     $_ORNOT_                       94
+     $_OR_                         429
+     $_SDFFE_PN0P_                 142
+     $_SDFF_NN0_                    32
+     $_SDFF_PN0_                     7
+     $_XNOR_                        42
+     $_XOR_                        200
+
+5. Executing Verilog backend.
+
+5.1. Executing BMUXMAP pass.
+
+5.2. Executing DEMUXMAP pass.
+Dumping module `\FemtoRV32'.
+
+End of script. Logfile hash: 1a75242705, CPU: user 1.74s system 0.01s, MEM: 35.97 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 20% 27x opt_clean (0 sec), 18% 35x opt_expr (0 sec), ...

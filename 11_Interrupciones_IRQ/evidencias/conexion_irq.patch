@@ -1,0 +1,18 @@
+--- ../10_SPI_Unificado/rtl/soc_unificado.v	2026-12-07 14:42:49.092167018 -0500
++++ rtl/soc_unificado.v	2026-12-07 14:55:35.306243323 -0500
+@@ -3,6 +3,7 @@
+ module soc_unificado (
+     input wire clk,
+     input wire reset,
++    input wire irq,
+ 
+     output wire spi_clk,
+     output wire cs_flash_n,
+@@ -54,6 +55,7 @@
+     reg [31:0] ram_data;
+ 
+     FemtoRV32 CPU (
++        .irq(irq),
+         .clk(clk),
+         .reset(reset),
+         .mem_addr(mem_addr),

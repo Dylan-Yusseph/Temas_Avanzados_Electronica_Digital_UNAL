@@ -123,3 +123,19 @@ Flash, SPI RAM, OpenRAM de pila y variables.
 - 38 instrucciones ejecutadas desde Flash.
 - STATUS final: 0x600D600D.
 - Sintesis del SoC: 6574 celdas reportadas.
+
+## 11. Interrupciones IRQ
+
+[Ver practica 11](11_Interrupciones_IRQ/README.md)
+
+Implementacion experimental de interrupciones
+externas en FemtoRV32.
+
+- Eliminacion de tres latches.
+- Registros mtvec y mepc.
+- Instrucciones CSR y MRET.
+- Interrupcion durante transferencia SPI RAM.
+- Cinco pruebas exitosas.
+- CPU con IRQ: 5850 celdas.
+- SoC integrado: 6871 celdas.
+- Cero latches.

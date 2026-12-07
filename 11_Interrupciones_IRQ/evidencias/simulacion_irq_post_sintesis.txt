@@ -1,0 +1,62 @@
+rm -f results_irq_post_syn.xml
+mkdir -p sim_build/irq_post_syn
+/usr/bin/iverilog -o sim_build/irq_post_syn/sim.vvp -s soc_unificado -g2012 -f sim_build/irq_post_syn/cmds.f -s cocotb_iverilog_dump  /home/dylan/Electronica_Digital/Mi_Repositorio/11_Interrupciones_IRQ/sim/../synthesis/soc_irq_netlist.v /home/dylan/Electronica_Digital/Mi_Repositorio/11_Interrupciones_IRQ/sim/../../.deps/openram/open_ram/macros/sky130_sram_stack_32x32.v /home/dylan/Electronica_Digital/Mi_Repositorio/11_Interrupciones_IRQ/sim/../../.deps/openram/open_ram/macros/sky130_sram_miniram_32x32.v sim_build/irq_post_syn/cocotb_iverilog_dump.v
+rm -f results_irq_post_syn.xml
+COCOTB_TEST_MODULES=test_irq COCOTB_TESTCASE=  COCOTB_TOPLEVEL=soc_unificado TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/irq_post_syn/sim.vvp -fst  
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.14.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /home/dylan/Electronica_Digital/entorno_digital/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796673531
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_irq.prueba_interrupcion (1/1)
+ 12920.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000000: 0x00000413
+ 25780.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000004: 0x00000493
+ 38640.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000008: 0x10000293
+ 51500.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00000C: 0x30529073
+ 64360.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000010: 0x30502373
+ 77220.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000014: 0x04629863
+ 90080.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000018: 0x000109B7
+102940.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00001C: 0x01098993
+115800.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000020: 0xA5C3AA37
+128660.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000024: 0xE71A0A13
+141520.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000028: 0x0149A023
+141591.00ns INFO     cocotb.soc_unificado               IRQ EXTERNA DURANTE TRANSFERENCIA RAM
+143180.00ns INFO     cocotb.soc_unificado               RAM WREN
+156080.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000010: 0xA5C39E71
+168940.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000100: 0x34102973
+181800.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000104: 0x00148493
+194660.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000108: 0x30200073
+207520.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00002C: 0x00140413
+220380.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000030: 0x00100293
+233240.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000034: 0x02549863
+246100.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000038: 0x02541663
+258960.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00003C: 0x0009AA83
+271800.00ns INFO     cocotb.soc_unificado               RAM READ 0x000010: 0xA5C39E71
+284640.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000040: 0x034A9263
+297500.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000044: 0x00000297
+310360.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000048: 0xFE828293
+323220.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00004C: 0x00591C63
+336080.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000050: 0x004002B7
+348940.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000054: 0x600D6337
+361800.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000058: 0x00D30313
+374660.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00005C: 0x0062A023
+374720.00ns INFO     cocotb.soc_unificado               MTVEC: 0x00000100
+374720.00ns INFO     cocotb.soc_unificado               MEPC: 0x0000002C
+374720.00ns INFO     cocotb.soc_unificado               RUTINA IRQ EJECUTADA UNA VEZ
+374720.00ns INFO     cocotb.soc_unificado               MRET Y RETORNO CORRECTOS
+374720.00ns INFO     cocotb.soc_unificado               TRANSFERENCIA SPI RAM CONSERVADA
+374720.00ns INFO     cocotb.soc_unificado               Ciclos empleados: 18732
+374720.00ns INFO     cocotb.soc_unificado               STATUS CORRECTO: 0x600D600D
+374720.00ns INFO     cocotb.regression                  test_irq.prueba_interrupcion passed
+374720.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_irq.prueba_interrupcion   PASS      374720.00           9.71      38597.98  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0             374720.00           9.71      38595.78  **
+                                                        **************************************************************************************
+FST info: dumpfile sim_build/irq_post_syn/soc_unificado.fst opened for output.

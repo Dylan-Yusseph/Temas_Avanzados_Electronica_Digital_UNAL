@@ -1,0 +1,201 @@
+--- evidencias/femtorv32_sin_latches.v.txt	2026-12-07 14:55:18.389347343 -0500
++++ rtl/femtorv32_quark.v	2026-12-07 14:55:28.752327508 -0500
+@@ -45,6 +45,7 @@
+    input 	 mem_rbusy, // asserted if memory is busy reading value
+    input 	 mem_wbusy, // asserted if memory is busy writing value
+ 
++   input irq,
+    input 	 reset      // set to 0 to reset the processor
+ );
+ 
+@@ -90,6 +91,47 @@
+ 
+    wire isALU = isALUimm | isALUreg;
+ 
++   reg [ADDR_WIDTH-1:0] mtvec;
++   reg [ADDR_WIDTH-1:0] mepc;
++
++   reg irq_meta;
++   reg irq_sync;
++   reg irq_prev;
++   reg irq_pending;
++
++   reg irq_enabled;
++   reg in_irq;
++
++   wire csr_mtvec =
++       instr[31:20] == 12'h305;
++
++   wire csr_mepc =
++       instr[31:20] == 12'h341;
++
++   wire isCSRRW =
++       isSYSTEM && instr[14:12] == 3'b001;
++
++   wire isCSRRS =
++       isSYSTEM && instr[14:12] == 3'b010;
++
++   wire isCSR =
++       (isCSRRW || isCSRRS) &&
++       (csr_mtvec || csr_mepc);
++
++   wire isMRET =
++       {instr, 2'b11} == 32'h30200073;
++
++   wire [31:0] csr_read =
++       csr_mtvec ? mtvec : mepc;
++
++   wire [31:0] csr_new =
++       isCSRRW ? rs1 : (csr_read | rs1);
++
++   wire csr_write =
++       isCSR &&
++       (isCSRRW || instr[19:15] != 0);
++
++
+    /***************************************************************************/
+    // The register file.
+    /***************************************************************************/
+@@ -220,7 +262,7 @@
+    /***************************************************************************/
+ 
+    wire [31:0] writeBackData  =
+-      (isSYSTEM            ? cycles     : 32'b0) |  // SYSTEM
++      (isSYSTEM ? (isCSR ? csr_read : cycles) : 32'b0) |  // SYSTEM
+       (isLUI               ? Uimm       : 32'b0) |  // LUI
+       (isALU               ? aluOut     : 32'b0) |  // ALUreg, ALUimm
+       (isAUIPC             ? PCplusImm  : 32'b0) |  // AUIPC
+@@ -302,6 +344,39 @@
+ 
+    reg [NB_STATES-1:0] state;
+ 
++   wire take_irq =
++       reset &&
++       state == FETCH_INSTR &&
++       irq_pending &&
++       irq_enabled &&
++       !in_irq;
++
++   always @(posedge clk) begin
++
++       if (!reset) begin
++
++           irq_meta <= 0;
++           irq_sync <= 0;
++           irq_prev <= 0;
++           irq_pending <= 0;
++
++       end else begin
++
++           irq_meta <= irq;
++           irq_sync <= irq_meta;
++           irq_prev <= irq_sync;
++
++           if (take_irq)
++               irq_pending <= 0;
++
++           if (irq_sync && !irq_prev)
++               irq_pending <= 1;
++
++       end
++
++   end
++
++
+    // The signals (internal and external) that are determined
+    // combinatorially from state and other signals.
+ 
+@@ -369,6 +444,13 @@
+    if(!reset) begin
+      state     <= WAIT_ALU_OR_MEM;
+      PC        <= RESET_ADDR[ADDR_WIDTH-1:0];
++
++     mtvec <= 0;
++     mepc <= 0;
++
++     irq_enabled <= 0;
++     in_irq <= 0;
++
+      rs1       <= 0;
+      rs2       <= 0;
+ //     aluWr     <= 0;
+@@ -380,7 +462,19 @@
+        FETCH_INSTR: begin
+ //         aluWr     <= 0;
+          mem_wmask <= 0;
+-         state     <= WAIT_INSTR;    
++         if (take_irq) begin
++
++             mepc <= PC;
++             PC <= mtvec;
++             in_irq <= 1;
++
++             state <= FETCH_INSTR;
++
++         end else begin
++
++             state <= WAIT_INSTR;
++
++         end
+        end
+ 
+        WAIT_INSTR:begin
+@@ -398,7 +492,34 @@
+        EXECUTE:begin    
+ //         aluWr     <= isALU;
+          mem_wmask <= {4{isStore}} & STORE_wmask; 
+-         if(isJALR) begin
++         if (csr_write) begin
++
++             if (csr_mtvec) begin
++
++                 mtvec <= {
++                     csr_new[ADDR_WIDTH-1:2],
++                     2'b00
++                 };
++
++                 irq_enabled <= 1;
++
++             end else if (csr_mepc) begin
++
++                 mepc <= {
++                     csr_new[ADDR_WIDTH-1:2],
++                     2'b00
++                 };
++
++             end
++
++         end
++
++         if (isMRET && in_irq) begin
++
++             PC <= mepc;
++             in_irq <= 0;
++
++         end else if(isJALR) begin
+            PC <= {aluPlus[ADDR_WIDTH-1:1],1'b0};
+          end else begin
+            if(jumpToPCplusImm)
+@@ -447,7 +568,7 @@
+         case (state)
+ 
+             FETCH_INSTR: begin
+-                mem_rstrb = 1'b1;
++                mem_rstrb = !take_irq;
+             end
+ 
+             WAIT_INSTR: begin
+@@ -457,11 +578,11 @@
+             EXECUTE: begin
+                 mem_rstrb = isLoad;
+                 aluWr = isALU;
+-                writeBack = ~(isBranch | isStore);
++                writeBack = ~(isBranch | isStore | isMRET);
+             end
+ 
+             WAIT_ALU_OR_MEM: begin
+-                writeBack = ~(isBranch | isStore);
++                writeBack = ~(isBranch | isStore | isMRET);
+             end
+ 
+             default: begin
