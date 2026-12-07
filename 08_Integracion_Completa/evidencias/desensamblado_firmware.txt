@@ -1,0 +1,78 @@
+
+../firmware/program.elf:     formato del fichero elf32-littleriscv
+
+
+Desensamblado de la sección .text:
+
+00000000 <_start>:
+   0:	00030137          	lui	sp,0x30
+   4:	08010113          	addi	sp,sp,128 # 30080 <_stack_top>
+   8:	00020437          	lui	s0,0x20
+   c:	112232b7          	lui	t0,0x11223
+  10:	34428293          	addi	t0,t0,836 # 11223344 <_stack_top+0x111f32c4>
+  14:	00542023          	sw	t0,0(s0) # 20000 <fail+0x1ff10>
+  18:	0aa00313          	li	t1,170
+  1c:	006400a3          	sb	t1,1(s0)
+  20:	00042383          	lw	t2,0(s0)
+  24:	1122be37          	lui	t3,0x1122b
+  28:	a44e0e13          	addi	t3,t3,-1468 # 1122aa44 <_stack_top+0x111fa9c4>
+  2c:	0dc39263          	bne	t2,t3,f0 <fail>
+  30:	7ea00293          	li	t0,2026
+  34:	00542223          	sw	t0,4(s0)
+  38:	00442303          	lw	t1,4(s0)
+  3c:	0a629a63          	bne	t0,t1,f0 <fail>
+  40:	090000ef          	jal	ra,d0 <subrutina>
+  44:	1122b2b7          	lui	t0,0x1122b
+  48:	a4428293          	addi	t0,t0,-1468 # 1122aa44 <_stack_top+0x111fa9c4>
+  4c:	0a5e1263          	bne	t3,t0,f0 <fail>
+  50:	000302b7          	lui	t0,0x30
+  54:	08028293          	addi	t0,t0,128 # 30080 <_stack_top>
+  58:	08511c63          	bne	sp,t0,f0 <fail>
+  5c:	000104b7          	lui	s1,0x10
+  60:	123452b7          	lui	t0,0x12345
+  64:	67828293          	addi	t0,t0,1656 # 12345678 <_stack_top+0x123155f8>
+  68:	0054a823          	sw	t0,16(s1) # 10010 <fail+0xff20>
+  6c:	a5c3a2b7          	lui	t0,0xa5c3a
+  70:	e7128293          	addi	t0,t0,-399 # a5c39e71 <_stack_top+0xa5c09df1>
+  74:	0054aa23          	sw	t0,20(s1)
+  78:	0104a303          	lw	t1,16(s1)
+  7c:	123452b7          	lui	t0,0x12345
+  80:	67828293          	addi	t0,t0,1656 # 12345678 <_stack_top+0x123155f8>
+  84:	06629663          	bne	t0,t1,f0 <fail>
+  88:	0144a303          	lw	t1,20(s1)
+  8c:	a5c3a2b7          	lui	t0,0xa5c3a
+  90:	e7128293          	addi	t0,t0,-399 # a5c39e71 <_stack_top+0xa5c09df1>
+  94:	04629e63          	bne	t0,t1,f0 <fail>
+  98:	800002b7          	lui	t0,0x80000
+  9c:	00128293          	addi	t0,t0,1 # 80000001 <_stack_top+0x7ffcff81>
+  a0:	0054aa23          	sw	t0,20(s1)
+  a4:	0144a303          	lw	t1,20(s1)
+  a8:	04629463          	bne	t0,t1,f0 <fail>
+  ac:	0104a303          	lw	t1,16(s1)
+  b0:	123452b7          	lui	t0,0x12345
+  b4:	67828293          	addi	t0,t0,1656 # 12345678 <_stack_top+0x123155f8>
+  b8:	02629c63          	bne	t0,t1,f0 <fail>
+  bc:	004002b7          	lui	t0,0x400
+  c0:	600d6337          	lui	t1,0x600d6
+  c4:	00d30313          	addi	t1,t1,13 # 600d600d <_stack_top+0x600a5f8d>
+  c8:	0062a023          	sw	t1,0(t0) # 400000 <_stack_top+0x3cff80>
+
+000000cc <fin>:
+  cc:	0000006f          	j	cc <fin>
+
+000000d0 <subrutina>:
+  d0:	ff010113          	addi	sp,sp,-16
+  d4:	00112623          	sw	ra,12(sp)
+  d8:	01c12423          	sw	t3,8(sp)
+  dc:	00000e13          	li	t3,0
+  e0:	00812e03          	lw	t3,8(sp)
+  e4:	00c12083          	lw	ra,12(sp)
+  e8:	01010113          	addi	sp,sp,16
+  ec:	00008067          	ret
+
+000000f0 <fail>:
+  f0:	004002b7          	lui	t0,0x400
+  f4:	bad00337          	lui	t1,0xbad00
+  f8:	00130313          	addi	t1,t1,1 # bad00001 <_stack_top+0xbaccff81>
+  fc:	0062a023          	sw	t1,0(t0) # 400000 <_stack_top+0x3cff80>
+ 100:	fcdff06f          	j	cc <fin>

@@ -1,0 +1,14 @@
+make sim \
+VERILOG_SOURCES=/home/dylan/Electronica_Digital/Mi_Repositorio/02_SPIRAM/sim/../synthesis/MappedSPIRAM_netlist.v \
+SIM_BUILD=sim_build/post_syn \
+COCOTB_RESULTS_FILE=results_post_syn.xml
+make[1]: se entra en el directorio '/home/dylan/Electronica_Digital/Mi_Repositorio/02_SPIRAM/sim'
+rm -f results_post_syn.xml
+mkdir -p sim_build/post_syn
+/usr/bin/iverilog -o sim_build/post_syn/sim.vvp -s MappedSPIRAM -g2012 -f sim_build/post_syn/cmds.f -s cocotb_iverilog_dump  /home/dylan/Electronica_Digital/Mi_Repositorio/02_SPIRAM/sim/../synthesis/MappedSPIRAM_netlist.v
+error: Unable to find the root module "cocotb_iverilog_dump" in the Verilog source.
+     : Perhaps ``-s cocotb_iverilog_dump'' is incorrect?
+2 error(s) during elaboration.
+make[1]: *** [/home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:54: sim_build/post_syn/sim.vvp] Error 2
+make[1]: se sale del directorio '/home/dylan/Electronica_Digital/Mi_Repositorio/02_SPIRAM/sim'
+make: *** [Makefile:14: sim_post_syn] Error 2

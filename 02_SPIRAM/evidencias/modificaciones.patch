@@ -1,0 +1,42 @@
+--- /home/dylan/Electronica_Digital/Referencias/Profesor/src/MappedSPIRAM.v	2026-12-07 08:09:26.999397179 -0500
++++ ../rtl/MappedSPIRAM.v	2026-12-07 08:29:02.907421783 -0500
+@@ -135,21 +135,19 @@
+             end
+         end
+       end
+-
+-      RECEIVE: begin
+-        if(clk_div) begin
+-          if(rcv_bitcount <= 1) begin
+-            state         <= START;
+-          end
+-          else begin
+-            rcv_bitcount <= rcv_bitcount - 6'd1;
+-            rcv_data     <= {rcv_data[30:0],MISO};
+-          state         <= RECEIVE;
+-          end
++RECEIVE: begin
++    if (rcv_bitcount == 0) begin
++        if (clk_div) begin
++            state <= START;
+         end
+-      end
++    end
++    else if ((div_counter == divisor/2) && !CLK) begin
++        rcv_data <= {rcv_data[30:0], MISO};
++        rcv_bitcount <= rcv_bitcount - 6'd1;
++    end
++end
+ 
+-       default: 
++   default: 
+          state <= START;
+     
+     endcase
+@@ -163,4 +161,4 @@
+    // since least significant bytes are read first, we need to swizzle...
+    assign rdata = rcv_data;
+ 
+-endmodule
+\ No hay ningún carácter de nueva línea al final del archivo
++endmodule

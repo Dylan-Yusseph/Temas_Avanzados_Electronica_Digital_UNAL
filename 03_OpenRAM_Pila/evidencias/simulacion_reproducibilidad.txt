@@ -1,0 +1,58 @@
+rm -f results.xml
+/usr/bin/iverilog -o sim_build/sim.vvp -s stack_ram -g2012 -f sim_build/cmds.f -s cocotb_iverilog_dump  /home/dylan/Electronica_Digital/Mi_Repositorio/03_OpenRAM_Pila/sim/../rtl/stack_ram.v /home/dylan/Electronica_Digital/Mi_Repositorio/03_OpenRAM_Pila/sim/../../.deps/openram/open_ram/macros/sky130_sram_stack_32x32.v sim_build/cocotb_iverilog_dump.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_stack COCOTB_TESTCASE=  COCOTB_TOPLEVEL=stack_ram TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp -fst  
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.14.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /home/dylan/Electronica_Digital/entorno_digital/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796665930
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_stack.prueba_lectura_escritura (1/4)
+    60.00ns INFO     cocotb.stack_ram                   Esperado: 0x12345678
+    60.00ns INFO     cocotb.stack_ram                   Recibido: 0x12345678
+    60.00ns INFO     cocotb.regression                  test_stack.prueba_lectura_escritura passed
+    60.00ns INFO     cocotb.regression                  running test_stack.prueba_pila_lifo (2/4)
+    95.00ns INFO     cocotb.stack_ram                   PUSH 0x11111111 SP=0x0003007C
+   120.00ns INFO     cocotb.stack_ram                   PUSH 0x22222222 SP=0x00030078
+   145.00ns INFO     cocotb.stack_ram                   PUSH 0x33333333 SP=0x00030074
+   170.00ns INFO     cocotb.stack_ram                   POP 0x33333333 SP=0x00030074
+   195.00ns INFO     cocotb.stack_ram                   POP 0x22222222 SP=0x00030078
+   220.00ns INFO     cocotb.stack_ram                   POP 0x11111111 SP=0x0003007C
+   220.00ns INFO     cocotb.regression                  test_stack.prueba_pila_lifo passed
+   220.00ns INFO     cocotb.regression                  running test_stack.prueba_escritura_por_byte (3/4)
+   305.00ns INFO     cocotb.stack_ram                   Resultado: 0x11BB33DD
+   305.00ns INFO     cocotb.regression                  test_stack.prueba_escritura_por_byte passed
+   305.00ns INFO     cocotb.regression                  running test_stack.prueba_limites (4/4)
+   465.00ns INFO     cocotb.stack_ram                   Limites verificados
+   465.00ns INFO     cocotb.regression                  test_stack.prueba_limites passed
+   465.00ns INFO     cocotb.regression                  **********************************************************************************************
+                                                        ** TEST                                  STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **********************************************************************************************
+                                                        ** test_stack.prueba_lectura_escritura    PASS          60.00           0.00      40829.44  **
+                                                        ** test_stack.prueba_pila_lifo            PASS         160.00           0.00     115900.37  **
+                                                        ** test_stack.prueba_escritura_por_byte   PASS          85.00           0.00     182131.80  **
+                                                        ** test_stack.prueba_limites              PASS         160.00           0.00     196351.54  **
+                                                        **********************************************************************************************
+                                                        ** TESTS=4 PASS=4 FAIL=0 SKIP=0                        465.00           0.01      80133.29  **
+                                                        **********************************************************************************************
+FST info: dumpfile sim_build/stack_ram.fst opened for output.
+                  16 Writing stack_ram.sram addr0=00000 din0=000010010001101000101011001111000 wmask0=1111
+                  41 Reading stack_ram.sram addr0=00000 dout0=x00010010001101000101011001111000
+                  76 Writing stack_ram.sram addr0=11111 din0=000010001000100010001000100010001 wmask0=1111
+                 101 Writing stack_ram.sram addr0=11110 din0=000100010001000100010001000100010 wmask0=1111
+                 126 Writing stack_ram.sram addr0=11101 din0=000110011001100110011001100110011 wmask0=1111
+                 151 Reading stack_ram.sram addr0=11101 dout0=x00110011001100110011001100110011
+                 176 Reading stack_ram.sram addr0=11110 dout0=x00100010001000100010001000100010
+                 201 Reading stack_ram.sram addr0=11111 dout0=x00010001000100010001000100010001
+                 236 Writing stack_ram.sram addr0=00000 din0=000010001001000100011001101000100 wmask0=1111
+                 261 Writing stack_ram.sram addr0=00000 din0=010101010101110111100110011011101 wmask0=0101
+                 286 Reading stack_ram.sram addr0=00000 dout0=x00010001101110110011001111011101
+                 321 Writing stack_ram.sram addr0=00000 din0=000010010001101000101011001111000 wmask0=1111
+                 346 Writing stack_ram.sram addr0=11111 din0=011111111111111111111111111111111 wmask0=1111
+                 371 Reading stack_ram.sram addr0=00000 dout0=x00010010001101000101011001111000
+                 396 Reading stack_ram.sram addr0=11111 dout0=x11111111111111111111111111111111
+                 446 Reading stack_ram.sram addr0=00000 dout0=x00010010001101000101011001111000

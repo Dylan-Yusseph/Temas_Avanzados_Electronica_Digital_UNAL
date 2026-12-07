@@ -1,0 +1,37 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s MappedSPIRAM -g2012 -f sim_build/cmds.f -s cocotb_iverilog_dump  /home/dylan/Electronica_Digital/Mi_Repositorio/02_SPIRAM/sim/../rtl/MappedSPIRAM.v sim_build/cocotb_iverilog_dump.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_spiram COCOTB_TESTCASE=  COCOTB_TOPLEVEL=MappedSPIRAM TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp -fst  
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.14.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /home/dylan/Electronica_Digital/entorno_digital/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796649773
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_spiram.prueba_escritura (1/2)
+  7320.00ns INFO     cocotb.MappedSPIRAM                Trama esperada: 0x0200001012345678
+  7320.00ns INFO     cocotb.MappedSPIRAM                Trama recibida: 0x0200001012345678
+  7320.00ns INFO     cocotb.regression                  test_spiram.prueba_escritura passed
+  7320.00ns INFO     cocotb.regression                  running test_spiram.prueba_lectura (2/2)
+ 14540.00ns INFO     cocotb.MappedSPIRAM                Dato esperado: 0xA5C39E71
+ 14540.00ns INFO     cocotb.MappedSPIRAM                Dato recibido: 0x25C39E71
+ 14540.00ns WARNING  cocotb.regression                  test_spiram.prueba_lectura failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/dylan/Electronica_Digital/Mi_Repositorio/02_SPIRAM/sim/test_spiram.py", line 135, in prueba_lectura
+                                                            assert recibido == esperado, "Error de lectura SPI"
+                                                        AssertionError: Error de lectura SPI
+                                                        assert 633577073 == 2781060721
+ 14540.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_spiram.prueba_escritura   PASS        7320.00           0.04     197183.98  **
+                                                        ** test_spiram.prueba_lectura     FAIL        7220.00           0.03     257286.44  **
+                                                        **************************************************************************************
+                                                        ** TESTS=2 PASS=1 FAIL=1 SKIP=0              14540.00           0.07     216035.66  **
+                                                        **************************************************************************************
+FST info: dumpfile sim_build/MappedSPIRAM.fst opened for output.
+make: *** [/home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

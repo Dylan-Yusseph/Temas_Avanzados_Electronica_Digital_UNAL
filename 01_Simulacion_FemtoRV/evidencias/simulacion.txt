@@ -1,0 +1,27 @@
+rm -f results.xml
+mkdir -p sim_build/rtl
+/usr/bin/iverilog -o sim_build/rtl/sim.vvp -s tb -g2012 -I/home/dylan/Electronica_Digital/Mi_Repositorio/01_Simulacion_FemtoRV/test/../src -f sim_build/rtl/cmds.f  /home/dylan/Electronica_Digital/Mi_Repositorio/01_Simulacion_FemtoRV/test/../src/femto.v /home/dylan/Electronica_Digital/Mi_Repositorio/01_Simulacion_FemtoRV/test/../src/femtorv32_quark.v /home/dylan/Electronica_Digital/Mi_Repositorio/01_Simulacion_FemtoRV/test/../src/perip_uart.v /home/dylan/Electronica_Digital/Mi_Repositorio/01_Simulacion_FemtoRV/test/../src/uart.v /home/dylan/Electronica_Digital/Mi_Repositorio/01_Simulacion_FemtoRV/test/../src/MappedSPIFlash.v /home/dylan/Electronica_Digital/Mi_Repositorio/01_Simulacion_FemtoRV/test/../src/MappedSPIRAM.v /home/dylan/Electronica_Digital/Mi_Repositorio/01_Simulacion_FemtoRV/test/tb.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/rtl/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.14.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /home/dylan/Electronica_Digital/entorno_digital/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796665871
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test.test_project (1/1)
+     0.00ns INFO     cocotb.tb                          Start
+     0.00ns INFO     cocotb.tb                          Reset
+ 90000.00ns INFO     cocotb.tb                          Test project behavior
+100000.00ns INFO     cocotb.regression                  test.test_project passed
+100000.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test.test_project              PASS      100000.00           0.00   49139252.30  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0             100000.00           0.00   39811532.23  **
+                                                        **************************************************************************************
+VCD info: dumpfile tb.vcd opened for output.

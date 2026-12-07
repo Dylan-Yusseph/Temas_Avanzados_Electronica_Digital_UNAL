@@ -1,0 +1,36 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s soc_memorias -g2012 -f sim_build/cmds.f -s cocotb_iverilog_dump  /home/dylan/Electronica_Digital/Mi_Repositorio/05_Integracion_FemtoRV/sim/../rtl/femtorv32_quark.v /home/dylan/Electronica_Digital/Mi_Repositorio/05_Integracion_FemtoRV/sim/../rtl/soc_memorias.v /home/dylan/Electronica_Digital/Mi_Repositorio/05_Integracion_FemtoRV/sim/../rtl/stack_ram.v /home/dylan/Electronica_Digital/Mi_Repositorio/05_Integracion_FemtoRV/sim/../rtl/variable_ram.v /home/dylan/Electronica_Digital/Referencias/Villamor/open_ram/macros/sky130_sram_stack_32x32.v /home/dylan/Electronica_Digital/Referencias/Villamor/open_ram/macros/sky130_sram_miniram_32x32.v sim_build/cocotb_iverilog_dump.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_integracion COCOTB_TESTCASE=  COCOTB_TOPLEVEL=soc_memorias TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp -fst  
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.14.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /home/dylan/Electronica_Digital/entorno_digital/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796651138
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_integracion.prueba_firmware_riscv (1/1)
+  2580.00ns INFO     cocotb.soc_memorias                Firmware RISC-V ejecutado correctamente
+  2580.00ns INFO     cocotb.soc_memorias                Ciclos desde el reset: 125
+  2580.00ns INFO     cocotb.soc_memorias                Variables y pila verificadas
+  2580.00ns INFO     cocotb.regression                  test_integracion.prueba_firmware_riscv passed
+  2580.00ns INFO     cocotb.regression                  ************************************************************************************************
+                                                        ** TEST                                    STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ************************************************************************************************
+                                                        ** test_integracion.prueba_firmware_riscv   PASS        2580.00           0.02     148010.46  **
+                                                        ************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                         2580.00           0.02     143235.24  **
+                                                        ************************************************************************************************
+FST info: dumpfile sim_build/soc_memorias.fst opened for output.
+                 481 Writing soc_memorias.variables.sram addr0=00000 din0=000010001001000100011001101000100 wmask0=1111
+                 641 Writing soc_memorias.variables.sram addr0=00000 din0=010101010000000001010101010101010 wmask0=0010
+                 721 Reading soc_memorias.variables.sram addr0=00000 dout0=x00010001001000101010101001000100
+                1081 Writing soc_memorias.variables.sram addr0=00001 din0=000000000000000000000011111101010 wmask0=1111
+                1161 Reading soc_memorias.variables.sram addr0=00001 dout0=x00000000000000000000011111101010
+                1461 Writing soc_memorias.pila.sram addr0=11111 din0=000000000000000000000000001000100 wmask0=1111
+                1561 Writing soc_memorias.pila.sram addr0=11110 din0=000010001001000101010101001000100 wmask0=1111
+                1701 Reading soc_memorias.pila.sram addr0=11110 dout0=x00010001001000101010101001000100
+                1801 Reading soc_memorias.pila.sram addr0=11111 dout0=x00000000000000000000000001000100

@@ -1,0 +1,54 @@
+
+program.elf:     formato del fichero elf32-littleriscv
+
+
+Desensamblado de la sección .text:
+
+00000000 <_start>:
+   0:	00030137          	lui	sp,0x30
+   4:	08010113          	addi	sp,sp,128 # 30080 <_stack_top>
+   8:	00020437          	lui	s0,0x20
+   c:	112232b7          	lui	t0,0x11223
+  10:	34428293          	addi	t0,t0,836 # 11223344 <_stack_top+0x111f32c4>
+  14:	00542023          	sw	t0,0(s0) # 20000 <fail+0x1ff70>
+  18:	0aa00313          	li	t1,170
+  1c:	006400a3          	sb	t1,1(s0)
+  20:	00042383          	lw	t2,0(s0)
+  24:	1122be37          	lui	t3,0x1122b
+  28:	a44e0e13          	addi	t3,t3,-1468 # 1122aa44 <_stack_top+0x111fa9c4>
+  2c:	07c39263          	bne	t2,t3,90 <fail>
+  30:	7ea00293          	li	t0,2026
+  34:	00542223          	sw	t0,4(s0)
+  38:	00442303          	lw	t1,4(s0)
+  3c:	04629a63          	bne	t0,t1,90 <fail>
+  40:	030000ef          	jal	ra,70 <subrutina>
+  44:	1122b2b7          	lui	t0,0x1122b
+  48:	a4428293          	addi	t0,t0,-1468 # 1122aa44 <_stack_top+0x111fa9c4>
+  4c:	045e1263          	bne	t3,t0,90 <fail>
+  50:	000302b7          	lui	t0,0x30
+  54:	08028293          	addi	t0,t0,128 # 30080 <_stack_top>
+  58:	02511c63          	bne	sp,t0,90 <fail>
+  5c:	004002b7          	lui	t0,0x400
+  60:	600d6337          	lui	t1,0x600d6
+  64:	00d30313          	addi	t1,t1,13 # 600d600d <_stack_top+0x600a5f8d>
+  68:	0062a023          	sw	t1,0(t0) # 400000 <_stack_top+0x3cff80>
+
+0000006c <fin>:
+  6c:	0000006f          	j	6c <fin>
+
+00000070 <subrutina>:
+  70:	ff010113          	addi	sp,sp,-16
+  74:	00112623          	sw	ra,12(sp)
+  78:	01c12423          	sw	t3,8(sp)
+  7c:	00000e13          	li	t3,0
+  80:	00812e03          	lw	t3,8(sp)
+  84:	00c12083          	lw	ra,12(sp)
+  88:	01010113          	addi	sp,sp,16
+  8c:	00008067          	ret
+
+00000090 <fail>:
+  90:	004002b7          	lui	t0,0x400
+  94:	bad00337          	lui	t1,0xbad00
+  98:	00130313          	addi	t1,t1,1 # bad00001 <_stack_top+0xbaccff81>
+  9c:	0062a023          	sw	t1,0(t0) # 400000 <_stack_top+0x3cff80>
+  a0:	fcdff06f          	j	6c <fin>

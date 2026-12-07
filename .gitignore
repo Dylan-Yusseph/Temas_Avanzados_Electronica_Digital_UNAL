@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Entornos virtuales
+venv/
+.venv/
+entorno_digital/
+
+# Archivos generados durante simulaciones
+sim_build/
+a.out
+*.vvp
+*.vpp
+mult_hw_sim
+mult_hw_post_syn
+
+# Respaldos de configuracion
+Makefile.respaldo
+
+# Archivos temporales
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Dependencias externas locales
+.deps/
+
+# Archivos pendientes de autorizacion
+/06_Multiplicacion_HW_SW/*
+!/06_Multiplicacion_HW_SW/README.md
+/07_Placa_PCB_Altium/proyecto/
+
+# Resultados duplicados
+**/sim/results.xml
+**/sim/results_post_syn.xml
+/01_Simulacion_FemtoRV/test/results.xml
+/01_Simulacion_FemtoRV/test/tb.vcd

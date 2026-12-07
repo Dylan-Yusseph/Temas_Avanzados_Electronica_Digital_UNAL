@@ -1,0 +1,47 @@
+make sim \
+DESIGN_SOURCE=/home/dylan/Electronica_Digital/Mi_Repositorio/02_SPIRAM/sim/../synthesis/MappedSPIRAM_netlist.v \
+SIM_BUILD=sim_build/post_syn \
+COCOTB_RESULTS_FILE=results_post_syn.xml
+make[1]: se entra en el directorio '/home/dylan/Electronica_Digital/Mi_Repositorio/02_SPIRAM/sim'
+rm -f results_post_syn.xml
+mkdir -p sim_build/post_syn
+/usr/bin/iverilog -o sim_build/post_syn/sim.vvp -s MappedSPIRAM -g2012 -f sim_build/post_syn/cmds.f -s cocotb_iverilog_dump  /home/dylan/Electronica_Digital/Mi_Repositorio/02_SPIRAM/sim/../synthesis/MappedSPIRAM_netlist.v sim_build/post_syn/cocotb_iverilog_dump.v
+rm -f results_post_syn.xml
+COCOTB_TEST_MODULES=test_spiram COCOTB_TESTCASE=  COCOTB_TOPLEVEL=MappedSPIRAM TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/post_syn/sim.vvp -fst  
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.14.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /home/dylan/Electronica_Digital/entorno_digital/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796651497
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_spiram.prueba_escritura (1/3)
+  7320.00ns INFO     cocotb.MappedSPIRAM                Trama esperada: 0x0200001012345678
+  7320.00ns INFO     cocotb.MappedSPIRAM                Trama recibida: 0x0200001012345678
+  7320.00ns INFO     cocotb.regression                  test_spiram.prueba_escritura passed
+  7320.00ns INFO     cocotb.regression                  running test_spiram.prueba_lectura (2/3)
+ 14540.00ns INFO     cocotb.MappedSPIRAM                Dato esperado: 0xA5C39E71
+ 14540.00ns INFO     cocotb.MappedSPIRAM                Dato recibido: 0xA5C39E71
+ 14540.00ns INFO     cocotb.regression                  test_spiram.prueba_lectura passed
+ 14540.00ns INFO     cocotb.regression                  running test_spiram.prueba_memoria_integrada (3/3)
+ 21980.00ns INFO     cocotb.MappedSPIRAM                Escritura: 0x0010 -> 0x12345678
+ 29240.00ns INFO     cocotb.MappedSPIRAM                Escritura: 0x0014 -> 0xA5C39E71
+ 36500.00ns INFO     cocotb.MappedSPIRAM                Escritura: 0x00A0 -> 0xFFFFFFFF
+ 43650.00ns INFO     cocotb.MappedSPIRAM                Lectura: 0x0010 -> 0x12345678
+ 50800.00ns INFO     cocotb.MappedSPIRAM                Lectura: 0x0014 -> 0xA5C39E71
+ 57950.00ns INFO     cocotb.MappedSPIRAM                Lectura: 0x00A0 -> 0xFFFFFFFF
+ 86660.00ns INFO     cocotb.MappedSPIRAM                Memoria SPI verificada correctamente
+ 86660.00ns INFO     cocotb.regression                  test_spiram.prueba_memoria_integrada passed
+ 86660.00ns INFO     cocotb.regression                  **********************************************************************************************
+                                                        ** TEST                                  STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **********************************************************************************************
+                                                        ** test_spiram.prueba_escritura           PASS        7320.00           0.07      98003.51  **
+                                                        ** test_spiram.prueba_lectura             PASS        7220.00           0.06     120030.07  **
+                                                        ** test_spiram.prueba_memoria_integrada   PASS       72120.00           0.59     121797.51  **
+                                                        **********************************************************************************************
+                                                        ** TESTS=3 PASS=3 FAIL=0 SKIP=0                      86660.00           0.73     118899.16  **
+                                                        **********************************************************************************************
+FST info: dumpfile sim_build/post_syn/MappedSPIRAM.fst opened for output.
+make[1]: se sale del directorio '/home/dylan/Electronica_Digital/Mi_Repositorio/02_SPIRAM/sim'

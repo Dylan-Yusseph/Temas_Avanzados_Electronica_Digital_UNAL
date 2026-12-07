@@ -1,0 +1,912 @@
+
+-- Running command `read_verilog rtl/MappedSPIRAM.v;
+synth -top MappedSPIRAM;
+check -assert;
+stat;
+write_verilog -noattr synthesis/MappedSPIRAM_netlist.v' --
+
+1. Executing Verilog-2005 frontend: rtl/MappedSPIRAM.v
+Parsing Verilog input from `rtl/MappedSPIRAM.v' to AST representation.
+Generating RTLIL representation for module `\MappedSPIRAM'.
+Successfully finished Verilog frontend.
+
+2. Executing SYNTH pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \MappedSPIRAM
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \MappedSPIRAM
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 4 switch rules as full_case in process $proc$rtl/MappedSPIRAM.v:77$11 in module MappedSPIRAM.
+Marked 2 switch rules as full_case in process $proc$rtl/MappedSPIRAM.v:58$5 in module MappedSPIRAM.
+Marked 2 switch rules as full_case in process $proc$rtl/MappedSPIRAM.v:41$1 in module MappedSPIRAM.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 3 redundant assignments.
+Promoted 0 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~13 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\MappedSPIRAM.$proc$rtl/MappedSPIRAM.v:77$11'.
+     1/8: $0\rcv_data[31:0]
+     2/8: $0\rcv_bitcount[5:0]
+     3/8: $0\cmd_addr[63:0]
+     4/8: $0\snd_bitcount[8:0]
+     5/8: $0\state[2:0]
+     6/8: $0\CS_N[0:0]
+     7/8: $0\wbusy[0:0]
+     8/8: $0\rbusy[0:0]
+Creating decoders for process `\MappedSPIRAM.$proc$rtl/MappedSPIRAM.v:58$5'.
+     1/2: $0\CLK[0:0]
+     2/2: $0\edge_CLK[0:0]
+Creating decoders for process `\MappedSPIRAM.$proc$rtl/MappedSPIRAM.v:41$1'.
+     1/2: $0\div_counter[5:0]
+     2/2: $0\clk_div[0:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\MappedSPIRAM.\rbusy' using process `\MappedSPIRAM.$proc$rtl/MappedSPIRAM.v:77$11'.
+  created $dff cell `$procdff$173' with negative edge clock.
+Creating register for signal `\MappedSPIRAM.\wbusy' using process `\MappedSPIRAM.$proc$rtl/MappedSPIRAM.v:77$11'.
+  created $dff cell `$procdff$174' with negative edge clock.
+Creating register for signal `\MappedSPIRAM.\CS_N' using process `\MappedSPIRAM.$proc$rtl/MappedSPIRAM.v:77$11'.
+  created $dff cell `$procdff$175' with negative edge clock.
+Creating register for signal `\MappedSPIRAM.\state' using process `\MappedSPIRAM.$proc$rtl/MappedSPIRAM.v:77$11'.
+  created $dff cell `$procdff$176' with negative edge clock.
+Creating register for signal `\MappedSPIRAM.\snd_bitcount' using process `\MappedSPIRAM.$proc$rtl/MappedSPIRAM.v:77$11'.
+  created $dff cell `$procdff$177' with negative edge clock.
+Creating register for signal `\MappedSPIRAM.\cmd_addr' using process `\MappedSPIRAM.$proc$rtl/MappedSPIRAM.v:77$11'.
+  created $dff cell `$procdff$178' with negative edge clock.
+Creating register for signal `\MappedSPIRAM.\rcv_bitcount' using process `\MappedSPIRAM.$proc$rtl/MappedSPIRAM.v:77$11'.
+  created $dff cell `$procdff$179' with negative edge clock.
+Creating register for signal `\MappedSPIRAM.\rcv_data' using process `\MappedSPIRAM.$proc$rtl/MappedSPIRAM.v:77$11'.
+  created $dff cell `$procdff$180' with negative edge clock.
+Creating register for signal `\MappedSPIRAM.\CLK' using process `\MappedSPIRAM.$proc$rtl/MappedSPIRAM.v:58$5'.
+  created $dff cell `$procdff$181' with negative edge clock.
+Creating register for signal `\MappedSPIRAM.\edge_CLK' using process `\MappedSPIRAM.$proc$rtl/MappedSPIRAM.v:58$5'.
+  created $dff cell `$procdff$182' with negative edge clock.
+Creating register for signal `\MappedSPIRAM.\clk_div' using process `\MappedSPIRAM.$proc$rtl/MappedSPIRAM.v:41$1'.
+  created $dff cell `$procdff$183' with negative edge clock.
+Creating register for signal `\MappedSPIRAM.\div_counter' using process `\MappedSPIRAM.$proc$rtl/MappedSPIRAM.v:41$1'.
+  created $dff cell `$procdff$184' with negative edge clock.
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 9 empty switches in `\MappedSPIRAM.$proc$rtl/MappedSPIRAM.v:77$11'.
+Removing empty process `MappedSPIRAM.$proc$rtl/MappedSPIRAM.v:77$11'.
+Found and cleaned up 2 empty switches in `\MappedSPIRAM.$proc$rtl/MappedSPIRAM.v:58$5'.
+Removing empty process `MappedSPIRAM.$proc$rtl/MappedSPIRAM.v:58$5'.
+Found and cleaned up 2 empty switches in `\MappedSPIRAM.$proc$rtl/MappedSPIRAM.v:41$1'.
+Removing empty process `MappedSPIRAM.$proc$rtl/MappedSPIRAM.v:41$1'.
+Cleaned up 13 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module MappedSPIRAM.
+<suppressed ~19 debug messages>
+
+2.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module MappedSPIRAM.
+
+2.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \MappedSPIRAM..
+Removed 6 unused cells and 60 unused wires.
+<suppressed ~8 debug messages>
+
+2.5. Executing CHECK pass (checking for obvious problems).
+Checking module MappedSPIRAM...
+Found and reported 0 problems.
+
+2.6. Executing OPT pass (performing simple optimizations).
+
+2.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module MappedSPIRAM.
+
+2.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\MappedSPIRAM'.
+<suppressed ~48 debug messages>
+Removed a total of 16 cells.
+
+2.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \MappedSPIRAM..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+2.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \MappedSPIRAM.
+Performed a total of 0 changes.
+
+2.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\MappedSPIRAM'.
+Removed a total of 0 cells.
+
+2.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \MappedSPIRAM..
+Removed 0 unused cells and 16 unused wires.
+<suppressed ~1 debug messages>
+
+2.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module MappedSPIRAM.
+
+2.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \MappedSPIRAM..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+2.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \MappedSPIRAM.
+Performed a total of 0 changes.
+
+2.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\MappedSPIRAM'.
+Removed a total of 0 cells.
+
+2.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \MappedSPIRAM..
+
+2.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module MappedSPIRAM.
+
+2.6.16. Finished OPT passes. (There is nothing left to do.)
+
+2.7. Executing FSM pass (extract and optimize FSM).
+
+2.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register MappedSPIRAM.state.
+
+2.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\state' from module `\MappedSPIRAM'.
+  found $dff cell for state register: $procdff$176
+  root of input selection tree: $0\state[2:0]
+  found reset state: 3'000 (guessed from mux tree)
+  found ctrl input: \reset
+  found state code: 3'000
+  found ctrl input: $procmux$27_CMP
+  found ctrl input: $procmux$56_CMP
+  found ctrl input: $procmux$97_CMP
+  found ctrl input: $procmux$102_CMP
+  found ctrl input: $procmux$103_CMP
+  found ctrl input: $eq$rtl/MappedSPIRAM.v:139$15_Y
+  found ctrl input: \clk_div
+  found ctrl input: $eq$rtl/MappedSPIRAM.v:128$13_Y
+  found state code: 3'010
+  found state code: 3'011
+  found ctrl input: \wr
+  found ctrl input: \rd
+  found state code: 3'001
+  found state code: 3'100
+  found ctrl output: $procmux$27_CMP
+  found ctrl output: $procmux$56_CMP
+  found ctrl output: $procmux$97_CMP
+  found ctrl output: $procmux$102_CMP
+  found ctrl output: $procmux$103_CMP
+  ctrl inputs: { $eq$rtl/MappedSPIRAM.v:139$15_Y $eq$rtl/MappedSPIRAM.v:128$13_Y \clk_div \wr \rd \reset }
+  ctrl outputs: { $procmux$103_CMP $procmux$102_CMP $procmux$97_CMP $procmux$56_CMP $procmux$27_CMP $0\state[2:0] }
+  transition:      3'000 6'-----0 ->      3'000 8'10000000
+  transition:      3'000 6'-----1 ->      3'001 8'10000001
+  transition:      3'100 6'-----0 ->      3'000 8'00100000
+  transition:      3'100 6'-----1 ->      3'010 8'00100010
+  transition:      3'010 6'-----0 ->      3'000 8'00010000
+  transition:      3'010 6'--0--1 ->      3'010 8'00010010
+  transition:      3'010 6'-01--1 ->      3'010 8'00010010
+  transition:      3'010 6'-11--1 ->      3'011 8'00010011
+  transition:      3'001 6'-----0 ->      3'000 8'01000000
+  transition:      3'001 6'---001 ->      3'001 8'01000001
+  transition:      3'001 6'---011 ->      3'100 8'01000100
+  transition:      3'001 6'---1-1 ->      3'100 8'01000100
+  transition:      3'011 6'-----0 ->      3'000 8'00001000
+  transition:      3'011 6'0----1 ->      3'011 8'00001011
+  transition:      3'011 6'1-0--1 ->      3'011 8'00001011
+  transition:      3'011 6'1-1--1 ->      3'000 8'00001000
+
+2.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$185' from module `\MappedSPIRAM'.
+
+2.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \MappedSPIRAM..
+Removed 14 unused cells and 14 unused wires.
+<suppressed ~15 debug messages>
+
+2.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$185' from module `\MappedSPIRAM'.
+  Removing unused output signal $0\state[2:0] [0].
+  Removing unused output signal $0\state[2:0] [1].
+  Removing unused output signal $0\state[2:0] [2].
+  Removing unused output signal $procmux$97_CMP.
+
+2.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\state$185' from module `\MappedSPIRAM' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  000 -> ----1
+  100 -> ---1-
+  010 -> --1--
+  001 -> -1---
+  011 -> 1----
+
+2.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\state$185' from module `MappedSPIRAM':
+-------------------------------------
+
+  Information on FSM $fsm$\state$185 (\state):
+
+  Number of input signals:    6
+  Number of output signals:   4
+  Number of state bits:       5
+
+  Input signals:
+    0: \reset
+    1: \rd
+    2: \wr
+    3: \clk_div
+    4: $eq$rtl/MappedSPIRAM.v:128$13_Y
+    5: $eq$rtl/MappedSPIRAM.v:139$15_Y
+
+  Output signals:
+    0: $procmux$27_CMP
+    1: $procmux$56_CMP
+    2: $procmux$102_CMP
+    3: $procmux$103_CMP
+
+  State encoding:
+    0:    5'----1  <RESET STATE>
+    1:    5'---1-
+    2:    5'--1--
+    3:    5'-1---
+    4:    5'1----
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 6'-----0   ->     0 4'1000
+      1:     0 6'-----1   ->     3 4'1000
+      2:     1 6'-----0   ->     0 4'0000
+      3:     1 6'-----1   ->     2 4'0000
+      4:     2 6'-----0   ->     0 4'0010
+      5:     2 6'--0--1   ->     2 4'0010
+      6:     2 6'-01--1   ->     2 4'0010
+      7:     2 6'-11--1   ->     4 4'0010
+      8:     3 6'-----0   ->     0 4'0100
+      9:     3 6'---011   ->     1 4'0100
+     10:     3 6'---1-1   ->     1 4'0100
+     11:     3 6'---001   ->     3 4'0100
+     12:     4 6'-----0   ->     0 4'0001
+     13:     4 6'1-1--1   ->     0 4'0001
+     14:     4 6'1-0--1   ->     4 4'0001
+     15:     4 6'0----1   ->     4 4'0001
+
+-------------------------------------
+
+2.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\state$185' from module `\MappedSPIRAM'.
+
+2.8. Executing OPT pass (performing simple optimizations).
+
+2.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module MappedSPIRAM.
+<suppressed ~3 debug messages>
+
+2.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\MappedSPIRAM'.
+Removed a total of 0 cells.
+
+2.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \MappedSPIRAM..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~10 debug messages>
+
+2.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \MappedSPIRAM.
+Performed a total of 0 changes.
+
+2.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\MappedSPIRAM'.
+Removed a total of 0 cells.
+
+2.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$184 ($dff) from module MappedSPIRAM (D = $add$rtl/MappedSPIRAM.v:53$4_Y [5:0], Q = \div_counter, rval = 6'000000).
+Adding SRST signal on $procdff$183 ($dff) from module MappedSPIRAM (D = $procmux$168_Y, Q = \clk_div, rval = 1'0).
+Adding SRST signal on $procdff$181 ($dff) from module MappedSPIRAM (D = $procmux$150_Y, Q = \CLK, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$253 ($sdff) from module MappedSPIRAM (D = $not$rtl/MappedSPIRAM.v:64$10_Y, Q = \CLK).
+Adding SRST signal on $procdff$180 ($dff) from module MappedSPIRAM (D = $procmux$26_Y, Q = \rcv_data, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$255 ($sdff) from module MappedSPIRAM (D = { \rcv_data [30:0] \MISO }, Q = \rcv_data).
+Adding EN signal on $procdff$179 ($dff) from module MappedSPIRAM (D = $procmux$37_Y, Q = \rcv_bitcount).
+Adding SRST signal on $procdff$178 ($dff) from module MappedSPIRAM (D = $procmux$55_Y, Q = \cmd_addr, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$272 ($sdff) from module MappedSPIRAM (D = $procmux$55_Y, Q = \cmd_addr).
+Adding EN signal on $procdff$177 ($dff) from module MappedSPIRAM (D = $procmux$72_Y, Q = \snd_bitcount).
+Adding SRST signal on $procdff$175 ($dff) from module MappedSPIRAM (D = $procmux$115_Y, Q = \CS_N, rval = 1'1).
+Adding EN signal on $auto$ff.cc:266:slice$295 ($sdff) from module MappedSPIRAM (D = $procmux$115_Y, Q = \CS_N).
+Adding SRST signal on $procdff$174 ($dff) from module MappedSPIRAM (D = $procmux$129_Y, Q = \wbusy, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$303 ($sdff) from module MappedSPIRAM (D = $procmux$129_Y, Q = \wbusy).
+Adding SRST signal on $procdff$173 ($dff) from module MappedSPIRAM (D = $procmux$143_Y, Q = \rbusy, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$311 ($sdff) from module MappedSPIRAM (D = $procmux$143_Y, Q = \rbusy).
+
+2.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \MappedSPIRAM..
+Removed 15 unused cells and 25 unused wires.
+<suppressed ~16 debug messages>
+
+2.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module MappedSPIRAM.
+<suppressed ~6 debug messages>
+
+2.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \MappedSPIRAM..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~7 debug messages>
+
+2.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \MappedSPIRAM.
+Performed a total of 0 changes.
+
+2.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\MappedSPIRAM'.
+<suppressed ~39 debug messages>
+Removed a total of 13 cells.
+
+2.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \MappedSPIRAM..
+Removed 0 unused cells and 13 unused wires.
+<suppressed ~1 debug messages>
+
+2.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module MappedSPIRAM.
+
+2.8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \MappedSPIRAM..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+2.8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \MappedSPIRAM.
+Performed a total of 0 changes.
+
+2.8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\MappedSPIRAM'.
+Removed a total of 0 cells.
+
+2.8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \MappedSPIRAM..
+
+2.8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module MappedSPIRAM.
+
+2.8.23. Finished OPT passes. (There is nothing left to do.)
+
+2.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 28 bits (of 32) from port B of cell MappedSPIRAM.$ge$rtl/MappedSPIRAM.v:47$3 ($ge).
+Removed top 31 bits (of 32) from port B of cell MappedSPIRAM.$add$rtl/MappedSPIRAM.v:53$4 ($add).
+Removed top 26 bits (of 32) from port Y of cell MappedSPIRAM.$add$rtl/MappedSPIRAM.v:53$4 ($add).
+Removed top 1 bits (of 2) from port B of cell MappedSPIRAM.$auto$fsm_map.cc:77:implement_pattern_cache$243 ($eq).
+Removed top 2 bits (of 6) from port B of cell MappedSPIRAM.$eq$rtl/MappedSPIRAM.v:63$8 ($eq).
+Removed top 8 bits (of 9) from port B of cell MappedSPIRAM.$eq$rtl/MappedSPIRAM.v:128$13 ($eq).
+Removed top 5 bits (of 6) from port B of cell MappedSPIRAM.$sub$rtl/MappedSPIRAM.v:132$14 ($sub).
+Removed top 3 bits (of 6) from port B of cell MappedSPIRAM.$eq$rtl/MappedSPIRAM.v:144$16 ($eq).
+Removed top 5 bits (of 6) from port B of cell MappedSPIRAM.$sub$rtl/MappedSPIRAM.v:146$19 ($sub).
+Removed top 1 bits (of 3) from port B of cell MappedSPIRAM.$auto$fsm_map.cc:77:implement_pattern_cache$217 ($eq).
+Removed top 2 bits (of 3) from port B of cell MappedSPIRAM.$auto$fsm_map.cc:77:implement_pattern_cache$226 ($eq).
+Removed top 1 bits (of 2) from port B of cell MappedSPIRAM.$auto$fsm_map.cc:77:implement_pattern_cache$213 ($eq).
+Removed top 1 bits (of 3) from port B of cell MappedSPIRAM.$auto$fsm_map.cc:77:implement_pattern_cache$204 ($eq).
+Removed top 26 bits (of 32) from wire MappedSPIRAM.$add$rtl/MappedSPIRAM.v:53$4_Y.
+
+2.10. Executing PEEPOPT pass (run peephole optimizers).
+
+2.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \MappedSPIRAM..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+2.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module MappedSPIRAM:
+  creating $macc model for $add$rtl/MappedSPIRAM.v:53$4 ($add).
+  creating $macc model for $sub$rtl/MappedSPIRAM.v:132$14 ($sub).
+  creating $macc model for $sub$rtl/MappedSPIRAM.v:146$19 ($sub).
+  creating $alu model for $macc $sub$rtl/MappedSPIRAM.v:146$19.
+  creating $alu model for $macc $sub$rtl/MappedSPIRAM.v:132$14.
+  creating $alu model for $macc $add$rtl/MappedSPIRAM.v:53$4.
+  creating $alu model for $ge$rtl/MappedSPIRAM.v:47$3 ($ge): new $alu
+  creating $alu model for $eq$rtl/MappedSPIRAM.v:128$13 ($eq): merged with $sub$rtl/MappedSPIRAM.v:132$14.
+  creating $alu model for $eq$rtl/MappedSPIRAM.v:63$8 ($eq): merged with $ge$rtl/MappedSPIRAM.v:47$3.
+  creating $alu cell for $ge$rtl/MappedSPIRAM.v:47$3, $eq$rtl/MappedSPIRAM.v:63$8: $auto$alumacc.cc:495:replace_alu$321
+  creating $alu cell for $add$rtl/MappedSPIRAM.v:53$4: $auto$alumacc.cc:495:replace_alu$334
+  creating $alu cell for $sub$rtl/MappedSPIRAM.v:132$14, $eq$rtl/MappedSPIRAM.v:128$13: $auto$alumacc.cc:495:replace_alu$337
+  creating $alu cell for $sub$rtl/MappedSPIRAM.v:146$19: $auto$alumacc.cc:495:replace_alu$342
+  created 4 $alu and 0 $macc cells.
+
+2.13. Executing SHARE pass (SAT-based resource sharing).
+
+2.14. Executing OPT pass (performing simple optimizations).
+
+2.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module MappedSPIRAM.
+
+2.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\MappedSPIRAM'.
+Removed a total of 0 cells.
+
+2.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \MappedSPIRAM..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+2.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \MappedSPIRAM.
+    New input vector for $reduce_or cell $auto$opt_dff.cc:254:combine_resets$251: { $auto$rtlil.cc:2782:ReduceAnd$327 $auto$rtlil.cc:2779:Not$331 $auto$fsm_map.cc:74:implement_pattern_cache$196 }
+  Optimizing cells in module \MappedSPIRAM.
+Performed a total of 1 changes.
+
+2.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\MappedSPIRAM'.
+Removed a total of 0 cells.
+
+2.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \MappedSPIRAM..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+2.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module MappedSPIRAM.
+
+2.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \MappedSPIRAM..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+2.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \MappedSPIRAM.
+Performed a total of 0 changes.
+
+2.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\MappedSPIRAM'.
+Removed a total of 0 cells.
+
+2.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \MappedSPIRAM..
+
+2.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module MappedSPIRAM.
+
+2.14.16. Finished OPT passes. (There is nothing left to do.)
+
+2.15. Executing MEMORY pass.
+
+2.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+2.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+2.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+2.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+2.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \MappedSPIRAM..
+
+2.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+2.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \MappedSPIRAM..
+
+2.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \MappedSPIRAM..
+
+2.17. Executing OPT pass (performing simple optimizations).
+
+2.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module MappedSPIRAM.
+<suppressed ~24 debug messages>
+
+2.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\MappedSPIRAM'.
+Removed a total of 0 cells.
+
+2.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \MappedSPIRAM..
+Removed 0 unused cells and 15 unused wires.
+<suppressed ~1 debug messages>
+
+2.17.5. Finished fast OPT passes.
+
+2.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+2.19. Executing OPT pass (performing simple optimizations).
+
+2.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module MappedSPIRAM.
+<suppressed ~2 debug messages>
+
+2.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\MappedSPIRAM'.
+Removed a total of 0 cells.
+
+2.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \MappedSPIRAM..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+2.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \MappedSPIRAM.
+    Consolidated identical input bits for $mux cell $procmux$41:
+      Old ports: A=6'100000, B=6'000000, Y=$procmux$41_Y
+      New ports: A=1'1, B=1'0, Y=$procmux$41_Y [5]
+      New connections: $procmux$41_Y [4:0] = 5'00000
+    Consolidated identical input bits for $mux cell $procmux$59:
+      Old ports: A={ 16'0000001100000000 \word_address 32'00000000000000000000000000000000 }, B={ 16'0000001000000000 \word_address \wdata }, Y=$procmux$59_Y
+      New ports: A=33'100000000000000000000000000000000, B={ 1'0 \wdata }, Y={ $procmux$59_Y [56] $procmux$59_Y [31:0] }
+      New connections: { $procmux$59_Y [63:57] $procmux$59_Y [55:32] } = { 15'000000100000000 \word_address }
+    Consolidated identical input bits for $mux cell $procmux$76:
+      Old ports: A=9'000100000, B=9'001000000, Y=$procmux$76_Y
+      New ports: A=2'01, B=2'10, Y=$procmux$76_Y [6:5]
+      New connections: { $procmux$76_Y [8:7] $procmux$76_Y [4:0] } = 7'0000000
+  Optimizing cells in module \MappedSPIRAM.
+Performed a total of 3 changes.
+
+2.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\MappedSPIRAM'.
+Removed a total of 0 cells.
+
+2.19.6. Executing OPT_SHARE pass.
+
+2.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \MappedSPIRAM..
+
+2.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module MappedSPIRAM.
+<suppressed ~1 debug messages>
+
+2.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \MappedSPIRAM..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+2.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \MappedSPIRAM.
+Performed a total of 0 changes.
+
+2.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\MappedSPIRAM'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+2.19.14. Executing OPT_SHARE pass.
+
+2.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \MappedSPIRAM..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+2.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module MappedSPIRAM.
+
+2.19.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.19.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \MappedSPIRAM..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+2.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \MappedSPIRAM.
+Performed a total of 0 changes.
+
+2.19.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\MappedSPIRAM'.
+Removed a total of 0 cells.
+
+2.19.22. Executing OPT_SHARE pass.
+
+2.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \MappedSPIRAM..
+
+2.19.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module MappedSPIRAM.
+
+2.19.26. Finished OPT passes. (There is nothing left to do.)
+
+2.20. Executing TECHMAP pass (map to technology primitives).
+
+2.20.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+2.20.2. Continuing TECHMAP pass.
+Using template $paramod$6f67705c43e5e94c02b6ebb52209ce5aa5ade4c1\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $eq.
+Using template $paramod$32efbfac1c4dc57230cf86180788fdfd12e3b511\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$a04dd9d4d8b430140c4ff94b50470fb380fda2a0\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod$ed0bb9616228df1e6c226f91f8133e751815f1b1\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$30a6a3eda691e4e16264fbb83b0421b58195fe41\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $sdff.
+Using template $paramod$8b1a36ab2238111d2a0f4cb4ef2e14f2a55fc1f9\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001001 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~725 debug messages>
+
+2.21. Executing OPT pass (performing simple optimizations).
+
+2.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module MappedSPIRAM.
+<suppressed ~198 debug messages>
+
+2.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\MappedSPIRAM'.
+<suppressed ~123 debug messages>
+Removed a total of 41 cells.
+
+2.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \MappedSPIRAM..
+Removed 16 unused cells and 289 unused wires.
+<suppressed ~17 debug messages>
+
+2.21.5. Finished fast OPT passes.
+
+2.22. Executing ABC pass (technology mapping using ABC).
+
+2.22.1. Extracting gate netlist of module `\MappedSPIRAM' to `<abc-temp-dir>/input.blif'..
+Extracted 321 gates and 465 wires to a netlist network with 142 inputs and 102 outputs.
+
+2.22.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.22.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       55
+ABC RESULTS:            ANDNOT cells:       59
+ABC RESULTS:               MUX cells:       50
+ABC RESULTS:              NAND cells:        7
+ABC RESULTS:               NOR cells:       13
+ABC RESULTS:               NOT cells:        9
+ABC RESULTS:                OR cells:       49
+ABC RESULTS:             ORNOT cells:       16
+ABC RESULTS:              XNOR cells:        6
+ABC RESULTS:               XOR cells:       11
+ABC RESULTS:        internal signals:      221
+ABC RESULTS:           input signals:      142
+ABC RESULTS:          output signals:      102
+Removing temp directory.
+
+2.23. Executing OPT pass (performing simple optimizations).
+
+2.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module MappedSPIRAM.
+<suppressed ~3 debug messages>
+
+2.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\MappedSPIRAM'.
+<suppressed ~15 debug messages>
+Removed a total of 5 cells.
+
+2.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \MappedSPIRAM..
+Removed 0 unused cells and 301 unused wires.
+<suppressed ~1 debug messages>
+
+2.23.5. Finished fast OPT passes.
+
+2.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `MappedSPIRAM'. Setting top module to MappedSPIRAM.
+
+2.24.1. Analyzing design hierarchy..
+Top module:  \MappedSPIRAM
+
+2.24.2. Analyzing design hierarchy..
+Top module:  \MappedSPIRAM
+Removed 0 unused modules.
+
+2.25. Printing statistics.
+
+=== MappedSPIRAM ===
+
+   Number of wires:                273
+   Number of wire bits:            517
+   Number of public wires:          20
+   Number of public wire bits:     213
+   Number of ports:                 13
+   Number of port bits:             90
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                397
+     $_ANDNOT_                      59
+     $_AND_                         55
+     $_DFFE_NP_                     15
+     $_DFF_N_                        5
+     $_MUX_                         50
+     $_NAND_                         7
+     $_NOR_                          8
+     $_NOT_                          9
+     $_ORNOT_                       16
+     $_OR_                          49
+     $_SDFFE_NN0P_                  99
+     $_SDFFE_NN1P_                   1
+     $_SDFF_NN0_                     1
+     $_SDFF_NP0_                     6
+     $_XNOR_                         6
+     $_XOR_                         11
+
+2.26. Executing CHECK pass (checking for obvious problems).
+Checking module MappedSPIRAM...
+Found and reported 0 problems.
+
+3. Executing CHECK pass (checking for obvious problems).
+Checking module MappedSPIRAM...
+Found and reported 0 problems.
+
+4. Printing statistics.
+
+=== MappedSPIRAM ===
+
+   Number of wires:                273
+   Number of wire bits:            517
+   Number of public wires:          20
+   Number of public wire bits:     213
+   Number of ports:                 13
+   Number of port bits:             90
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                397
+     $_ANDNOT_                      59
+     $_AND_                         55
+     $_DFFE_NP_                     15
+     $_DFF_N_                        5
+     $_MUX_                         50
+     $_NAND_                         7
+     $_NOR_                          8
+     $_NOT_                          9
+     $_ORNOT_                       16
+     $_OR_                          49
+     $_SDFFE_NN0P_                  99
+     $_SDFFE_NN1P_                   1
+     $_SDFF_NN0_                     1
+     $_SDFF_NP0_                     6
+     $_XNOR_                         6
+     $_XOR_                         11
+
+5. Executing Verilog backend.
+
+5.1. Executing BMUXMAP pass.
+
+5.2. Executing DEMUXMAP pass.
+Dumping module `\MappedSPIRAM'.
+
+End of script. Logfile hash: e2b0f05e23, CPU: user 0.35s system 0.03s, MEM: 18.89 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 19% 22x opt_clean (0 sec), 18% 25x opt_expr (0 sec), ...

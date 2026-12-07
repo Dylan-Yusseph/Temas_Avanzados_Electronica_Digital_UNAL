@@ -1,0 +1,15 @@
+# Historiales automaticos de Altium
+**/History/
+
+# Vistas previas
+**/__Previews/
+
+# Registros automaticos
+**/Project Logs for */
+
+# Archivos temporales
+*.SchDocPreview
+*.PcbDocPreview
+*.lck
+*.tmp
+*.bak
