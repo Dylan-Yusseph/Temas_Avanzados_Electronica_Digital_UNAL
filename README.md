@@ -93,38 +93,3 @@ Simulacion post-sintesis:
 Cada practica contiene su propia documentacion
 e instrucciones de ejecucion.
 
-## Documentacion tecnica
-
-[Diagramas tecnicos de las practicas](docs/Diagramas_Electronica_Digital.pdf)
-
-## Referencias y atribuciones
-
-- https://github.com/cicamargoba/femto_UN
-- https://github.com/cicamargoba/digital_UN
-- https://github.com/dvillamor0/femto_UN
-
-Consultar DEPENDENCIAS.md para conocer las
-versiones, licencias y procedencia del codigo base.
-
-Se diferencia el codigo base de referencia de
-las adaptaciones, bancos de prueba, integraciones
-y verificaciones realizadas durante las practicas.
-
-Los archivos sujetos a permisos de redistribucion
-pendientes se conservan localmente.
-
-## Alcance
-
-Los resultados corresponden a simulaciones
-funcionales y sintesis logica generica.
-
-No se acredita fabricacion fisica de circuitos,
-generacion propia de macros OpenRAM ni
-validacion temporal posterior al layout.
-
-La prueba inicial FemtoRV no contiene aserciones
-funcionales activas.
-
-La comparacion HW/SW utiliza diferentes alcances
-de medicion y no incluye todos los tiempos de
-comunicacion con el periferico.
