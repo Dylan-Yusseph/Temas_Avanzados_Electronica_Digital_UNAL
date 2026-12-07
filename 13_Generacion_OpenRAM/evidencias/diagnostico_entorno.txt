@@ -1,0 +1,33 @@
+=== SISTEMA OPERATIVO ===
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+=== MEMORIA RAM ===
+               total       usado       libre  compartido   búf/caché  disponible
+Mem:            11Gi       4,2Gi       972Mi       577Mi       6,8Gi       6,9Gi
+Inter:         4,0Gi       642Mi       3,4Gi
+=== ESPACIO DISPONIBLE ===
+S.ficheros     Tamaño Usados  Disp Uso% Montado en
+/dev/sda4        118G    87G   26G  78% /
+=== HERRAMIENTAS ===
+docker: No instalado
+podman: No instalado
+openram: No instalado
+magic: No instalado
+klayout: No instalado
+netgen: No instalado
+ngspice: No instalado
+volare: No instalado
+openroad: No instalado
+=== VARIABLES PDK ===
+PWD=/home/dylan/Electronica_Digital/Mi_Repositorio/13_Generacion_OpenRAM

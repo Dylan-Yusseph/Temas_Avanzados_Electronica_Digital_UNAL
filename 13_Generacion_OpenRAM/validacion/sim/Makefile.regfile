@@ -1,0 +1,33 @@
+SIM ?= icarus
+TOPLEVEL_LANG ?= verilog
+
+OPENRAM_DIR ?= $(CURDIR)/../modelos_sim
+
+DESIGN_SOURCES ?= $(wildcard $(CURDIR)/../rtl/*.v)
+
+VERILOG_SOURCES = $(DESIGN_SOURCES)
+
+VERILOG_SOURCES += $(OPENRAM_DIR)/sky130_sram_stack_32x32.v
+VERILOG_SOURCES += $(OPENRAM_DIR)/sky130_sram_miniram_32x32.v
+VERILOG_SOURCES += $(OPENRAM_DIR)/sky130_sram_32x32_1rw1r.v
+
+TOPLEVEL = soc_unificado
+
+COCOTB_TEST_MODULES = test_regfile
+
+SIM_BUILD = sim_build/regfile
+
+COCOTB_RESULTS_FILE = results_regfile.xml
+
+COCOTB_HDL_TIMEUNIT = 1ns
+COCOTB_HDL_TIMEPRECISION = 1ps
+
+include $(shell cocotb-config --makefiles)/Makefile.sim
+
+.PHONY: sim_post_syn
+
+sim_post_syn:
+	$(MAKE) -f Makefile.regfile sim \
+	DESIGN_SOURCES=$(CURDIR)/../synthesis/soc_openram_netlist.v \
+	SIM_BUILD=sim_build/regfile_post_syn \
+	COCOTB_RESULTS_FILE=results_regfile_post_syn.xml

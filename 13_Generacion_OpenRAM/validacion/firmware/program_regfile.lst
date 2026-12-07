@@ -1,0 +1,102 @@
+
+program_regfile.elf:     formato del fichero elf32-littleriscv
+
+
+Desensamblado de la sección .text:
+
+00000000 <_start>:
+   0:	10100093          	li	ra,257
+   4:	10200113          	li	sp,258
+   8:	10300193          	li	gp,259
+   c:	10400213          	li	tp,260
+  10:	10500293          	li	t0,261
+  14:	10600313          	li	t1,262
+  18:	10700393          	li	t2,263
+  1c:	10800413          	li	s0,264
+  20:	10900493          	li	s1,265
+  24:	10a00513          	li	a0,266
+  28:	10b00593          	li	a1,267
+  2c:	10c00613          	li	a2,268
+  30:	10d00693          	li	a3,269
+  34:	10e00713          	li	a4,270
+  38:	10f00793          	li	a5,271
+  3c:	11000813          	li	a6,272
+  40:	11100893          	li	a7,273
+  44:	11200913          	li	s2,274
+  48:	11300993          	li	s3,275
+  4c:	11400a13          	li	s4,276
+  50:	11500a93          	li	s5,277
+  54:	11600b13          	li	s6,278
+  58:	11700b93          	li	s7,279
+  5c:	11800c13          	li	s8,280
+  60:	11900c93          	li	s9,281
+  64:	11a00d13          	li	s10,282
+  68:	11b00d93          	li	s11,283
+  6c:	11c00e13          	li	t3,284
+  70:	11d00e93          	li	t4,285
+  74:	11e00f13          	li	t5,286
+  78:	00010fb7          	lui	t6,0x10
+  7c:	07b00013          	li	zero,123
+  80:	000fa023          	sw	zero,0(t6) # 10000 <fin+0xfe90>
+  84:	001fa223          	sw	ra,4(t6)
+  88:	002fa423          	sw	sp,8(t6)
+  8c:	003fa623          	sw	gp,12(t6)
+  90:	004fa823          	sw	tp,16(t6)
+  94:	005faa23          	sw	t0,20(t6)
+  98:	006fac23          	sw	t1,24(t6)
+  9c:	007fae23          	sw	t2,28(t6)
+  a0:	028fa023          	sw	s0,32(t6)
+  a4:	029fa223          	sw	s1,36(t6)
+  a8:	02afa423          	sw	a0,40(t6)
+  ac:	02bfa623          	sw	a1,44(t6)
+  b0:	02cfa823          	sw	a2,48(t6)
+  b4:	02dfaa23          	sw	a3,52(t6)
+  b8:	02efac23          	sw	a4,56(t6)
+  bc:	02ffae23          	sw	a5,60(t6)
+  c0:	050fa023          	sw	a6,64(t6)
+  c4:	051fa223          	sw	a7,68(t6)
+  c8:	052fa423          	sw	s2,72(t6)
+  cc:	053fa623          	sw	s3,76(t6)
+  d0:	054fa823          	sw	s4,80(t6)
+  d4:	055faa23          	sw	s5,84(t6)
+  d8:	056fac23          	sw	s6,88(t6)
+  dc:	057fae23          	sw	s7,92(t6)
+  e0:	078fa023          	sw	s8,96(t6)
+  e4:	079fa223          	sw	s9,100(t6)
+  e8:	07afa423          	sw	s10,104(t6)
+  ec:	07bfa623          	sw	s11,108(t6)
+  f0:	07cfa823          	sw	t3,112(t6)
+  f4:	07dfaa23          	sw	t4,116(t6)
+  f8:	07efac23          	sw	t5,120(t6)
+  fc:	07ffae23          	sw	t6,124(t6)
+ 100:	002082b3          	add	t0,ra,sp
+ 104:	085fa023          	sw	t0,128(t6)
+ 108:	00409313          	slli	t1,ra,0x4
+ 10c:	086fa223          	sw	t1,132(t6)
+ 110:	00435393          	srli	t2,t1,0x4
+ 114:	087fa423          	sw	t2,136(t6)
+ 118:	80000437          	lui	s0,0x80000
+ 11c:	40445493          	srai	s1,s0,0x4
+ 120:	089fa623          	sw	s1,140(t6)
+ 124:	00300513          	li	a0,3
+ 128:	00a095b3          	sll	a1,ra,a0
+ 12c:	08bfa823          	sw	a1,144(t6)
+ 130:	00a5d633          	srl	a2,a1,a0
+ 134:	08cfaa23          	sw	a2,148(t6)
+ 138:	40a456b3          	sra	a3,s0,a0
+ 13c:	08dfac23          	sw	a3,152(t6)
+ 140:	00100733          	add	a4,zero,ra
+ 144:	08efae23          	sw	a4,156(t6)
+ 148:	000087b3          	add	a5,ra,zero
+ 14c:	0affa023          	sw	a5,160(t6)
+ 150:	00009813          	slli	a6,ra,0x0
+ 154:	0b0fa223          	sw	a6,164(t6)
+ 158:	000098b3          	sll	a7,ra,zero
+ 15c:	0b1fa423          	sw	a7,168(t6)
+ 160:	004002b7          	lui	t0,0x400
+ 164:	600d6337          	lui	t1,0x600d6
+ 168:	00d30313          	addi	t1,t1,13 # 600d600d <fin+0x600d5e9d>
+ 16c:	0062a023          	sw	t1,0(t0) # 400000 <fin+0x3ffe90>
+
+00000170 <fin>:
+ 170:	0000006f          	j	170 <fin>

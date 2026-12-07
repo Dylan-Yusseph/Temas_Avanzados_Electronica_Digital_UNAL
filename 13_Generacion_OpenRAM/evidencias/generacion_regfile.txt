@@ -1,0 +1,123 @@
+Biblioteca Zlib: /nix/store/lv6nackqis28gg7l2ic43f6nk52hb39g-zlib-1.3.1/lib
+Biblioteca C++: /nix/store/mckrz4w3hn8ixnnzjy5gzyrz4ycpp7js-gnat-12.3.0-lib/lib
+DEPENDENCIAS PYTHON OK
+ERROR: file magic.py: line 392: sky130_sram_32x32_1rw1r	LVS mismatch (results in /tmp/openram_root_1_temp/sky130_sram_32x32_1rw1r.lvs.report)
+|==============================================================================|
+|=========                      OpenRAM v1.2.50                       =========|
+|=========                                                            =========|
+|=========               VLSI Design and Automation Lab               =========|
+|=========        Computer Science and Engineering Department         =========|
+|=========            University of California Santa Cruz             =========|
+|=========                                                            =========|
+|=========          Usage help: openram-user-group@ucsc.edu           =========|
+|========= Development help: https://github.com/VLSIDA/OpenRAM/issues =========|
+|=========                See LICENSE for license info                =========|
+|==============================================================================|
+** Start: 12/07/2026 21:04:45
+Technology: sky130
+Total size: 1024 bits
+Word size: 32
+Words: 32
+Banks: 1
+Write size: 8
+RW ports: 1
+R-only ports: 1
+W-only ports: 0
+DRC/LVS/PEX is only run on the top-level design to save run-time (inline_lvsdrc=True to do inline checking).
+Characterization is disabled (using analytical delay models) (analytical_delay=False to simulate).
+Only generating nominal corner timing.
+Words per row: 1
+Output files are: 
+/practice/macros/regfile/macro_sky130_sram_32x32_1rw1r/sky130_sram_32x32_1rw1r.lvs
+/practice/macros/regfile/macro_sky130_sram_32x32_1rw1r/sky130_sram_32x32_1rw1r.sp
+/practice/macros/regfile/macro_sky130_sram_32x32_1rw1r/sky130_sram_32x32_1rw1r.v
+/practice/macros/regfile/macro_sky130_sram_32x32_1rw1r/sky130_sram_32x32_1rw1r.lib
+/practice/macros/regfile/macro_sky130_sram_32x32_1rw1r/sky130_sram_32x32_1rw1r.py
+/practice/macros/regfile/macro_sky130_sram_32x32_1rw1r/sky130_sram_32x32_1rw1r.html
+/practice/macros/regfile/macro_sky130_sram_32x32_1rw1r/sky130_sram_32x32_1rw1r.log
+/practice/macros/regfile/macro_sky130_sram_32x32_1rw1r/sky130_sram_32x32_1rw1r.lef
+/practice/macros/regfile/macro_sky130_sram_32x32_1rw1r/sky130_sram_32x32_1rw1r.gds
+----------------------------------------------------------------------------------------
+sky130_sram_32x32_1rw1r_capped_replica_bitcell_array  strap_routing_endpoints  side='right'  (53 taps, sort by y)
+----------------------------------------------------------------------------------------
+ idx            cx            cy   strap    from  pin                   strap_c
+----------------------------------------------------------------------------------------
+   0      114.6100        3.1600      m4      m2  gnd                   (114.6100,35.9450)
+   1      114.6100        3.7100      m4      m2  rbl_wl_0_1            (114.6100,35.9450)
+   2      114.6100        4.3450      m4      m2  gnd                   (114.6100,35.9450)
+   3      114.6100        5.5300      m4      m2  gnd                   (114.6100,35.9450)
+   4      114.6100        7.1100      m4      m2  gnd                   (114.6100,35.9450)
+   5      114.6100        8.2950      m4      m2  gnd                   (114.6100,35.9450)
+   6      114.6100        9.4800      m4      m2  gnd                   (114.6100,35.9450)
+   7      114.6100       11.0600      m4      m2  gnd                   (114.6100,35.9450)
+   8      114.6100       12.2450      m4      m2  gnd                   (114.6100,35.9450)
+   9      114.6100       13.4300      m4      m2  gnd                   (114.6100,35.9450)
+  10      114.6100       15.0100      m4      m2  gnd                   (114.6100,35.9450)
+  11      114.6100       16.1950      m4      m2  gnd                   (114.6100,35.9450)
+  12      114.6100       17.3800      m4      m2  gnd                   (114.6100,35.9450)
+  13      114.6100       18.9600      m4      m2  gnd                   (114.6100,35.9450)
+  14      114.6100       20.1450      m4      m2  gnd                   (114.6100,35.9450)
+  15      114.6100       21.3300      m4      m2  gnd                   (114.6100,35.9450)
+  16      114.6100       22.9100      m4      m2  gnd                   (114.6100,35.9450)
+  17      114.6100       24.0950      m4      m2  gnd                   (114.6100,35.9450)
+  18      114.6100       25.2800      m4      m2  gnd                   (114.6100,35.9450)
+  19      114.6100       26.8600      m4      m2  gnd                   (114.6100,35.9450)
+  20      114.6100       28.0450      m4      m2  gnd                   (114.6100,35.9450)
+  21      114.6100       29.2300      m4      m2  gnd                   (114.6100,35.9450)
+  22      114.6100       30.8100      m4      m2  gnd                   (114.6100,35.9450)
+  23      114.6100       31.9950      m4      m2  gnd                   (114.6100,35.9450)
+  24      114.6100       33.1800      m4      m2  gnd                   (114.6100,35.9450)
+  25      114.6100       34.7600      m4      m2  gnd                   (114.6100,35.9450)
+  26      114.6100       35.9450      m4      m2  gnd                   (114.6100,35.9450)
+  27      114.6100       37.1300      m4      m2  gnd                   (114.6100,35.9450)
+  28      114.6100       38.7100      m4      m2  gnd                   (114.6100,35.9450)
+  29      114.6100       39.8950      m4      m2  gnd                   (114.6100,35.9450)
+  30      114.6100       41.0800      m4      m2  gnd                   (114.6100,35.9450)
+  31      114.6100       42.6600      m4      m2  gnd                   (114.6100,35.9450)
+  32      114.6100       43.8450      m4      m2  gnd                   (114.6100,35.9450)
+  33      114.6100       45.0300      m4      m2  gnd                   (114.6100,35.9450)
+  34      114.6100       46.6100      m4      m2  gnd                   (114.6100,35.9450)
+  35      114.6100       47.7950      m4      m2  gnd                   (114.6100,35.9450)
+  36      114.6100       48.9800      m4      m2  gnd                   (114.6100,35.9450)
+  37      114.6100       50.5600      m4      m2  gnd                   (114.6100,35.9450)
+  38      114.6100       51.7450      m4      m2  gnd                   (114.6100,35.9450)
+  39      114.6100       52.9300      m4      m2  gnd                   (114.6100,35.9450)
+  40      114.6100       54.5100      m4      m2  gnd                   (114.6100,35.9450)
+  41      114.6100       55.6950      m4      m2  gnd                   (114.6100,35.9450)
+  42      114.6100       56.8800      m4      m2  gnd                   (114.6100,35.9450)
+  43      114.6100       58.4600      m4      m2  gnd                   (114.6100,35.9450)
+  44      114.6100       59.6450      m4      m2  gnd                   (114.6100,35.9450)
+  45      114.6100       60.8300      m4      m2  gnd                   (114.6100,35.9450)
+  46      114.6100       62.4100      m4      m2  gnd                   (114.6100,35.9450)
+  47      114.6100       63.5950      m4      m2  gnd                   (114.6100,35.9450)
+  48      114.6100       64.7800      m4      m2  gnd                   (114.6100,35.9450)
+  49      114.6100       66.3600      m4      m2  gnd                   (114.6100,35.9450)
+  50      114.6100       67.5450      m4      m2  gnd                   (114.6100,35.9450)
+  51      114.6100       68.7300      m4      m2  gnd                   (114.6100,35.9450)
+  52      114.6100       69.2800      m4      m2  rbl_wl_1_0            (114.6100,35.9450)
+----------------------------------------------------------------------------------------
+** Submodules: 1.6 seconds
+** Placement: 0.1 seconds
+** Routing: 174.3 seconds
+** Verification: 49.0 seconds
+** SRAM creation: 224.9 seconds
+SP: Writing to /practice/macros/regfile/macro_sky130_sram_32x32_1rw1r/sky130_sram_32x32_1rw1r.sp
+** Spice writing: 0.1 seconds
+DELAY: Writing stimulus...
+** DELAY: 0.2 seconds
+GDS: Writing to /practice/macros/regfile/macro_sky130_sram_32x32_1rw1r/sky130_sram_32x32_1rw1r.gds
+** GDS: 0.2 seconds
+LEF: Writing to /practice/macros/regfile/macro_sky130_sram_32x32_1rw1r/sky130_sram_32x32_1rw1r.lef
+** LEF: 0.0 seconds
+LVS: Writing to /practice/macros/regfile/macro_sky130_sram_32x32_1rw1r/sky130_sram_32x32_1rw1r.lvs.sp
+** LVS writing: 0.0 seconds
+LIB: Characterizing... 
+** Characterization: 0.3 seconds
+Config: Writing to /practice/macros/regfile/macro_sky130_sram_32x32_1rw1r/sky130_sram_32x32_1rw1r.py
+** Config: 0.0 seconds
+Datasheet: Writing to /practice/macros/regfile/macro_sky130_sram_32x32_1rw1r/sky130_sram_32x32_1rw1r.html
+** Datasheet: 0.0 seconds
+Verilog: Writing to /practice/macros/regfile/macro_sky130_sram_32x32_1rw1r/sky130_sram_32x32_1rw1r.v
+** Verilog: 0.0 seconds
+[openram.globals/cleanup_paths]: Preserving temp directory: /tmp/openram_root_1_temp/
+** End: 225.9 seconds

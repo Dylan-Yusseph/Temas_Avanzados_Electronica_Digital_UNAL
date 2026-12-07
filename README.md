@@ -156,3 +156,15 @@ por una macro OpenRAM de 32 x 32 bits.
 - Reduccion de celdas del SoC: 43.76%.
 - Tres macros OpenRAM.
 - Cero latches.
+
+## 13. Generación de memorias OpenRAM
+
+Generación de tres macros SRAM en SKY130, integración
+funcional con FemtoRV32 y validación RTL y post-síntesis.
+
+- Capacidad lógica total: 320 bytes.
+- Área total de macros: 172663.64 um².
+- Simulaciones exitosas: 6/6.
+- Verificación física DRC/LVS con limitaciones documentadas.
+
+[Consultar práctica 13](13_Generacion_OpenRAM/README.md)

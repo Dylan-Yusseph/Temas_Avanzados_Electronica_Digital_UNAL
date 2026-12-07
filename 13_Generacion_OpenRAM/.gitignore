@@ -1,0 +1,26 @@
+
+# Archivos temporales OpenRAM
+/evidencias/tmp_*/
+
+# Archivos temporales de simulacion
+/validacion/sim/sim_build/
+/validacion/sim/results*.xml
+
+# Python
+__pycache__/
+*.pyc
+
+
+# Archivos auxiliares de OpenRAM
+/macros/**/.magicrc
+/macros/**/setup.tcl
+/macros/**/run_drc.sh
+/macros/**/run_ext.sh
+/macros/**/run_lvs.sh
+/macros/**/delay_meas.sp
+/macros/**/delay_stim.sp
+/macros/**/functional_meas.sp
+/macros/**/functional_stim.sp
+/macros/**/trimmed.sp
+/macros/**/sram.sp
+

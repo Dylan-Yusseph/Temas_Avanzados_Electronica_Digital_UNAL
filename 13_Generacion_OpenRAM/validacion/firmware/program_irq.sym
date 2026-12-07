@@ -1,0 +1,5 @@
+00000000 T _start
+0000002c t resume
+00000060 t fin
+00000064 t error
+00000100 t handler

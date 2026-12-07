@@ -1,0 +1,6 @@
+podman version 5.7.0
+REPOSITORY                TAG         IMAGE ID      CREATED      SIZE
+docker.io/library/alpine  3.22        812e99317af7  4 weeks ago  8.6 MB
+ 2f7b3866418ac1ce17ad959207a1489033d8c577 openram (v1.2.50)
+S.ficheros     Tamaño Usados  Disp Uso% Montado en
+/dev/sda4        118G    87G   25G  78% /

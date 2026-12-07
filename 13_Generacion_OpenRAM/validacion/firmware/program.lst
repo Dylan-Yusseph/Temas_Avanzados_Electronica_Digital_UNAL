@@ -1,0 +1,55 @@
+
+program.elf:     formato del fichero elf32-littleriscv
+
+
+Desensamblado de la sección .text:
+
+00000000 <_start>:
+   0:	02500293          	li	t0,37
+   4:	00500313          	li	t1,5
+   8:	006283b3          	add	t2,t0,t1
+   c:	02a00e13          	li	t3,42
+  10:	09c39663          	bne	t2,t3,9c <error>
+  14:	00030137          	lui	sp,0x30
+  18:	08010113          	addi	sp,sp,128 # 30080 <error+0x2ffe4>
+  1c:	ffc10113          	addi	sp,sp,-4
+  20:	00712023          	sw	t2,0(sp)
+  24:	00012e83          	lw	t4,0(sp)
+  28:	067e9a63          	bne	t4,t2,9c <error>
+  2c:	00410113          	addi	sp,sp,4
+  30:	00030f37          	lui	t5,0x30
+  34:	080f0f13          	addi	t5,t5,128 # 30080 <error+0x2ffe4>
+  38:	07e11263          	bne	sp,t5,9c <error>
+  3c:	00020437          	lui	s0,0x20
+  40:	7ea00493          	li	s1,2026
+  44:	00942023          	sw	s1,0(s0) # 20000 <error+0x1ff64>
+  48:	00042903          	lw	s2,0(s0)
+  4c:	05249863          	bne	s1,s2,9c <error>
+  50:	000109b7          	lui	s3,0x10
+  54:	01098993          	addi	s3,s3,16 # 10010 <error+0xff74>
+  58:	a5c3aa37          	lui	s4,0xa5c3a
+  5c:	e71a0a13          	addi	s4,s4,-399 # a5c39e71 <error+0xa5c39dd5>
+  60:	0149a023          	sw	s4,0(s3)
+  64:	80000ab7          	lui	s5,0x80000
+  68:	001a8a93          	addi	s5,s5,1 # 80000001 <error+0x7fffff65>
+  6c:	0159a223          	sw	s5,4(s3)
+  70:	0009ab03          	lw	s6,0(s3)
+  74:	034b1463          	bne	s6,s4,9c <error>
+  78:	0049ab83          	lw	s7,4(s3)
+  7c:	035b9063          	bne	s7,s5,9c <error>
+  80:	00042903          	lw	s2,0(s0)
+  84:	01249c63          	bne	s1,s2,9c <error>
+  88:	004002b7          	lui	t0,0x400
+  8c:	600d6337          	lui	t1,0x600d6
+  90:	00d30313          	addi	t1,t1,13 # 600d600d <error+0x600d5f71>
+  94:	0062a023          	sw	t1,0(t0) # 400000 <error+0x3fff64>
+
+00000098 <fin>:
+  98:	0000006f          	j	98 <fin>
+
+0000009c <error>:
+  9c:	004002b7          	lui	t0,0x400
+  a0:	bad00337          	lui	t1,0xbad00
+  a4:	00130313          	addi	t1,t1,1 # bad00001 <error+0xbacfff65>
+  a8:	0062a023          	sw	t1,0(t0) # 400000 <error+0x3fff64>
+  ac:	fedff06f          	j	98 <fin>

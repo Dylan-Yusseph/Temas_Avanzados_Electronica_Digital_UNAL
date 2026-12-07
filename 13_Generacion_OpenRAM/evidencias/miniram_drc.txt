@@ -1,0 +1,124 @@
+Mon Dec  7 21:17:09 UTC 2026: Starting DRC using Magic /nix/store/kh8imbr9x09a76n3bww3s674l5jxvvxp-magic-vlsi/bin/magic
+
+Magic 8.3 revision 489 - Compiled on Thu Aug 22 13:45:15 UTC 2024.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Processing system .magicrc file
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Using technology "sky130A", version 1.0.493-0-g0fe599b
+Cell sky130_sram_miniram_32x32 read from current working directory
+sky130_sram_miniram_32x32: 10000 rects
+Finished loading cell sky130_sram_miniram_32x32
+Cell sky130_sram_miniram_32x32_contact_33 read from current working directory
+Scaled magic input cell sky130_sram_miniram_32x32_contact_33 geometry by factor of 2
+Cell sky130_sram_miniram_32x32_cr_1 read from current working directory
+Cell sky130_sram_miniram_32x32_data_dff read from current working directory
+Cell sky130_fd_bd_sram__openram_dff read from current working directory
+Cell sky130_sram_miniram_32x32_spare_wen_dff read from current working directory
+Cell sky130_sram_miniram_32x32_wmask_dff read from current working directory
+Cell sky130_sram_miniram_32x32_row_addr_dff read from current working directory
+Cell sky130_sram_miniram_32x32_bank read from current working directory
+Cell sky130_sram_miniram_32x32_sky130_capped_replica_bitcell_array read from current working directory
+Cell sky130_sram_miniram_32x32_sky130_row_cap_array_0 read from current working directory
+Cell sky130_fd_bd_sram__sram_sp_rowenda read from current working directory
+Cell sky130_fd_bd_sram__sram_sp_rowend read from current working directory
+Cell sky130_fd_bd_sram__sram_sp_cornerb read from current working directory
+Cell sky130_fd_bd_sram__sram_sp_cornera read from current working directory
+Cell sky130_sram_miniram_32x32_sky130_row_cap_array read from current working directory
+Cell sky130_fd_bd_sram__sram_sp_corner read from current working directory
+Cell sky130_sram_miniram_32x32_sky130_replica_bitcell_array read from current working directory
+Cell sky130_sram_miniram_32x32_sky130_replica_column read from current working directory
+Cell sky130_fd_bd_sram__sram_sp_wlstrap_p read from current working directory
+Cell sky130_fd_bd_sram__openram_sp_cell_opt1a_replica read from current working directory
+Cell sky130_fd_bd_sram__openram_sp_cell_opt1_replica read from current working directory
+Cell sky130_sram_miniram_32x32_sky130_dummy_array read from current working directory
+Cell sky130_fd_bd_sram__sram_sp_wlstrapa_p read from current working directory
+Cell sky130_fd_bd_sram__sram_sp_wlstrapa read from current working directory
+Cell sky130_fd_bd_sram__openram_sp_cell_opt1a_noblcon read from current working directory
+Cell sky130_sram_miniram_32x32_sky130_bitcell_array read from current working directory
+sky130_sram_miniram_32x32_sky130_bitcell_array: 10000 rects
+sky130_sram_miniram_32x32_sky130_bitcell_array: 20000 rects
+sky130_sram_miniram_32x32_sky130_bitcell_array: 30000 rects
+sky130_sram_miniram_32x32_sky130_bitcell_array: 40000 rects
+sky130_sram_miniram_32x32_sky130_bitcell_array: 50000 rects
+sky130_sram_miniram_32x32_sky130_bitcell_array: 60000 rects
+sky130_sram_miniram_32x32_sky130_bitcell_array: 70000 rects
+sky130_sram_miniram_32x32_sky130_bitcell_array: 80000 rects
+sky130_sram_miniram_32x32_sky130_bitcell_array: 90000 rects
+Cell sky130_fd_bd_sram__sram_sp_wlstrap read from current working directory
+Cell sky130_sram_miniram_32x32_sky130_col_cap_array read from current working directory
+Cell sky130_fd_bd_sram__sram_sp_colend_p_cent read from current working directory
+Cell sky130_fd_bd_sram__sram_sp_colend_cent read from current working directory
+Cell sky130_fd_bd_sram__sram_sp_colend read from current working directory
+Cell sky130_sram_miniram_32x32_sky130_col_cap_array_0 read from current working directory
+Cell sky130_fd_bd_sram__sram_sp_colenda_p_cent read from current working directory
+Cell sky130_fd_bd_sram__sram_sp_colenda_cent read from current working directory
+Cell sky130_fd_bd_sram__sram_sp_colenda read from current working directory
+Cell sky130_sram_miniram_32x32_port_data read from current working directory
+Cell sky130_sram_miniram_32x32_write_mask_and_array read from current working directory
+Cell sky130_sram_miniram_32x32_pand2 read from current working directory
+Cell sky130_sram_miniram_32x32_pnand2 read from current working directory
+Cell sky130_sram_miniram_32x32_pdriver read from current working directory
+Cell sky130_sram_miniram_32x32_pinv read from current working directory
+Cell sky130_sram_miniram_32x32_write_driver_array read from current working directory
+Cell sky130_fd_bd_sram__openram_write_driver read from current working directory
+Cell sky130_sram_miniram_32x32_sense_amp_array read from current working directory
+Cell sky130_fd_bd_sram__openram_sense_amp read from current working directory
+Cell sky130_sram_miniram_32x32_precharge_array read from current working directory
+Cell sky130_sram_miniram_32x32_precharge_0 read from current working directory
+Cell sky130_sram_miniram_32x32_port_address read from current working directory
+Cell sky130_sram_miniram_32x32_wordline_driver_array read from current working directory
+Cell sky130_sram_miniram_32x32_wordline_driver read from current working directory
+Cell sky130_sram_miniram_32x32_pinv_dec_0 read from current working directory
+Cell sky130_fd_bd_sram__openram_sp_nand2_dec read from current working directory
+Cell sky130_sram_miniram_32x32_hierarchical_decoder read from current working directory
+Cell sky130_sram_miniram_32x32_hierarchical_predecode2x4 read from current working directory
+Cell sky130_sram_miniram_32x32_pinv_dec read from current working directory
+Cell sky130_sram_miniram_32x32_and2_dec read from current working directory
+Cell sky130_sram_miniram_32x32_and2_dec_0 read from current working directory
+Cell sky130_sram_miniram_32x32_control_logic_rw read from current working directory
+Cell sky130_sram_miniram_32x32_pnand2_1 read from current working directory
+Cell sky130_sram_miniram_32x32_pinv_13 read from current working directory
+Cell sky130_sram_miniram_32x32_pdriver_5 read from current working directory
+Cell sky130_sram_miniram_32x32_pinv_15 read from current working directory
+Cell sky130_sram_miniram_32x32_pinv_14 read from current working directory
+Cell sky130_sram_miniram_32x32_pinv_5 read from current working directory
+Cell sky130_sram_miniram_32x32_pdriver_2 read from current working directory
+Cell sky130_sram_miniram_32x32_pinv_10 read from current working directory
+Cell sky130_sram_miniram_32x32_pdriver_1 read from current working directory
+Cell sky130_sram_miniram_32x32_pinv_9 read from current working directory
+Cell sky130_sram_miniram_32x32_pinv_8 read from current working directory
+Cell sky130_sram_miniram_32x32_pinv_7 read from current working directory
+Cell sky130_sram_miniram_32x32_pinv_6 read from current working directory
+Cell sky130_sram_miniram_32x32_pand3_0 read from current working directory
+Cell sky130_sram_miniram_32x32_pnand3 read from current working directory
+Cell sky130_sram_miniram_32x32_pdriver_4 read from current working directory
+Cell sky130_sram_miniram_32x32_pinv_12 read from current working directory
+Cell sky130_sram_miniram_32x32_pand3 read from current working directory
+Cell sky130_sram_miniram_32x32_pdriver_3 read from current working directory
+Cell sky130_sram_miniram_32x32_pinv_11 read from current working directory
+Cell sky130_sram_miniram_32x32_pand2_0 read from current working directory
+Cell sky130_sram_miniram_32x32_pnand2_0 read from current working directory
+Cell sky130_sram_miniram_32x32_pdriver_0 read from current working directory
+Cell sky130_sram_miniram_32x32_pinv_2 read from current working directory
+Cell sky130_sram_miniram_32x32_dff_buf_array read from current working directory
+Cell sky130_sram_miniram_32x32_dff_buf_0 read from current working directory
+Cell sky130_sram_miniram_32x32_pinv_1 read from current working directory
+Cell sky130_sram_miniram_32x32_pinv_0 read from current working directory
+Cell sky130_sram_miniram_32x32_delay_chain read from current working directory
+Cell sky130_sram_miniram_32x32_pinv_16 read from current working directory
+Processing timestamp mismatches.
+Timestamp mismatches found in these cells: sky130_fd_bd_sram__sram_sp_cornerb, sky130_fd_bd_sram__sram_sp_cornera, sky130_fd_bd_sram__sram_sp_rowend, sky130_fd_bd_sram__sram_sp_rowenda, sky130_fd_bd_sram__sram_sp_corner, sky130_fd_bd_sram__openram_sp_cell_opt1a_replica, sky130_fd_bd_sram__openram_sp_cell_opt1_replica, sky130_fd_bd_sram__sram_sp_wlstrapa, sky130_fd_bd_sram__openram_sp_cell_opt1a_noblcon, sky130_fd_bd_sram__sram_sp_wlstrap_p, sky130_fd_bd_sram__sram_sp_wlstrapa_p, sky130_fd_bd_sram__sram_sp_wlstrap, sky130_fd_bd_sram__sram_sp_colend_p_cent, sky130_fd_bd_sram__sram_sp_colend_cent, sky130_fd_bd_sram__sram_sp_colend, sky130_fd_bd_sram__sram_sp_colenda_p_cent, sky130_fd_bd_sram__sram_sp_colenda_cent, sky130_fd_bd_sram__sram_sp_colenda.
+Finished expanding
+Finished drc check
+Loading DRC CIF style.
+Finished drc catchup
+Total DRC errors found: 60124
+Mon Dec  7 21:17:14 UTC 2026: Finished (0) DRC using Magic /nix/store/kh8imbr9x09a76n3bww3s674l5jxvvxp-magic-vlsi/bin/magic

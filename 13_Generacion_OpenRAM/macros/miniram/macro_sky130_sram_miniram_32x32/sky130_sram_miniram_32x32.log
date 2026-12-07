@@ -1,0 +1,64 @@
+[2026-12-07 21:15:33.595344] |==============================================================================|
+[2026-12-07 21:15:33.595515] |=========                      OpenRAM v1.2.50                       =========|
+[2026-12-07 21:15:33.595569] |=========                                                            =========|
+[2026-12-07 21:15:33.595608] |=========               VLSI Design and Automation Lab               =========|
+[2026-12-07 21:15:33.595644] |=========        Computer Science and Engineering Department         =========|
+[2026-12-07 21:15:33.595679] |=========            University of California Santa Cruz             =========|
+[2026-12-07 21:15:33.595714] |=========                                                            =========|
+[2026-12-07 21:15:33.595751] |=========          Usage help: openram-user-group@ucsc.edu           =========|
+[2026-12-07 21:15:33.595791] |========= Development help: https://github.com/VLSIDA/OpenRAM/issues =========|
+[2026-12-07 21:15:33.595826] |=========                See LICENSE for license info                =========|
+[2026-12-07 21:15:33.595860] |==============================================================================|
+[2026-12-07 21:15:33.595928] ** Start: 12/07/2026 21:15:33
+[2026-12-07 21:15:33.595971] Technology: sky130
+[2026-12-07 21:15:33.596010] Total size: 512 bits
+[2026-12-07 21:15:33.596045] Word size: 32
+Words: 16
+Banks: 1
+[2026-12-07 21:15:33.596080] Write size: 8
+[2026-12-07 21:15:33.596115] RW ports: 1
+R-only ports: 0
+W-only ports: 0
+[2026-12-07 21:15:33.596149] DRC/LVS/PEX is only run on the top-level design to save run-time (inline_lvsdrc=True to do inline checking).
+[2026-12-07 21:15:33.596182] Characterization is disabled (using analytical delay models) (analytical_delay=False to simulate).
+[2026-12-07 21:15:33.596215] Only generating nominal corner timing.
+[2026-12-07 21:15:33.596249] Words per row: 1
+[2026-12-07 21:15:33.596292] Output files are: 
+[2026-12-07 21:15:33.596325] /practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.lvs
+[2026-12-07 21:15:33.596358] /practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.sp
+[2026-12-07 21:15:33.596390] /practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.v
+[2026-12-07 21:15:33.596422] /practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.lib
+[2026-12-07 21:15:33.596454] /practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.py
+[2026-12-07 21:15:33.596485] /practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.html
+[2026-12-07 21:15:33.596517] /practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.log
+[2026-12-07 21:15:33.596550] /practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.lef
+[2026-12-07 21:15:33.596582] /practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.gds
+[2026-12-07 21:15:34.742054] ** Submodules: 1.1 seconds
+[2026-12-07 21:15:34.795444] ** Placement: 0.1 seconds
+[2026-12-07 21:16:53.660538] ** Routing: 78.9 seconds
+[2026-12-07 21:17:15.007393] WARNING: file magic.py: line 259: DRC Errors sky130_sram_miniram_32x32	60124
+
+[2026-12-07 21:17:23.379258] ERROR: file magic.py: line 392: sky130_sram_miniram_32x32	LVS mismatch (results in /tmp/openram_root_1_temp/sky130_sram_miniram_32x32.lvs.report)
+
+[2026-12-07 21:17:23.384475] ** Verification: 29.7 seconds
+[2026-12-07 21:17:23.384637] ** SRAM creation: 109.8 seconds
+[2026-12-07 21:17:23.384731] SP: Writing to /practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.sp
+[2026-12-07 21:17:23.476778] ** Spice writing: 0.1 seconds
+[2026-12-07 21:17:23.476881] DELAY: Writing stimulus...
+[2026-12-07 21:17:23.850164] ** DELAY: 0.4 seconds
+[2026-12-07 21:17:23.877296] GDS: Writing to /practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.gds
+[2026-12-07 21:17:24.033162] ** GDS: 0.2 seconds
+[2026-12-07 21:17:24.033264] LEF: Writing to /practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.lef
+[2026-12-07 21:17:24.055016] ** LEF: 0.0 seconds
+[2026-12-07 21:17:24.055078] LVS: Writing to /practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.lvs.sp
+[2026-12-07 21:17:24.087240] ** LVS writing: 0.0 seconds
+[2026-12-07 21:17:24.087327] LIB: Characterizing... 
+[2026-12-07 21:17:24.309639] ** Characterization: 0.2 seconds
+[2026-12-07 21:17:24.309855] Config: Writing to /practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.py
+[2026-12-07 21:17:24.309921] ** Config: 0.0 seconds
+[2026-12-07 21:17:24.316137] Datasheet: Writing to /practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.html
+[2026-12-07 21:17:24.317243] ** Datasheet: 0.0 seconds
+[2026-12-07 21:17:24.317302] Verilog: Writing to /practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.v
+[2026-12-07 21:17:24.317480] ** Verilog: 0.0 seconds
+[2026-12-07 21:17:24.318070] [openram.globals/cleanup_paths]: Preserving temp directory: /tmp/openram_root_1_temp/
+[2026-12-07 21:17:24.318148] ** End: 110.7 seconds

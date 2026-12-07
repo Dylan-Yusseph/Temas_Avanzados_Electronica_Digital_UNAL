@@ -1,0 +1,179 @@
+rm -f results_soc.xml
+mkdir -p sim_build/soc
+/usr/bin/iverilog -o sim_build/soc/sim.vvp -s soc_unificado -g2012 -f sim_build/soc/cmds.f -s cocotb_iverilog_dump  /home/dylan/Electronica_Digital/Mi_Repositorio/13_Generacion_OpenRAM/validacion/sim/../rtl/femtorv32_quark.v /home/dylan/Electronica_Digital/Mi_Repositorio/13_Generacion_OpenRAM/validacion/sim/../rtl/MappedSPIBus.v /home/dylan/Electronica_Digital/Mi_Repositorio/13_Generacion_OpenRAM/validacion/sim/../rtl/soc_unificado.v /home/dylan/Electronica_Digital/Mi_Repositorio/13_Generacion_OpenRAM/validacion/sim/../rtl/stack_ram.v /home/dylan/Electronica_Digital/Mi_Repositorio/13_Generacion_OpenRAM/validacion/sim/../rtl/variable_ram.v /home/dylan/Electronica_Digital/Mi_Repositorio/13_Generacion_OpenRAM/validacion/sim/../modelos_sim/sky130_sram_stack_32x32.v /home/dylan/Electronica_Digital/Mi_Repositorio/13_Generacion_OpenRAM/validacion/sim/../modelos_sim/sky130_sram_miniram_32x32.v /home/dylan/Electronica_Digital/Mi_Repositorio/13_Generacion_OpenRAM/validacion/sim/../modelos_sim/sky130_sram_32x32_1rw1r.v sim_build/soc/cocotb_iverilog_dump.v
+rm -f results_soc.xml
+COCOTB_TEST_MODULES=test_soc_unificado COCOTB_TESTCASE=  COCOTB_TOPLEVEL=soc_unificado TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/soc/sim.vvp -fst  
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.14.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /home/dylan/Electronica_Digital/entorno_digital/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796678522
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/dylan/Electronica_Digital/entorno_digital/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_soc_unificado.prueba_soc_unificado (1/1)
+ 12920.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000000: 0x02500293
+ 25800.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000004: 0x00500313
+ 38680.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000008: 0x006283B3
+ 51560.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00000C: 0x02A00E13
+ 64440.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000010: 0x09C39663
+ 77320.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000014: 0x00030137
+ 90200.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000018: 0x08010113
+103080.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00001C: 0xFFC10113
+115960.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000020: 0x00712023
+128880.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000024: 0x00012E83
+141800.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000028: 0x067E9A63
+154680.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00002C: 0x00410113
+167560.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000030: 0x00030F37
+FST info: dumpfile sim_build/soc/soc_unificado.fst opened for output.
+               12941 Reading soc_unificado.CPU.REGFILE addr0=00000 dout0=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+               12941 Reading soc_unificado.CPU.REGFILE addr1=00101 dout1=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+               12981 Writing soc_unificado.CPU.REGFILE addr0=00101 din0=00000000000000000000000000100101 wmask0=1111
+               25821 Reading soc_unificado.CPU.REGFILE addr0=00000 dout0=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+               25821 Reading soc_unificado.CPU.REGFILE addr1=00101 dout1=00000000000000000000000000100101
+               25861 Writing soc_unificado.CPU.REGFILE addr0=00110 din0=00000000000000000000000000000101 wmask0=1111
+               38701 Reading soc_unificado.CPU.REGFILE addr0=00101 dout0=00000000000000000000000000100101
+               38701 Reading soc_unificado.CPU.REGFILE addr1=00110 dout1=00000000000000000000000000000101
+               38741 Writing soc_unificado.CPU.REGFILE addr0=00111 din0=00000000000000000000000000101010 wmask0=1111
+               51581 Reading soc_unificado.CPU.REGFILE addr0=00000 dout0=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+               51581 Reading soc_unificado.CPU.REGFILE addr1=01010 dout1=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+               51621 Writing soc_unificado.CPU.REGFILE addr0=11100 din0=00000000000000000000000000101010 wmask0=1111
+               64461 Reading soc_unificado.CPU.REGFILE addr0=00111 dout0=00000000000000000000000000101010
+               64461 Reading soc_unificado.CPU.REGFILE addr1=11100 dout1=00000000000000000000000000101010
+               77341 Reading soc_unificado.CPU.REGFILE addr0=00110 dout0=00000000000000000000000000000101
+               77341 Reading soc_unificado.CPU.REGFILE addr1=00000 dout1=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+               77381 Writing soc_unificado.CPU.REGFILE addr0=00010 din0=00000000000000110000000000000000 wmask0=1111
+               90221 Reading soc_unificado.CPU.REGFILE addr0=00010 dout0=00000000000000110000000000000000
+               90221 Reading soc_unificado.CPU.REGFILE addr1=00000 dout1=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+               90261 Writing soc_unificado.CPU.REGFILE addr0=00010 din0=00000000000000110000000010000000 wmask0=1111
+              103101 Reading soc_unificado.CPU.REGFILE addr0=00010 dout0=00000000000000110000000010000000
+              103101 Reading soc_unificado.CPU.REGFILE addr1=11100 dout1=00000000000000000000000000101010
+              103141 Writing soc_unificado.CPU.REGFILE addr0=00010 din0=00000000000000110000000001111100 wmask0=1111
+              115981 Reading soc_unificado.CPU.REGFILE addr0=00010 dout0=00000000000000110000000001111100
+              115981 Reading soc_unificado.CPU.REGFILE addr1=00111 dout1=00000000000000000000000000101010
+              116041 Writing soc_unificado.pila.sram addr0=11111 din0=000000000000000000000000000101010 wmask0=1111
+              128901 Reading soc_unificado.CPU.REGFILE addr0=00010 dout0=00000000000000110000000001111100
+              128901 Reading soc_unificado.CPU.REGFILE addr1=00000 dout1=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+              128941 Reading soc_unificado.pila.sram addr0=11111 dout0=x00000000000000000000000000101010
+              128981 Writing soc_unificado.CPU.REGFILE addr0=11101 din0=00000000000000000000000000101010 wmask0=1111
+              141821 Reading soc_unificado.CPU.REGFILE addr0=11101 dout0=00000000000000000000000000101010
+              141821 Reading soc_unificado.CPU.REGFILE addr1=00111 dout1=00000000000000000000000000101010
+              154701 Reading soc_unificado.CPU.REGFILE addr0=00010 dout0=00000000000000110000000001111100
+              154701 Reading soc_unificado.CPU.REGFILE addr1=00100 dout1=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+              154741 Writing soc_unificado.CPU.REGFILE addr0=00010 din0=00000000000000110000000010000000 wmask0=1111
+              167581 Reading soc_unificado.CPU.REGFILE addr0=00110 dout0=00000000000000000000000000000101
+              167581 Reading soc_unificado.CPU.REGFILE addr1=00000 dout1=xxxxxxxxxxxxxxxxxxxxxxxxxxxxx180440.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000034: 0x080F0F13
+193320.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000038: 0x07E11263
+206200.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00003C: 0x00020437
+219080.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000040: 0x7EA00493
+231960.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000044: 0x00942023
+244880.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000048: 0x00042903
+257800.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00004C: 0x05249863
+270680.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000050: 0x000109B7
+283560.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000054: 0x01098993
+296440.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000058: 0xA5C3AA37
+309320.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00005C: 0xE71A0A13
+322200.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000060: 0x0149A023
+323880.00ns INFO     cocotb.soc_unificado               RAM WREN
+336780.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000010: 0xA5C39E71
+349620.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000064: 0x80000AB7
+xxx
+              167621 Writing soc_unificado.CPU.REGFILE addr0=11110 din0=00000000000000110000000000000000 wmask0=1111
+              180461 Reading soc_unificado.CPU.REGFILE addr0=11110 dout0=00000000000000110000000000000000
+              180461 Reading soc_unificado.CPU.REGFILE addr1=00000 dout1=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+              180501 Writing soc_unificado.CPU.REGFILE addr0=11110 din0=00000000000000110000000010000000 wmask0=1111
+              193341 Reading soc_unificado.CPU.REGFILE addr0=00010 dout0=00000000000000110000000010000000
+              193341 Reading soc_unificado.CPU.REGFILE addr1=11110 dout1=00000000000000110000000010000000
+              206221 Reading soc_unificado.CPU.REGFILE addr0=00100 dout0=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+              206221 Reading soc_unificado.CPU.REGFILE addr1=00000 dout1=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+              206261 Writing soc_unificado.CPU.REGFILE addr0=01000 din0=00000000000000100000000000000000 wmask0=1111
+              219101 Reading soc_unificado.CPU.REGFILE addr0=00000 dout0=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+              219101 Reading soc_unificado.CPU.REGFILE addr1=01010 dout1=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+              219141 Writing soc_unificado.CPU.REGFILE addr0=01001 din0=00000000000000000000011111101010 wmask0=1111
+              231981 Reading soc_unificado.CPU.REGFILE addr0=01000 dout0=00000000000000100000000000000000
+              231981 Reading soc_unificado.CPU.REGFILE addr1=01001 dout1=00000000000000000000011111101010
+              232041 Writing soc_unificado.variables.sram addr0=0000 din0=000000000000000000000011111101010 wmask0=1111
+              244901 Reading soc_unificado.CPU.REGFILE addr0=01000 dout0=00000000000000100000000000000000
+              244901 Reading soc_unificado.CPU.REGFILE addr1=00000 dout1=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+              244941 Reading soc_unificado.variables.sram addr0=0000 dout0=x00000000000000000000011111101010
+              244981 Writing soc_unificado.CPU.REGFILE addr0=10010 din0=00000000000000000000011111101010 wmask0=1111
+              257821 Reading soc_unificado.CPU.REGFILE addr0=01001 dout0=00000000000000000000011111101010
+              257821 Reading soc_unificado.CPU.REGFILE addr1=10010 dout1=00000000000000000000011111101010
+              270701 Reading soc_unificado.CPU.REGFILE addr0=00010 dout0=00000000000000110000000010000000
+              270701 Reading soc_unificado.CPU.REGFILE addr1=00000 dout1=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+              270741 Writing soc_unificado.CPU.REGFILE addr0=10011 din0=00000000000000010000000000000000 wmask0=1111
+              283581 Reading soc_unificado.CPU.REGFILE addr0=10011 dout0=00000000000000010000000000000000
+              283581 Reading soc_unificado.CPU.REGFILE addr1=10000 dout1=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+              283621 Writing soc_unificado.CPU.REGFILE addr0=10011 din0=00000000000000010000000000010000 wmask0=1111
+              296461 Reading soc_unificado.CPU.REGFILE addr0=00111 dout0=00000000000000000000000000101010
+              296461 Reading soc_unificado.CPU.REGFILE addr1=11100 dout1=00000000000000000000000000101010
+              296501 Writing soc_unificado.CPU.REGFILE addr0=10100 din0=10100101110000111010000000000000 wmask0=1111
+              309341 Reading soc_unificado.CPU.REGFILE addr0=10100 dout0=10100101110000111010000000000000
+              309341 Reading soc_unificado.CPU.REGFILE addr1=10001 dout1=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+              309381 Writing soc_unificado.CPU.REGFILE addr0=10100 din0=10100101110000111001111001110001 wmask0=1111
+              322221 Reading soc_unificado.CPU.REGFILE addr0=10011 dout0=00000000000000010000000000010000
+              322221 Reading soc_unificado.CPU.REGFILE addr1=10100 dout1=10100101110000111001111001110001
+              349641 Reading soc_unificado.CPU.REGFILE addr1=00000 dout1=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+              349641 Reading soc_unificado.CPU.REGFILE addr0=00000 dout0=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+              349681 Writing soc_unificado.CPU.REGFILE362500.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000068: 0x001A8A93
+375380.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00006C: 0x0159A223
+377060.00ns INFO     cocotb.soc_unificado               RAM WREN
+389960.00ns INFO     cocotb.soc_unificado               RAM WRITE 0x000014: 0x80000001
+402800.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000070: 0x0009AB03
+415660.00ns INFO     cocotb.soc_unificado               RAM READ 0x000010: 0xA5C39E71
+428500.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000074: 0x034B1463
+441380.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000078: 0x0049AB83
+454240.00ns INFO     cocotb.soc_unificado               RAM READ 0x000014: 0x80000001
+467080.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00007C: 0x035B9063
+479960.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000080: 0x00042903
+492880.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000084: 0x01249C63
+505760.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000088: 0x004002B7
+518640.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x00008C: 0x600D6337
+531520.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000090: 0x00D30313
+544400.00ns INFO     cocotb.soc_unificado               FLASH FETCH 0x000094: 0x0062A023
+544480.00ns INFO     cocotb.soc_unificado               STATUS CORRECTO: 0x600D600D
+544480.00ns INFO     cocotb.soc_unificado               Instrucciones desde Flash: 38
+544480.00ns INFO     cocotb.soc_unificado               Ciclos empleados: 27220
+544480.00ns INFO     cocotb.soc_unificado               FLASH, RAM SPI, PILA Y VARIABLES OK
+544480.00ns INFO     cocotb.regression                  test_soc_unificado.prueba_soc_unificado passed
+544480.00ns INFO     cocotb.regression                  *************************************************************************************************
+                                                        ** TEST                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************
+                                                        ** test_soc_unificado.prueba_soc_unificado   PASS      544480.00           2.35     231676.10  **
+                                                        *************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                        544480.00           2.35     231629.93  **
+                                                        *************************************************************************************************
+ addr0=10101 din0=10000000000000000000000000000000 wmask0=1111
+              362521 Reading soc_unificado.CPU.REGFILE addr1=00001 dout1=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+              362521 Reading soc_unificado.CPU.REGFILE addr0=10101 dout0=10000000000000000000000000000000
+              362561 Writing soc_unificado.CPU.REGFILE addr0=10101 din0=10000000000000000000000000000001 wmask0=1111
+              375401 Reading soc_unificado.CPU.REGFILE addr1=10101 dout1=10000000000000000000000000000001
+              375401 Reading soc_unificado.CPU.REGFILE addr0=10011 dout0=00000000000000010000000000010000
+              402821 Reading soc_unificado.CPU.REGFILE addr0=10011 dout0=00000000000000010000000000010000
+              402821 Reading soc_unificado.CPU.REGFILE addr1=00000 dout1=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+              415681 Writing soc_unificado.CPU.REGFILE addr0=10110 din0=10100101110000111001111001110001 wmask0=1111
+              428521 Reading soc_unificado.CPU.REGFILE addr1=10100 dout1=10100101110000111001111001110001
+              428521 Reading soc_unificado.CPU.REGFILE addr0=10110 dout0=10100101110000111001111001110001
+              441401 Reading soc_unificado.CPU.REGFILE addr1=00100 dout1=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+              441401 Reading soc_unificado.CPU.REGFILE addr0=10011 dout0=00000000000000010000000000010000
+              454261 Writing soc_unificado.CPU.REGFILE addr0=10111 din0=10000000000000000000000000000001 wmask0=1111
+              467101 Reading soc_unificado.CPU.REGFILE addr0=10111 dout0=10000000000000000000000000000001
+              467101 Reading soc_unificado.CPU.REGFILE addr1=10101 dout1=10000000000000000000000000000001
+              479981 Reading soc_unificado.CPU.REGFILE addr0=01000 dout0=00000000000000100000000000000000
+              479981 Reading soc_unificado.CPU.REGFILE addr1=00000 dout1=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+              480021 Reading soc_unificado.variables.sram addr0=0000 dout0=x00000000000000000000011111101010
+              480061 Writing soc_unificado.CPU.REGFILE addr0=10010 din0=00000000000000000000011111101010 wmask0=1111
+              492901 Reading soc_unificado.CPU.REGFILE addr0=01001 dout0=00000000000000000000011111101010
+              492901 Reading soc_unificado.CPU.REGFILE addr1=10010 dout1=00000000000000000000011111101010
+              505781 Reading soc_unificado.CPU.REGFILE addr0=00000 dout0=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+              505781 Reading soc_unificado.CPU.REGFILE addr1=00100 dout1=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+              505821 Writing soc_unificado.CPU.REGFILE addr0=00101 din0=00000000010000000000000000000000 wmask0=1111
+              518661 Reading soc_unificado.CPU.REGFILE addr0=11010 dout0=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+              518661 Reading soc_unificado.CPU.REGFILE addr1=00000 dout1=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+              518701 Writing soc_unificado.CPU.REGFILE addr0=00110 din0=01100000000011010110000000000000 wmask0=1111
+              531541 Reading soc_unificado.CPU.REGFILE addr0=00110 dout0=01100000000011010110000000000000
+              531541 Reading soc_unificado.CPU.REGFILE addr1=01101 dout1=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+              531581 Writing soc_unificado.CPU.REGFILE addr0=00110 din0=01100000000011010110000000001101 wmask0=1111
+              544421 Reading soc_unificado.CPU.REGFILE addr0=00101 dout0=00000000010000000000000000000000
+              544421 Reading soc_unificado.CPU.REGFILE addr1=00110 dout1=01100000000011010110000000001101

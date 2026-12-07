@@ -1,0 +1,71 @@
+Biblioteca Zlib: /nix/store/lv6nackqis28gg7l2ic43f6nk52hb39g-zlib-1.3.1/lib
+Biblioteca C++: /nix/store/mckrz4w3hn8ixnnzjy5gzyrz4ycpp7js-gnat-12.3.0-lib/lib
+DEPENDENCIAS PYTHON OK
+WARNING: file magic.py: line 259: DRC Errors sky130_sram_miniram_32x32	60124
+ERROR: file magic.py: line 392: sky130_sram_miniram_32x32	LVS mismatch (results in /tmp/openram_root_1_temp/sky130_sram_miniram_32x32.lvs.report)
+|==============================================================================|
+|=========                      OpenRAM v1.2.50                       =========|
+|=========                                                            =========|
+|=========               VLSI Design and Automation Lab               =========|
+|=========        Computer Science and Engineering Department         =========|
+|=========            University of California Santa Cruz             =========|
+|=========                                                            =========|
+|=========          Usage help: openram-user-group@ucsc.edu           =========|
+|========= Development help: https://github.com/VLSIDA/OpenRAM/issues =========|
+|=========                See LICENSE for license info                =========|
+|==============================================================================|
+** Start: 12/07/2026 21:15:33
+Technology: sky130
+Total size: 512 bits
+Word size: 32
+Words: 16
+Banks: 1
+Write size: 8
+RW ports: 1
+R-only ports: 0
+W-only ports: 0
+DRC/LVS/PEX is only run on the top-level design to save run-time (inline_lvsdrc=True to do inline checking).
+Characterization is disabled (using analytical delay models) (analytical_delay=False to simulate).
+Only generating nominal corner timing.
+Words per row: 1
+Output files are: 
+/practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.lvs
+/practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.sp
+/practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.v
+/practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.lib
+/practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.py
+/practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.html
+/practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.log
+/practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.lef
+/practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.gds
+----------------------------------------------------------------------------------------
+sky130_sram_miniram_32x32_sky130_capped_replica_bitcell_array  strap_routing_endpoints  side='right'  (0 taps, sort by y)
+----------------------------------------------------------------------------------------
+ idx            cx            cy   strap    from  pin                   strap_c
+----------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------
+** Submodules: 1.1 seconds
+** Placement: 0.1 seconds
+** Routing: 78.9 seconds
+** Verification: 29.7 seconds
+** SRAM creation: 109.8 seconds
+SP: Writing to /practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.sp
+** Spice writing: 0.1 seconds
+DELAY: Writing stimulus...
+** DELAY: 0.4 seconds
+GDS: Writing to /practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.gds
+** GDS: 0.2 seconds
+LEF: Writing to /practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.lef
+** LEF: 0.0 seconds
+LVS: Writing to /practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.lvs.sp
+** LVS writing: 0.0 seconds
+LIB: Characterizing... 
+** Characterization: 0.2 seconds
+Config: Writing to /practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.py
+** Config: 0.0 seconds
+Datasheet: Writing to /practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.html
+** Datasheet: 0.0 seconds
+Verilog: Writing to /practice/macros/miniram/macro_sky130_sram_miniram_32x32/sky130_sram_miniram_32x32.v
+** Verilog: 0.0 seconds
+[openram.globals/cleanup_paths]: Preserving temp directory: /tmp/openram_root_1_temp/
+** End: 110.7 seconds
