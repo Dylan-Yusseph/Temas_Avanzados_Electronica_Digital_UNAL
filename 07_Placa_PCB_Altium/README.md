@@ -79,3 +79,13 @@ evidencias/DRC_PCB.drc
 
 El diseno cumple las reglas verificadas
 en el reporte DRC original.
+
+## Archivos disponibles en GitHub
+
+Se incluyen el proyecto editable de Altium,
+el diseno PCB, los cinco esquematicos
+y los reportes de verificacion DRC.
+
+Las librerias independientes y los modelos
+3D externos se conservan localmente,
+pendientes de verificar sus permisos.

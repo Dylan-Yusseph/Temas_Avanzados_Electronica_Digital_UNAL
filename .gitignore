@@ -32,10 +32,10 @@ Thumbs.db
 # Archivos pendientes de autorizacion
 /06_Multiplicacion_HW_SW/*
 !/06_Multiplicacion_HW_SW/README.md
-/07_Placa_PCB_Altium/proyecto/
 
 # Resultados duplicados
 **/sim/results.xml
 **/sim/results_post_syn.xml
 /01_Simulacion_FemtoRV/test/results.xml
 /01_Simulacion_FemtoRV/test/tb.vcd
+/07_Placa_PCB_Altium/proyecto/Placa_Pruebas_Procesador/LIBRERIA/
