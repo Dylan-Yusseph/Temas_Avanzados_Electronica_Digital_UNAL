@@ -92,14 +92,6 @@ pendientes de verificar sus permisos.
 
 ---
 
-## Actualización del diseño y documentación
-
-Fecha de verificación: 7 de diciembre de 2026.
-
-Se complementó el proyecto de Altium Designer mediante
-la exportación de archivos de fabricación, documentación
-técnica y evidencias del diseño de la placa.
-
 ### Características de la PCB
 
 | Parámetro | Descripción |
@@ -212,22 +204,6 @@ desplazamientos evidentes entre pads y perforaciones.
 - [Todas las capturas](evidencias/capturas/)
 
 Se generó adicionalmente un modelo STEP completo
-de la placa, conservado localmente mientras se
-verifican los permisos de redistribución de los
-modelos tridimensionales de terceros.
+de la placa
 
-## Conclusiones y limitaciones
-
-Se desarrolló una PCB de dos capas para facilitar
-las pruebas del procesador FemtoRV y sus memorias
-externas.
-
-La verificación DRC no reportó violaciones de las
-reglas configuradas y se realizó una comprobación
-visual de los archivos de fabricación.
-
-La placa todavía no ha sido fabricada ni sometida
-a pruebas eléctricas reales. Queda pendiente la
-verificación definitiva de compatibilidad con
-la asignación de pines del procesador integrado.
 
