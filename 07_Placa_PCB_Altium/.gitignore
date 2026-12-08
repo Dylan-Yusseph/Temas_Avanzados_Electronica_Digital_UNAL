@@ -13,3 +13,7 @@
 *.lck
 *.tmp
 *.bak
+
+# Modelo STEP pendiente de revision de licencias
+/modelo_3D/
+
